@@ -676,6 +676,11 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>Security people have a word for tools like this: dual-use. The same tool serves the defender and the attacker. The classic example is Metasploit, a free framework first released in 2003 that packages known attacks into ready-made modules. A professional uses it to test whether a client&rsquo;s systems hold up. A criminal can use the same modules to break in. The standard answer has been that attackers had these techniques anyway, and that defenders gain more from being able to test themselves.</p>
 
+        <div class="annotated">
+          <p>And in this setup I never had to hand the agent Metasploit, or anything else. Inside the Workstation it runs with <code>sudo</code> &mdash; the administrator rights that let a user install software and reconfigure the machine. So Metasploit, and the rest of Kali Linux (the Linux distribution that bundles hundreds of these security tools in one place), are one command away. The agent installs them itself, in the middle of pursuing a goal. The toolbox assembles itself.</p>
+          <aside class="note"><b>sudo</b>Administrator (root) rights inside a machine. The agent holds them in the Workstation, a throwaway VM with no network of its own. The host still runs the VMs rootless, with no such rights of its own.</aside>
+        </div>
+
         <p>At the same time, watching these pieces snap together makes the old Metasploit comparison feel dated. Dual-use tools have always armed both sides, but Metasploit still required a human operator to think, adapt, and chain steps together. An autonomous agent with a shell and a 256k context window doesn&rsquo;t get tired, doesn&rsquo;t scale linearly with human skill, and gets sharper every time a more efficient open-weight model drops.</p>
 
         <p>Take those three in turn.</p>
