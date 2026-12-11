@@ -283,7 +283,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <div class="label kicker">Field notes &middot; December 2026</div>
         <h1>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h1>
         <p class="dek">I wired a local, uncensored AI model into an isolated, Tor-only virtual machine on my home desktop. A first working version took one afternoon. These are my notes on what I built, how it works, and why the old cost curve just broke.</p>
-        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12-11">11 December 2026</time><span id="read-time">16 min read</span></p>
+        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12-11">11 December 2026</time><span id="read-time">18 min read</span></p>
       </div>
     </div>
 
@@ -397,6 +397,22 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <p>In plain terms: I gave it a task, and it worked out the steps, wrote its own script, ran it, read the output and checked the result, without waiting for me at any point. On harder tasks it runs into errors, reads them, fixes them and carries on. That loop is what makes it an agent.</p>
 
         <p>I do not want to oversell that run. It was a short task, and it used about 2,400 of the 131,072 tokens it had. Compression this heavy has a price, and long tasks are where it shows: a command comes out garbled, an instruction gets dropped, the agent starts going round in circles. I have not measured where that begins on mine. But that is exactly the warning. A flawed model, running for free on one gaming card, already clears this bar, and the next release will be better.</p>
+
+        <h3>A walk up the scale</h3>
+
+        <p>&ldquo;A gaming card&rdquo; is easy to say, so here is what it means, one step at a time. The number to watch is memory. A model has to fit in the memory of the chip that runs it, so memory decides how big a model a machine can hold.</p>
+
+        <p>Start with the computers people already own. In Valve&rsquo;s monthly <a href="https://store.steampowered.com/hwsurvey/">survey of Steam players</a>, the two most common graphics cards have 8&nbsp;GB and 16&nbsp;GB of memory. This model needs the 16, and my card is exactly that: it cost $499 when it came out in 2023. One step up is the fastest gaming card on sale, with 32&nbsp;GB. It launched at $1,999.</p>
+
+        <p>Above that, the machines stop being gaming hardware. Nvidia sells a small box that sits on a desk, with 128&nbsp;GB, for $4,699. In 2025 Apple sold a Mac with 512&nbsp;GB for about $9,500. Then come the chips that fill data centres. A well-known one, Nvidia&rsquo;s H100, has 80&nbsp;GB and costs $25,000 to $40,000 apiece, or a few dollars an hour to rent. The newest generation carries up to 288&nbsp;GB per chip.</p>
+
+        <p>At the top are the sites where the frontier models run. Take Amazon&rsquo;s campus in Indiana, whose chips Anthropic uses. <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Epoch AI estimates</a> that it holds the equivalent of about 820,000 H100s, has cost about $39 billion so far, and draws a little over a gigawatt. That is roughly what a nuclear reactor produces. My PC draws a few hundred watts. It would take about three million of them to use that much power.</p>
+
+        <p>So my machine stands on the bottom step of everything that can run a capable model, and that is why I doubt I am the first to build something like this. Anyone a step or two higher could have done it earlier: on a few gaming cards wired together, on a Mac with a lot of memory, or on a data-centre chip rented by the hour, although renting brings the account and the invoice back. What changed is the bottom step. A model that can drive an agent now fits on the card that is already in the PC.</p>
+
+        <p>Then the running cost. The card is rated at 263&nbsp;watts. Count 350 for the whole PC working flat out; that is an estimate, not a meter reading. At the EU&rsquo;s average household price, <a href="https://www.euronews.com/2026/11/12/eu-household-electricity-and-gas-prices-fell-in-the-first-half-of-2026-who-pays-the-most">about 28 cents per kilowatt-hour</a> in the first half of 2026 according to Eurostat, that comes to ten cents an hour, or under &euro;2.50 for a full day and night. In that time the model writes about 2.6 million tokens. A million tokens cost me roughly one euro.</p>
+
+        <p>That is not a bargain, and it is worth being honest about. Anthropic <a href="https://platform.claude.com/docs/en/about-claude/pricing">charges</a> $40 per million tokens written by Claude Fable 5.2, the most capable model it sells to everyone, and from $0.50 for its smallest one. So a lab&rsquo;s small model costs less than my electricity, and its large one is far ahead of anything on my desk. On price per token and on ability, the gaming card loses. What it removes is everything around the price: the account, the payment card, the log with a name in it, and the filter. Anthropic builds safeguards for cybersecurity into the model it sells publicly, and offers its advanced cyber capabilities only to <a href="https://www.anthropic.com/claude/fable">security teams that apply and are verified</a>. The file on my disk asks nobody.</p>
 
         <p>That takes care of the first two walls. There is no provider, and the hardware is a gaming card. The third wall is where the architecture comes in.</p>
       </section>
