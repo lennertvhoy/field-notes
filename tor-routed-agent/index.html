@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Quote: The only thing capable of stopping a bad guy with an AI agent is a good guy with an AI agent.">
+<meta property="og:image:alt" content="Quote: The only thing capable of stopping a bad guy with an AI agent is a good guy with an AI agent?">
 <meta property="article:published_time" content="2026-12-11">
 <meta property="article:author" content="Lennert Van Hoyweghen">
 <meta name="twitter:card" content="summary_large_image">
@@ -275,15 +275,15 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
     <div class="hero">
       <blockquote class="hero-quote">
-        <p><span class="q">&ldquo;</span>The only thing capable of stopping a bad guy with an AI agent is <mark>a good guy with an AI agent.</mark><span class="q">&rdquo;</span></p>
-        <footer>This is where these notes end up. What follows is how I got there.</footer>
+        <p><span class="q">&ldquo;</span>The only thing capable of stopping a bad guy with an AI agent is <mark>a good guy with an AI agent?</mark><span class="q">&rdquo;</span></p>
+        <footer>These notes end with my answer. What follows is how I got there.</footer>
       </blockquote>
 
       <div class="masthead">
         <div class="label kicker">Field notes &middot; December 2026</div>
         <h1>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h1>
         <p class="dek">I wired a local, uncensored AI model into an isolated, Tor-only virtual machine on my home desktop. A first working version took one afternoon. These are my notes on what I built, how it works, and why the old cost curve just broke.</p>
-        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12-11">11 December 2026</time><span id="read-time">18 min read</span></p>
+        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12-11">11 December 2026</time><span id="read-time">19 min read</span></p>
       </div>
     </div>
 
@@ -360,7 +360,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
           <aside class="note"><b>Token</b>The unit a model reads and writes: a word or a piece of one. In English, about three quarters of a word.</aside>
         </div>
 
-        <p>Because only 3B parameters fire per step, it runs at fast, interactive speeds on a single mid-range consumer GPU, in my case an AMD RX 7800 XT with 16 GB of VRAM. On my card that comes to roughly 30 tokens per second, which is faster than I can read along. To fit, the weights are compressed from sixteen bits per number to about three, a step called quantization. The model loses some precision and keeps most of its ability.</p>
+        <p>Because only 3B parameters fire per step, it runs at fast, interactive speeds on a single mid-range consumer GPU, in my case an AMD RX 7800 XT with 16 GB of VRAM. On my card it writes about 50 tokens per second, which is faster than I can read along. To fit, the weights are compressed from sixteen bits per number to about three, a step called quantization. The model loses some precision and keeps most of its ability.</p>
 
         <h3>Why the context window matters</h3>
 
@@ -396,7 +396,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>In plain terms: I gave it a task, and it worked out the steps, wrote its own script, ran it, read the output and checked the result, without waiting for me at any point. On harder tasks it runs into errors, reads them, fixes them and carries on. That loop is what makes it an agent.</p>
 
-        <p>I do not want to oversell that run. It was a short task, and it used about 2,400 of the 131,072 tokens it had. Compression this heavy has a price, and long tasks are where it shows: a command comes out garbled, an instruction gets dropped, the agent starts going round in circles. I have not measured where that begins on mine. But that is exactly the warning. A flawed model, running with no API bill on one gaming card, already clears this bar, and the next release will be better.</p>
+        <p>I do not want to oversell that run. It was a short task, and it used about 2,400 of the 131,072 tokens it had. Compression this heavy has a price, and I expected long tasks to show it: a command that comes out garbled, an instruction that gets dropped, an agent going round in circles. So I measured it: a suite of 13 tasks inside the VM, one to three runs of each. None of those three things happened. It followed a trail of 200 files, each one naming the next, in 201 steps without skipping or repeating one, and it found all twelve marked lines in a log that filled 109,000 of its 131,072 tokens. Its only stumbles were two edits that did not apply, which it noticed and fixed itself. The price showed up as time instead. With 12,000 tokens in view a task took half a minute; with 109,000 it took five, and its pace fell from about 40 tokens per second to under 4. That is one suite on one machine, not a guarantee. But that is exactly the warning. A flawed model, running with no API bill on one gaming card, already clears this bar, and the next release will be better.</p>
 
         <h3>A walk up the scale</h3>
 
@@ -410,7 +410,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>So my machine stands on the bottom step of everything that can run a capable model, and that is why I doubt I am the first to build something like this. Anyone a step or two higher could have done it earlier: on a few gaming cards wired together, on a Mac with a lot of memory, or on a data-centre chip rented by the hour, although renting brings the account and the invoice back. What changed is the bottom step. A model that can drive an agent now fits on the card that is already in the PC.</p>
 
-        <p>Then the running cost. The card is rated at 263&nbsp;watts. Count 350 for the whole PC working flat out; that is an estimate, not a meter reading. At the EU&rsquo;s average household price, <a href="https://www.euronews.com/2026/11/12/eu-household-electricity-and-gas-prices-fell-in-the-first-half-of-2026-who-pays-the-most">about 28 cents per kilowatt-hour</a> in the first half of 2026 according to Eurostat, that comes to ten cents an hour, or under &euro;2.50 for a full day and night. In that time the model writes about 2.6 million tokens. A million tokens cost me roughly one euro.</p>
+        <p>Then the running cost. The card is rated at 263&nbsp;watts. While the agent worked through my tests it drew 129 on average, measured every 15 seconds, and 218 at its peak. Count about 250 for the whole PC; that part is an estimate, not a meter reading. At the EU&rsquo;s average household price, <a href="https://www.euronews.com/2026/11/12/eu-household-electricity-and-gas-prices-fell-in-the-first-half-of-2026-who-pays-the-most">about 28 cents per kilowatt-hour</a> in the first half of 2026 according to Eurostat, that comes to seven cents an hour, or under &euro;1.70 for a full day and night. At the average pace of my tests the model writes about 1.7 million tokens in that time. A million tokens cost me roughly one euro: about half that on short tasks, about five with a long text in view.</p>
 
         <p>That is not a bargain, and it is worth being honest about. Anthropic <a href="https://platform.claude.com/docs/en/about-claude/pricing">charges</a> $40 per million tokens written by Claude Fable 5.2, the most capable model it sells to everyone, and from $0.50 for its smallest one. So a lab&rsquo;s small model costs less than my electricity, and its large one is far ahead of anything on my desk. On price per token and on ability, the gaming card loses. What it removes is everything around the price: the account, the payment card, the log with a name in it, and the filter. Anthropic builds safeguards for cybersecurity into the model it sells publicly, and offers its advanced cyber capabilities only to <a href="https://www.anthropic.com/claude/fable">security teams that apply and are verified</a>. The file on my disk asks nobody.</p>
 
@@ -722,6 +722,8 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <p><strong>It doesn&rsquo;t scale linearly with human skill.</strong> A skilled operator is one person working on one target, and training the next one takes years. An agent is a file. Copy it and there are two. How many run at once depends on how many graphics cards there are, and no longer on how many experts exist.</p>
 
         <p><strong>It gets sharper with every release.</strong> Upgrading means swapping one file for a better one. Everything else in the figure stays exactly as it is.</p>
+
+        <p>So let me say it plainly, because it is easy to read past. The setup on my desk, limited as it is, could be pointed at real systems and used for real attacks, with real harm at the end of them. I am not writing this to argue that models like this should be locked away; I depend on them being open, and I am not against that. But this is a reality now, and I believe people should at least know about it and talk about it.</p>
 
         <h3>How fast this moves</h3>
 
