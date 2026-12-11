@@ -316,7 +316,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <div class="label">The setup</div>
         <dl>
           <div class="row"><dt class="label">Model</dt><dd class="value">Qwen4-35B-A3B, abliterated</dd><dd class="gloss">An open model with its refusals removed.</dd></div>
-          <div class="row"><dt class="label">Context</dt><dd class="value">131,072 tokens per agent</dd><dd class="gloss">262,144 in total, split between two agents. About 100,000 words each.</dd></div>
+          <div class="row"><dt class="label">Context</dt><dd class="value">131,072 tokens per agent</dd><dd class="gloss">Half of the server&rsquo;s 262,144, which two sessions share. About 100,000 words.</dd></div>
           <div class="row"><dt class="label">Compute</dt><dd class="value">AMD RX 7800 XT, 16 GB</dd><dd class="gloss">One mid-range gaming card. Zero cloud.</dd></div>
           <div class="row"><dt class="label">Egress</dt><dd class="value">Tor only, Whonix 18.2.4.3</dd><dd class="gloss">No direct line to the internet.</dd></div>
         </dl>
@@ -366,7 +366,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>The same model has a native context window of one million tokens. The context window is how much text a model can keep in view at once: its instructions, the conversation so far, every command it has run and every line of output that came back. For an agent this is working memory. When it fills up, the oldest material has to go, and the agent starts to forget what it has already tried.</p>
 
-        <p>I run mine at 262,144 tokens, usually written 256k, because that is what my machine&rsquo;s memory holds comfortably. The model server can give all of that to one agent, or divide it into slots so that several can work at the same time. I run two slots, so each agent gets 131,072 tokens: roughly 100,000 words, the length of one long novel. At 32k, which is what I ran before, the agent ran out of room before it could get anything useful done.</p>
+        <p>My server is set to 262,144 tokens, usually written 256k: the largest size that loaded on my machine with memory to spare. That number is a total, not what one agent gets. The server divides it into slots, one for each conversation it serves at the same time. Mine has two slots, so that the agent in the virtual machine and a second session, for instance me working from the host, can both use the model without waiting for each other. Two slots, half each: 131,072 tokens. That is the window one agent really has: roughly 100,000 words, the length of one long novel. At 32k, which is what I ran before, the agent ran out of room before it could get anything useful done.</p>
 
         <h3>The refusals come off</h3>
 
@@ -601,7 +601,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <ul class="parts">
           <li data-part="inference">
             <div class="body">
-              <p><strong>Host inference layer.</strong> <code>llama-server</code>, the server program from llama.cpp, running the abliterated 35B-A3B model locally at 256k context, split into two slots of 131,072 tokens. The host never touches Tor; it only supplies GPU compute.</p>
+              <p><strong>Host inference layer.</strong> <code>llama-server</code>, the server program from llama.cpp, running the abliterated 35B-A3B model locally. Its 256k of context is divided into two slots of 131,072 tokens, one per session. The host never touches Tor; it only supplies GPU compute.</p>
             </div>
           </li>
           <li class="annotated" data-part="gateway">
