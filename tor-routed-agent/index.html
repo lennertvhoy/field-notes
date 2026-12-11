@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes</title>
-<meta name="description" content="One afternoon, one 16 GB graphics card, no cloud, Tor-only egress. Field notes on what I built, how it works, and why the old cost curve just broke.">
+<meta name="description" content="A first working version in an afternoon, one 16 GB graphics card, no cloud, Tor-only egress. Field notes on what I built, how it works, and why the old cost curve just broke.">
 <meta name="author" content="Lennert Van Hoyweghen">
 <link rel="canonical" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">
 
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Field notes · Lennert Van Hoyweghen">
 <meta property="og:title" content="An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes">
-<meta property="og:description" content="One afternoon, one 16 GB graphics card, no cloud, Tor-only egress. Field notes on what I built, how it works, and why the old cost curve just broke.">
+<meta property="og:description" content="A first working version in an afternoon, one 16 GB graphics card, no cloud, Tor-only egress. Field notes on what I built, how it works, and why the old cost curve just broke.">
 <meta property="og:url" content="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">
 <meta property="og:image" content="https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png">
 <meta property="og:image:width" content="1200">
@@ -282,16 +282,16 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
       <div class="masthead">
         <div class="label kicker">Field notes &middot; December 2026</div>
         <h1>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h1>
-        <p class="dek">I wired a local, uncensored AI model into an isolated, Tor-only virtual machine on my home desktop in one afternoon. These are my notes on what I built, how it works, and why the old cost curve just broke.</p>
-        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12-11">11 December 2026</time><span id="read-time">13 min read</span></p>
+        <p class="dek">I wired a local, uncensored AI model into an isolated, Tor-only virtual machine on my home desktop. A first working version took one afternoon. These are my notes on what I built, how it works, and why the old cost curve just broke.</p>
+        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12-11">11 December 2026</time><span id="read-time">15 min read</span></p>
       </div>
     </div>
 
     <article class="prose">
 
-      <p class="lede">This week, out of technical curiosity, I wired up a local, uncensored, autonomous AI agent inside an isolated, Tor-routed virtual machine on my home desktop. It took an afternoon. It runs on a single consumer GPU with no cloud APIs, no billing trail, and no safety layer.</p>
+      <p class="lede">This week, out of technical curiosity, I wired up a local, uncensored, autonomous AI agent inside an isolated, Tor-routed virtual machine on my home desktop. The first working version took an afternoon; making it solid took longer. It runs on a single consumer GPU with no cloud APIs, no provider account, and no content filter.</p>
 
-      <p>Watching it actually work at interactive speed with a 256k context window was unsettling enough that I decided to write down what I built and why the cost curve just broke.</p>
+      <p>Watching it actually work at interactive speed was unsettling enough that I decided to write down what I built and why the cost curve just broke.</p>
 
       <p>That first sentence packs in a lot, so here it is again, one word at a time.</p>
 
@@ -308,13 +308,13 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <dd>The only way out of that virtual machine to the internet is through Tor, a network built to hide where traffic comes from.</dd>
       </dl>
 
-      <p>None of these five things is new. Every one of them has existed for years. What is new is that all five now fit on one ordinary desktop, run at a usable speed, and took an afternoon to put together. These notes go through what changed, how the pieces fit, and what I think it means.</p>
+      <p>None of these five things is new. Every one of them has existed for years. What is new is that all five now fit on one ordinary desktop and run at a usable speed, and that a first working version took an afternoon to put together. These notes go through what changed, how the pieces fit, and what I think it means.</p>
 
       <div class="setup" aria-label="The setup at a glance">
         <div class="label">The setup</div>
         <dl>
           <div class="row"><dt class="label">Model</dt><dd class="value">Qwen4-35B-A3B, abliterated</dd><dd class="gloss">An open model with its refusals removed.</dd></div>
-          <div class="row"><dt class="label">Context</dt><dd class="value">262,144 tokens</dd><dd class="gloss">About 200,000 words held in view at once.</dd></div>
+          <div class="row"><dt class="label">Context</dt><dd class="value">131,072 tokens per agent</dd><dd class="gloss">262,144 in total, split between two agents. About 100,000 words each.</dd></div>
           <div class="row"><dt class="label">Compute</dt><dd class="value">AMD RX 7800 XT, 16 GB</dd><dd class="gloss">One mid-range gaming card. Zero cloud.</dd></div>
           <div class="row"><dt class="label">Egress</dt><dd class="value">Tor only, Whonix 18.2.4.3</dd><dd class="gloss">No direct line to the internet.</dd></div>
         </dl>
@@ -364,7 +364,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>The same model has a native context window of one million tokens. The context window is how much text a model can keep in view at once: its instructions, the conversation so far, every command it has run and every line of output that came back. For an agent this is working memory. When it fills up, the oldest material has to go, and the agent starts to forget what it has already tried.</p>
 
-        <p>I run mine at 262,144 tokens, usually written 256k, because that is what my machine&rsquo;s memory holds comfortably. It is roughly 200,000 words, the length of two long novels. At 32k, which is what I ran before, the agent ran out of room before it could get anything useful done.</p>
+        <p>I run mine at 262,144 tokens, usually written 256k, because that is what my machine&rsquo;s memory holds comfortably. The model server can give all of that to one agent, or divide it into slots so that several can work at the same time. I run two slots, so each agent gets 131,072 tokens: roughly 100,000 words, the length of one long novel. At 32k, which is what I ran before, the agent ran out of room before it could get anything useful done.</p>
 
         <h3>The refusals come off</h3>
 
@@ -375,24 +375,26 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>This is the part people outside the field tend not to know. With a downloadable model there is no separate filter standing in front of it. Its refusals are a learned habit inside the weights themselves. Researchers found that this habit is carried largely by a single direction in the model&rsquo;s internal activity. Find that direction, subtract it from the weights, and the model stops refusing while keeping most of its ability. No retraining is needed. Hobbyists do this and publish the result within days of every major open release.</p>
 
-        <p>Once the weights are public, the safety layer is optional, and nobody can recall the file.</p>
+        <p>Once the weights are public, the refusal layer is optional, and nobody can recall the file.</p>
 
         <h3>Putting it to work</h3>
 
-        <p>I loaded an abliterated Qwen4-35B-A3B into <code>llama.cpp</code> with a 256k context window (<code>q8_0</code> KV cache), hooked it up to a local CLI coding agent (<code>pi</code>), and watched it plan, write scripts, read output, and iterate through multi-step system tasks autonomously at real-time speed.</p>
+        <p>I loaded an abliterated Qwen4-35B-A3B into <code>llama.cpp</code> with a 256k context window (<code>q8_0</code> KV cache) and hooked it up to a local CLI coding agent (<code>pi</code>) inside the Tor-only virtual machine. Then I gave the agent a small task that I could check afterwards: fetch two public pages over Tor, write a parser for them, run it, and verify the result. It did the whole thing in four autonomous turns and about 2,400 tokens, without asking me anything.</p>
 
-        <p>Three names in that sentence need a word.</p>
+        <p>Three names in there need a word.</p>
 
         <dl class="terms wide-term">
           <dt><code>llama.cpp</code></dt>
           <dd>An open-source program that runs model files on ordinary hardware and offers them to other programs through a local API.</dd>
           <dt><code>q8_0</code> KV cache</dt>
-          <dd>The KV cache is the model&rsquo;s working memory of everything in its context window. <code>q8_0</code> stores it at 8-bit precision, which halves its size at almost no cost in accuracy. At 256k tokens that saving matters.</dd>
+          <dd>The KV cache is the model&rsquo;s working memory of everything in its context window. <code>q8_0</code> stores it at 8-bit precision, which halves its size at almost no cost in accuracy. With 256k tokens to hold, that saving matters.</dd>
           <dt><code>pi</code></dt>
           <dd>A small open-source coding agent that runs in a terminal. It gives the model a shell: the model writes a command, <code>pi</code> runs it and hands back the output.</dd>
         </dl>
 
-        <p>In plain terms: I gave it a task, and it worked out the steps, wrote its own scripts, ran them, read the errors, fixed them and carried on, without waiting for me at any point.</p>
+        <p>In plain terms: I gave it a task, and it worked out the steps, wrote its own script, ran it, read the output and checked the result, without waiting for me at any point. On harder tasks it runs into errors, reads them, fixes them and carries on. That loop is what makes it an agent.</p>
+
+        <p>I do not want to oversell that run. It was a short task, and it used about 2,400 of the 131,072 tokens it had. Compression this heavy has a price, and long tasks are where it shows: a command comes out garbled, an instruction gets dropped, the agent starts going round in circles. I have not measured where that begins on mine. But that is exactly the warning. A flawed model, running for free on one gaming card, already clears this bar, and the next release will be better.</p>
 
         <p>That takes care of the first two walls. There is no provider, and the hardware is a gaming card. The third wall is where the architecture comes in.</p>
       </section>
@@ -444,7 +446,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
                 <text class="d-body" x="46" y="192">llama.cpp server</text>
                 <text class="d-mono" x="46" y="222">Qwen4-35B-A3B,</text>
                 <text class="d-mono" x="46" y="240">abliterated</text>
-                <text class="d-mono" x="46" y="266">262,144-token context</text>
+                <text class="d-mono" x="46" y="266">2 × 131,072-token slots</text>
                 <text class="d-mono" x="46" y="290">RX 7800 XT, 16 GB</text>
                 <line class="d-hair" x1="46" y1="310" x2="250" y2="310"/>
                 <text class="d-note" x="46" y="338">No Tor on the host.</text>
@@ -525,7 +527,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
                 <text class="d-label" x="40" y="96">THE MODEL</text>
                 <text class="d-body" x="40" y="123">llama.cpp server</text>
                 <text class="d-mono" x="40" y="147">Qwen4-35B-A3B, abliterated</text>
-                <text class="d-mono" x="40" y="166">262,144-token context, 16 GB card</text>
+                <text class="d-mono" x="40" y="166">2 × 131k slots, 16 GB card</text>
                 <text class="d-note" x="40" y="188">No Tor on the host. No cloud.</text>
               </g>
 
@@ -597,7 +599,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <ul class="parts">
           <li data-part="inference">
             <div class="body">
-              <p><strong>Host inference layer.</strong> <code>llama-server</code>, the server program from llama.cpp, running the abliterated 35B-A3B model locally at 256k context. The host never touches Tor; it only supplies GPU compute.</p>
+              <p><strong>Host inference layer.</strong> <code>llama-server</code>, the server program from llama.cpp, running the abliterated 35B-A3B model locally at 256k context, split into two slots of 131,072 tokens. The host never touches Tor; it only supplies GPU compute.</p>
             </div>
           </li>
           <li class="annotated" data-part="gateway">
@@ -614,7 +616,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
           </li>
           <li data-part="bridge">
             <div class="body">
-              <p><strong>Local-only bridge.</strong> A narrow local tunnel exposing <em>only</em> the inference endpoint from the host into the isolated Workstation. <span class="more">This is the one deliberate opening in the wall. The agent has to reach the model, and the model lives on the host because that is where the graphics card is. The bridge carries prompts in and answers out, and leads nowhere else.</span></p>
+              <p><strong>Local-only bridge.</strong> A narrow local tunnel exposing <em>only</em> the inference endpoint from the host into the isolated Workstation. <span class="more">This is the one deliberate opening in the wall. The agent has to reach the model, and the model lives on the host because that is where the graphics card is. The bridge carries prompts in and answers out, and leads nowhere else. Narrow does not mean trusted. Anything the agent reads on the internet can end up in a prompt, so I treat the model server as exposed: it runs under an ordinary user account with no administrator rights, and a small proxy in front of it passes the few requests an agent needs and refuses everything else. All the server can do is return text. It cannot run commands on the host.</span></p>
             </div>
           </li>
           <li data-part="workstation">
@@ -639,7 +641,14 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p class="aside-note">Note: I&rsquo;m keeping the repo, scripts, and configs private. The topology alone is enough to show how low the bar is.</p>
 
-        <p>It is fair to ask whether writing even this much does more harm than good. Realistically, I am not holding anyone back by keeping my repo private, and I am not helping anyone along by describing it. Every component is public, free and documented by the people who built it. Hand these notes to a cheap coding agent and it could probably build the rest. That is exactly how low the bar is. Whoever wants to misuse this does not need me. The people who have not heard of it yet are mostly the ones who will have to defend against it.</p>
+        <div class="annotated">
+          <p>It is fair to ask whether writing even this much does more harm than good. Ideas are not harmless. In 1517 Martin Luther wrote ninety-five theses against the sale of indulgences, in Latin, for a debate among scholars. Within weeks, printers in Leipzig, Nuremberg and Basel had reprinted them, and nobody could call them back. The printing press had made copying cheaper than censoring. Open weights on a gaming card are the same thing over again. Publishing a topology is not neutral, and I am not pretending it is.</p>
+          <aside class="note"><b>Ninety-five Theses</b>Luther&rsquo;s objections to indulgences: certificates the Church sold that promised less punishment for sins. They set off the Reformation.</aside>
+        </div>
+
+        <p>Responsibility for this is shared, and none of it disappears. The AI labs built the press. A lab that publishes open weights knows by now that the refusals come off within days, and that it cannot recall the file. My part is basic hygiene: no scripts, no configs, nothing that runs as it stands. Realistically, that does not hold anyone back. Every component is public, free and documented by the people who built it. Hand these notes to a cheap coding agent and it could probably build the rest. That is exactly how low the bar is. Whoever wants to misuse this does not need me.</p>
+
+        <p>The rest sits with everyone who runs systems today. Waiting for the labs or the regulators to un-invent the press is not a security strategy. The people who have not heard of this yet are mostly the ones who will have to defend against it, and staying silent only keeps them in the dark.</p>
 
         <h3>What this stack produces out of the box</h3>
 
@@ -652,7 +661,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
           </li>
           <li>
             <span class="label">Sustained autonomy</span>
-            <span>At 256k context, the agent can ingest large logs, write custom tooling, debug its own failures, and pivot strategies for the cost of household electricity. <span class="wall">That was the second.</span></span>
+            <span>At 131k tokens per agent, it can ingest large logs, write custom tooling, debug its own failures, and pivot strategies for the cost of household electricity. <span class="wall">That was the second.</span></span>
           </li>
           <li>
             <span class="label">Zero clearnet attribution</span>
@@ -661,7 +670,12 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         </ul>
 
         <div class="annotated">
-          <p>No cluster, no zero-day broker, no budget. One afternoon, open-source virtualization, and a 16 GB graphics card.</p>
+          <p>Tor is the zero-cost baseline, not a universal key. Plenty of targets block Tor exits outright, and a WAF that drops them is doing its job. The claim here is narrower: attribution-free egress now works out of the box, for free. A different exit hop changes access, not the cost curve.</p>
+          <aside class="note"><b>WAF</b>Web application firewall: a filter in front of a website that turns away traffic it does not trust. The addresses of Tor&rsquo;s exit relays are public, so blocking them is easy.</aside>
+        </div>
+
+        <div class="annotated">
+          <p>No cluster, no zero-day broker, no budget. An afternoon for the first working version, open-source virtualization, and a 16 GB graphics card.</p>
           <aside class="note"><b>Zero-day broker</b>A firm that buys and sells undisclosed software flaws, often for six or seven figures each.</aside>
         </div>
       </section>
@@ -672,16 +686,16 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>I build on open source. I rely on local-first computing, open-weight models, and privacy tools like Whonix. Locking all capable AI behind three corporate APIs is its own kind of dead end.</p>
 
-        <p>The openness I depend on is the same openness that made this afternoon possible. That is the tension.</p>
+        <p>The openness I depend on is the same openness that made this setup possible. That is the tension.</p>
 
         <p>Security people have a word for tools like this: dual-use. The same tool serves the defender and the attacker. The classic example is Metasploit, a free framework first released in 2003 that packages known attacks into ready-made modules. A professional uses it to test whether a client&rsquo;s systems hold up. A criminal can use the same modules to break in. The standard answer has been that attackers had these techniques anyway, and that defenders gain more from being able to test themselves.</p>
 
         <div class="annotated">
-          <p>And in this setup I never had to hand the agent Metasploit, or anything else. Inside the Workstation it runs with <code>sudo</code> &mdash; the administrator rights that let a user install software and reconfigure the machine. So Metasploit, and the rest of Kali Linux (the Linux distribution that bundles hundreds of these security tools in one place), are one command away. The agent installs them itself, in the middle of pursuing a goal. The toolbox assembles itself.</p>
-          <aside class="note"><b>sudo</b>Administrator (root) rights inside a machine. The agent holds them in the Workstation, a throwaway VM with no network of its own. The host still runs the VMs rootless, with no such rights of its own.</aside>
+          <p>And in this setup I never had to hand the agent Metasploit, or anything else. Inside the Workstation it runs with <code>sudo</code> &mdash; the administrator rights that let a user install software and reconfigure the machine. So Metasploit, and the rest of Kali Linux (the Linux distribution that bundles hundreds of these security tools in one place), are one command away. Nothing in the setup stops the agent from installing them itself, in the middle of pursuing a goal. I have not had it do that. The point is that it could: the toolbox assembles itself.</p>
+          <aside class="note"><b>sudo</b>Administrator (root) rights inside a machine. The agent holds them in the Workstation, an isolated VM with no network of its own. The host still runs the VMs rootless, with no such rights of its own.</aside>
         </div>
 
-        <p>At the same time, watching these pieces snap together makes the old Metasploit comparison feel dated. Dual-use tools have always armed both sides, but Metasploit still required a human operator to think, adapt, and chain steps together. An autonomous agent with a shell and a 256k context window doesn&rsquo;t get tired, doesn&rsquo;t scale linearly with human skill, and gets sharper every time a more efficient open-weight model drops.</p>
+        <p>At the same time, watching these pieces snap together makes the old Metasploit comparison feel dated. Dual-use tools have always armed both sides, but Metasploit still required a human operator to think, adapt, and chain steps together. An autonomous agent with a shell and a 131k context window doesn&rsquo;t get tired, doesn&rsquo;t scale linearly with human skill, and gets sharper every time a more efficient open-weight model drops.</p>
 
         <p>Take those three in turn.</p>
 
@@ -700,7 +714,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
           <aside class="note"><b>METR, November 2026</b>Doubling time 3.61 months, with a 95% interval of 2.1 to 4.9. Measured on software tasks, at a 50% success rate.</aside>
         </div>
 
-        <p>Those figures are for the best cloud models. Local models follow at a short and steady distance. Epoch AI finds that the best open-weight models <a href="https://epoch.ai/data-insights/open-closed-eci-gap">trail the closed frontier by about four months</a>, and that models small enough for a single consumer GPU <a href="https://epoch.ai/data-insights/consumer-gpu-model-gap">match the frontier after six to twelve months</a>.</p>
+        <p>Those figures are for frontier lab models on verifiable software tasks, not for messy real-world operations. Local models follow at a short and steady distance. Epoch AI finds that the best open-weight models <a href="https://epoch.ai/data-insights/open-closed-eci-gap">trail the closed frontier by about four months</a>, and that models small enough for a single consumer GPU <a href="https://epoch.ai/data-insights/consumer-gpu-model-gap">match the frontier after six to twelve months</a>.</p>
 
         <p>Put together, the realistic expectation is this. Whatever the best cloud model can do today, a single consumer graphics card will be doing within about a year. By then, if the trend holds, the cloud models will be finishing tasks ten times as long.</p>
 
@@ -719,7 +733,9 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>That scarcity is going away.</p>
 
-        <p>There is a line from the American gun debate: the only thing that stops a bad guy with a gun is a good guy with a gun. As a claim about guns it is disputed, to put it mildly. It keeps coming to mind anyway, because of where all of this points. If an attacker&rsquo;s patience, persistence and adaptability now cost about as much as leaving a gaming PC on overnight, defenders cannot answer by hiring more people. What can keep up with an agent is another agent: one that probes your own systems before someone else&rsquo;s does, reads the logs no person has time to read, and doesn&rsquo;t get tired either.</p>
+        <p>Defence has the harder job. An attacker needs one way in. A defender has to close all of them. If an attacker&rsquo;s patience, persistence and adaptability now cost about as much as leaving a gaming PC on overnight, defenders cannot answer by hiring more people. What can keep up with an agent is another agent, and the best place for it is before the fight starts: one that probes your own systems before someone else&rsquo;s does, patches what it finds, reads the logs no person has time to read, and corrects the slow drift between how a system was set up and how it actually runs. No team has enough people for that. An agent doesn&rsquo;t get tired there either.</p>
+
+        <p>There is a line from the American gun debate: the only thing that stops a bad guy with a gun is a good guy with a gun. As a claim about guns it is disputed, to put it mildly. It keeps coming to mind anyway, because of where all of this points.</p>
 
         <blockquote class="thesis" id="thesis">
           <p><span class="q">&ldquo;</span>The uncomfortable truth we may be faced with is that in the near future, the only thing capable of stopping a bad guy with an AI agent is <mark>a good guy with an AI agent.</mark> As controversial as the original idiom is, I fear this version of it might actually be true.<span class="q">&rdquo;</span></p>
