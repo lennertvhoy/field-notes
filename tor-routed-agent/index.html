@@ -314,7 +314,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <div class="label kicker">Field notes &middot; December 2026</div>
         <h1>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h1>
         <p class="dek">I wired a local, uncensored AI model into an isolated, Tor-only virtual machine on my home desktop. A first working version took one afternoon. These are my notes on what I built, how it works, and why the old cost curve just broke.</p>
-        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12-11">11 December 2026</time><span id="read-time">21 min read</span></p>
+        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12-11">11 December 2026</time><span id="read-time">22 min read</span></p>
       </div>
     </div>
 
@@ -814,13 +814,13 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <p>The gap is narrowest on structured office-style work and on reading images, and widest on the hardest reasoning, where Astra answers about three expert questions in four and mine about one in nine. The price gap goes the other way, by a long way.</p>
 
         <div class="annotated">
-          <p>The column that matters most here is Terminal-Bench 4.1: a model gets a command line and a job to finish, which is the loop my agent runs. Mine finishes about one job in five. The top models finish three in five to two in three. My runs were clear goals against weak targets, the easy end of that scale, and that was enough for everything in these notes.</p>
+          <p>The test that matters most here is Terminal-Bench 4.1: a model gets a command line and a job to finish, which is the loop my agent runs. Mine finishes about one job in five. The top models finish three in five to two in three. My runs were clear goals against weak targets, the easy end of that scale, and that was enough for everything in these notes.</p>
           <aside class="note"><b>Terminal-Bench</b>A test in which a model is given a computer terminal and tasks such as installing software, fixing a broken setup or finding a bug. Each task is either completed or not.</aside>
         </div>
 
         <p>Two rows read the other way. Kimi K3.1 Pro, an open-weight model, scores 68% on Terminal-Bench 4.1, level with the best closed models, but it has about 2.8 trillion parameters and needs far more than a gaming card. DeepSeek V4.1 Flash, cheap to rent at $0.30 per million tokens read, scores 32.4: the kind of assistant that could build the rest from these notes.</p>
 
-        <p>One model is missing from the chart because nobody outside Anthropic can test it. On 10 December, Anthropic <a href="https://www.anthropic.com/news/risk-report-updates">disclosed &ldquo;Model 7&rdquo;</a>, its best internal model, which has not been released. It published no scores for it, but its own capability index puts Model 7 at about 187, against about 177 for Claude Opus 5.5 and 179 for Claude Mythos 5.2, with error bars that overlap (my reading of Anthropic&rsquo;s chart). That index is Anthropic&rsquo;s own and not the one in my chart, so Model 7 gets no bar. Read it as the next rung above the top, roughly a quarter of a year of Anthropic&rsquo;s recent progress ahead.</p>
+        <p>One model is missing from the chart because nobody outside Anthropic can test it. On 10 December, Anthropic <a href="https://www.anthropic.com/news/risk-report-updates">disclosed &ldquo;Model 7&rdquo;</a>, its best internal model, which has not been released. It published no scores for it, but its own capability index puts Model 7 at about 187, against about 177 for Claude Opus 5.5 and 179 for Claude Mythos 5.2, with error bars that overlap (my reading of Anthropic&rsquo;s chart). That index is Anthropic&rsquo;s own and not the one in my chart, so Model 7 gets no bar. Read it as a rung above the released models: at the 33 points a year Anthropic reports for its recent progress, about three months ahead.</p>
 
         <p>One caution. These are the scores of the original model. My copy is compressed and has its refusals removed, and I would expect it to score somewhat lower.</p>
 
