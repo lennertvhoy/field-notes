@@ -289,9 +289,9 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
     <article class="prose">
 
-      <p class="lede">This week, out of technical curiosity, I wired up a local, uncensored, autonomous AI agent inside an isolated, Tor-routed virtual machine on my home desktop. The first working version took an afternoon; making it solid took longer. It runs on a single consumer GPU with no cloud APIs, no provider account, and no content filter.</p>
+      <p class="lede">Over the past few weeks, out of technical curiosity, I have been wiring up a local, uncensored, autonomous AI agent inside an isolated, Tor-routed virtual machine on my home desktop. The first working version took an afternoon. Making it solid took longer. It runs on a single consumer GPU with no cloud APIs, no provider account, and no content filter.</p>
 
-      <p>I have used AI agents daily since the early AutoGPT days in 2023, back when they burned through API credits getting stuck in loops. Ever since, I wanted a model on my own hardware that could drive an agent well enough, at a speed I could work with. I kept trying on this same desktop, and it always fell short. This week it worked.</p>
+      <p>I have used AI agents daily since the early AutoGPT days in 2023, back when they burned through API credits getting stuck in loops. Ever since, I wanted a model on my own hardware that could drive an agent well enough, at a speed I could work with. I kept trying on this same desktop for well over a year, and it always fell short. In the last few weeks it finally came together.</p>
 
       <p>Watching it actually run at interactive speed made the implications clear, and they are sobering. What I can do on a gaming PC that is a few years old, anyone can do &mdash; including people with very different goals than mine. That was unsettling enough that I decided to write down what I built and why the cost curve just broke.</p>
 
@@ -323,7 +323,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
       </div>
 
       <ol class="toc label" aria-label="In these notes">
-        <li><a href="#what-changed">What changed this week</a></li>
+        <li><a href="#what-changed">What changed</a></li>
         <li><a href="#architecture">The architecture</a></li>
         <li><a href="#tension">The dual-use tension</a></li>
         <li><a href="#implications">Where this leaves us</a></li>
@@ -331,7 +331,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
       <!-- 1 -->
       <section id="what-changed">
-        <h2><span class="n">1</span>What changed this week</h2>
+        <h2><span class="n">1</span>What changed</h2>
 
         <p>Until recently, anyone who wanted an AI system to carry out long tasks on its own hit three practical walls.</p>
 
@@ -353,7 +353,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <h3>A big model at a small model&rsquo;s price</h3>
 
-        <p>Last week, Alibaba released <strong>Qwen4-35B-A3B</strong> under Apache 2.0. That is a permissive licence: anyone can download the weights, the multi-gigabyte file of numbers that <em>is</em> the model, and use them for anything, with no account and no questions asked.</p>
+        <p>Earlier this month, Alibaba released <strong>Qwen4-35B-A3B</strong> under Apache 2.0. That is a permissive licence: anyone can download the weights, the multi-gigabyte file of numbers that <em>is</em> the model, and use them for anything, with no account and no questions asked.</p>
 
         <div class="annotated">
           <p>The name describes the trick. The model has 35 billion parameters in total, but only about 3 billion are active for any given token. The design is called a sparse Mixture of Experts. The network is divided into many specialist blocks, and for each piece of text it produces, a small router picks the few blocks that are relevant and leaves the rest idle. You pay in memory for 35 billion parameters and in computation for about 3 billion.</p>
