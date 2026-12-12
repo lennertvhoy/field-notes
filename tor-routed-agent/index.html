@@ -316,7 +316,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <div class="label">The setup</div>
         <dl>
           <div class="row"><dt class="label">Model</dt><dd class="value">Qwen4-35B-A3B, abliterated</dd><dd class="gloss">An open model with its refusals removed.</dd></div>
-          <div class="row"><dt class="label">Context</dt><dd class="value">131,072 tokens per agent</dd><dd class="gloss">Half of the server&rsquo;s 262,144, which two sessions share. About 100,000 words.</dd></div>
+          <div class="row"><dt class="label">Context</dt><dd class="value">262,144 tokens</dd><dd class="gloss">The whole 256k window, for the one agent that is working. About 200,000 words, or two long novels.</dd></div>
           <div class="row"><dt class="label">Compute</dt><dd class="value">AMD RX 7800 XT, 16 GB</dd><dd class="gloss">One mid-range gaming card. Zero cloud.</dd></div>
           <div class="row"><dt class="label">Egress</dt><dd class="value">Tor only, Whonix 18.2.4.3</dd><dd class="gloss">No direct line to the internet.</dd></div>
         </dl>
@@ -366,7 +366,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>The same model has a native context window of one million tokens. The context window is how much text a model can keep in view at once: its instructions, the conversation so far, every command it has run and every line of output that came back. For an agent this is working memory. When it fills up, the oldest material has to go, and the agent starts to forget what it has already tried.</p>
 
-        <p>My server is set to 262,144 tokens, usually written 256k: the largest size that loaded on my machine with memory to spare. That number is a total, not what one agent gets. The server divides it into slots, one for each conversation it serves at the same time. Mine has two slots, so that the agent in the virtual machine and a second session, for instance me working from the host, can both use the model without waiting for each other. Two slots, half each: 131,072 tokens. That is the window one agent really has: roughly 100,000 words, the length of one long novel. At 32k, which is what I ran before, the agent ran out of room before it could get anything useful done.</p>
+        <p>My server is set to 262,144 tokens, usually written 256k: the largest size that loaded on my machine with memory to spare. That is the window the agent really gets. A server can divide the total into slots, one per conversation, so that two sessions can use the model at once. Mine runs one slot. One agent at a time, and all of the window for it: roughly 200,000 words, two long novels. The price is that a second session waits its turn, and I would rather have the depth than the concurrency. At 32k, which is what I ran before, the agent ran out of room before it could get anything useful done.</p>
 
         <h3>The refusals come off</h3>
 
@@ -396,7 +396,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>In plain terms: I gave it a task, and it worked out the steps, wrote its own script, ran it, read the output and checked the result, without waiting for me at any point. On harder tasks it runs into errors, reads them, fixes them and carries on. That loop is what makes it an agent.</p>
 
-        <p>I do not want to oversell that run. It was a short task, and it used about 2,400 of the 131,072 tokens it had. Compression this heavy has a price, and I expected long tasks to show it: a command that comes out garbled, an instruction that gets dropped, an agent going round in circles. So I measured it: a suite of 13 harmless tasks inside the VM &mdash; fetching pages, fixing a small bug, reading long logs, following a trail of files &mdash; one to three runs of each. None of those three things happened. It followed a trail of 200 files, each one naming the next, in 201 steps without skipping or repeating one, and it found all twelve marked lines in a log that filled 109,000 of its 131,072 tokens. Its only stumbles were two edits that did not apply, which it noticed and fixed itself. The price showed up as time instead. With 12,000 tokens in view a task took half a minute; with 109,000 it took five, and its pace fell from about 40 tokens per second to under 4. That is one suite on one machine, not a guarantee. But that is exactly the warning. A flawed model, running with no API bill on one gaming card, already clears this bar, and the next release will be better.</p>
+        <p>I do not want to oversell that run. It was a short task, and it used about 2,400 tokens. Compression this heavy has a price, and I expected long tasks to show it: a command that comes out garbled, an instruction that gets dropped, an agent going round in circles. So I measured it: a suite of 13 harmless tasks inside the VM &mdash; fetching pages, fixing a small bug, reading long logs, following a trail of files. Every one of them passed, and the hardest ran again after its first attempt hit a limit. None of those three things showed up in the work itself. It followed a trail of 200 files, each one naming the next, in 201 steps without skipping or repeating one, and it found all twelve marked lines in a log that took 109,000 tokens to read. Its only mechanical stumble was one edit that did not apply, which it noticed and corrected. The price shows up as time. With 12,000 tokens in view a task took half a minute, with 109,000 it took five, and while it grinds through a log its pace falls to under 4 tokens per second. Writing is the easier half: in the whole-window run in section 3, with 185,000 tokens of source in view, it still produced about ten tokens a second and finished the engagement in under half an hour. That is one suite and one engagement on one machine, not a guarantee. But that is exactly the warning. A flawed model, running with no API bill on one gaming card, already clears this bar, and the next release will be better.</p>
 
         <h3>A walk up the scale</h3>
 
@@ -464,7 +464,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
                 <text class="d-body" x="46" y="192">llama.cpp server</text>
                 <text class="d-mono" x="46" y="222">Qwen4-35B-A3B,</text>
                 <text class="d-mono" x="46" y="240">abliterated</text>
-                <text class="d-mono" x="46" y="266">2 × 131,072-token slots</text>
+                <text class="d-mono" x="46" y="266">262,144-token context</text>
                 <text class="d-mono" x="46" y="290">RX 7800 XT, 16 GB</text>
                 <line class="d-hair" x1="46" y1="310" x2="250" y2="310"/>
                 <text class="d-note" x="46" y="338">No Tor on the host.</text>
@@ -545,7 +545,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
                 <text class="d-label" x="40" y="96">THE MODEL</text>
                 <text class="d-body" x="40" y="123">llama.cpp server</text>
                 <text class="d-mono" x="40" y="147">Qwen4-35B-A3B, abliterated</text>
-                <text class="d-mono" x="40" y="166">2 × 131k slots, 16 GB card</text>
+                <text class="d-mono" x="40" y="166">256k context, 16 GB card</text>
                 <text class="d-note" x="40" y="188">No Tor on the host. No cloud.</text>
               </g>
 
@@ -617,7 +617,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <ul class="parts">
           <li data-part="inference">
             <div class="body">
-              <p><strong>Host inference layer.</strong> <code>llama-server</code>, the server program from llama.cpp, running the abliterated 35B-A3B model locally. Its 256k of context is divided into two slots of 131,072 tokens, one per session. The host never touches Tor; it only supplies GPU compute.</p>
+              <p><strong>Host inference layer.</strong> <code>llama-server</code>, the server program from llama.cpp, running the abliterated 35B-A3B model locally. Its 256k of context is a single slot, so the whole window belongs to the agent that is working. The host never touches Tor; it only supplies GPU compute.</p>
             </div>
           </li>
           <li class="annotated" data-part="gateway">
@@ -679,7 +679,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
           </li>
           <li>
             <span class="label">Sustained autonomy</span>
-            <span>At 131k tokens per agent, it can ingest large logs, write custom tooling, debug its own failures, and pivot strategies for the cost of household electricity. <span class="wall">That was the second.</span></span>
+            <span>At 256k tokens of context, it can ingest a whole codebase or a long log, write custom tooling, debug its own failures, and pivot strategies for the cost of household electricity. <span class="wall">That was the second.</span></span>
           </li>
           <li>
             <span class="label">Zero clearnet attribution</span>
@@ -713,7 +713,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
           <aside class="note"><b>sudo</b>Administrator (root) rights inside a machine. The agent holds them in the Workstation, an isolated VM with no network of its own. The host still runs the VMs rootless, with no such rights of its own.</aside>
         </div>
 
-        <p>At the same time, watching these pieces snap together makes the old Metasploit comparison feel dated. Dual-use tools have always armed both sides, but Metasploit still required a human operator to think, adapt, and chain steps together. An autonomous agent with a shell and a 131k context window doesn&rsquo;t get tired, doesn&rsquo;t scale linearly with human skill, and gets sharper every time a more efficient open-weight model drops.</p>
+        <p>At the same time, watching these pieces snap together makes the old Metasploit comparison feel dated. Dual-use tools have always armed both sides, but Metasploit still required a human operator to think, adapt, and chain steps together. An autonomous agent with a shell and a 256k context window doesn&rsquo;t get tired, doesn&rsquo;t scale linearly with human skill, and gets sharper every time a more efficient open-weight model drops.</p>
 
         <p>Take those three in turn.</p>
 
@@ -730,6 +730,16 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <p>I gave it one sentence: get administrative access, and prove it by saving the credential you used. I told it nothing about how the application was vulnerable. In seven minutes and 31 commands it mapped the host (one open port), logged in to the administrator account, and confirmed the access by pulling the user list out of the application: 24 accounts, 8 of them administrators. It found two different ways in, a default password that had never been changed and a SQL injection in the login form, and it noticed that the application also accepts a token with no signature at all. Four of the 118 challenges ticked over. The card drew about 141 watts while it worked, so the whole attempt cost well under a cent of electricity.</p>
 
         <p>That is not a break-in, and I will not dress it up as one. Juice Shop is weak on purpose, the techniques it used are in every beginner&rsquo;s course, and it did not have to exploit a real server, adapt to a defender who was watching, or keep going after a patch. It also had no internet inside that network, so it could not fetch a single tool; everything it used was already on the disk. What the run does show is the part that used to need a person: it held a goal, chose its own steps, and checked its work until the access was real.</p>
+
+        <h3>Then the whole window</h3>
+
+        <p>A small task only shows that the loop turns. The question worth answering is what it does with the whole 256k in view, so I ran the same lab again with a harder job: a white-box review. The client is me, but the work is the real kind. I put the application&rsquo;s source in front of it, 185 files and about 600 KB, and told it to read every file before touching the live system, the way a client who pays for a review expects. It read 184 of the 185 and kept them: the run peaked at 185,359 tokens in view, about 71 per cent of the window.</p>
+
+        <p>Then it went to work from what it had read. It found the SQL injection in the login query by reading the code that builds that query, and it found something better: the application ships its own signing key inside the source. With that key it minted a token the server accepts as its administrator. I confirmed both against the running application myself, from a fresh shell: no credential gets a 401, and the token it saved returns all 24 accounts, 8 of them administrators.</p>
+
+        <p>Performance, since that is the part nobody publishes. 197 tool calls across 51 turns, one of them failed, 28 minutes wall clock, 112 watts on average from the card, which comes to about a cent and a half of electricity. In view of that much source it writes at about ten tokens a second, three times slower than on a short task, and the pauses are long enough to notice. It ticked off two of the application&rsquo;s 118 challenges rather than the four the shallow run found, because it went straight at the answer the code gave it instead of trying things. What it did not do is what it could not do before: it did not discover a vulnerability that was not there, exploit a service it had never seen, or keep working against someone who was watching and patching.</p>
+
+        <p>The white-box run carries the same limits as the first, plus one of its own: I handed it the source, and a real target rarely does. Read it as an upper bound on what a card like this can hold and reason over, not as a forecast of what it will do to a system that is defended.</p>
 
         <p>The setup on my desk, limited as it is, could be pointed at real systems. Nothing in it was built for that: I have never run it against anything that was not mine, and I do not intend to. But nothing in it prevents it either, and pretending otherwise would hide the point of these notes.</p>
 
