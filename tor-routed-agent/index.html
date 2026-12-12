@@ -249,6 +249,14 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
   .ladder .who small { display: block; margin: 0.1rem 0 0; }
 }
 
+/* Head-to-head table */
+.vs { width: 100%; border-collapse: collapse; margin: 0 0 1.25em; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.vs caption { caption-side: bottom; padding-top: 0.5rem; text-align: left; font-size: 0.85rem; font-style: italic; color: var(--muted); }
+.vs th, .vs td { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--rule); text-align: right; }
+.vs th:first-child, .vs td:first-child { text-align: left; padding-left: 0; }
+.vs thead th { font-family: var(--mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--ink); }
+.vs td:last-child { color: var(--accent); font-weight: 600; }
+
 /* The thesis, in full */
 .prose section > .thesis { max-width: none; }
 .thesis { position: relative; isolation: isolate; margin: 3.25rem 0 0; padding: clamp(2rem, 6vw, 4rem) 0 clamp(2rem, 6vw, 3.5rem); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
@@ -794,6 +802,16 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         </figure>
 
         <p>At the top, Claude Fable 5.2 scores 64.8. Mine scores 24.7, forty points behind. That is about where Anthropic&rsquo;s smaller models land when they are set to think less (Claude Sonnet 5.5 at its lowest setting scores 25.6), and well above the median of 14 for open models of its size.</p>
+
+        <p>Set against GPT-6.3 Astra, the strongest OpenAI model, the picture is uneven:</p>
+
+        <table class="vs">
+          <caption>Artificial Analysis, 12 December 2026. Astra at its max setting, mine as in figure 2. The electricity figure is from my own measurements above.</caption>
+          <thead><tr><th scope="col">Test</th><th scope="col">GPT-6.3 Astra</th><th scope="col">Mine</th></tr></thead>
+          <tbody><tr><td>Intelligence Index (overall)</td><td>64.0</td><td>24.7</td></tr><tr><td>Terminal-Bench 4.1 (command-line jobs)</td><td>66%</td><td>21%</td></tr><tr><td>FrontierCode 2.0 (coding)</td><td>48%</td><td>16%</td></tr><tr><td>HLE-Diamond (expert exam questions)</td><td>74%</td><td>11%</td></tr><tr><td>AutomationBench (office workflows)</td><td>76%</td><td>58%</td></tr><tr><td>MMMU-Pro (reading images)</td><td>88%</td><td>76%</td></tr><tr><td>Price per million tokens written</td><td>$40</td><td>about €1 of electricity</td></tr></tbody>
+        </table>
+
+        <p>The gap is narrowest on structured office-style work and on reading images, and widest on the hardest reasoning, where Astra answers about three expert questions in four and mine about one in nine. The price gap goes the other way, by a long way.</p>
 
         <div class="annotated">
           <p>The column that matters most here is Terminal-Bench 4.1: a model gets a command line and a job to finish, which is the loop my agent runs. Mine finishes about one job in five. The top models finish three in five to two in three. My runs were clear goals against weak targets, the easy end of that scale, and that was enough for everything in these notes.</p>
