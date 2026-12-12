@@ -26,7 +26,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230d1422'/%3E%3Cpath d='M9 16h14' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='7' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='25' cy='16' r='3.2' fill='%2393b4ff' stroke='%2393b4ff' stroke-width='2'/%3E%3C/svg%3E">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes","author":{"@type":"Person","name":"Lennert Van Hoyweghen","url":"https://lennertvhoy.github.io/"},"datePublished":"2026-12-11","url":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/","image":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png"}
+{"@context":"https://schema.org","@type":"Article","headline":"An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes","author":{"@type":"Person","name":"Lennert Van Hoyweghen","url":"https://lennertvhoy.github.io/"},"datePublished":"2026-12-11","dateModified":"2026-12-12","url":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/","image":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png"}
 </script>
 
 <style>
@@ -226,6 +226,29 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 .figure figcaption { padding: 0.75rem clamp(0.75rem, 2.5vw, 1.5rem); border-top: 1px solid var(--rule); background: var(--paper); color: var(--muted); font-size: 0.95rem; font-style: italic; }
 .figure figcaption .label { font-style: normal; color: var(--ink); margin-right: 0.5rem; }
 
+/* The scale of ability (figure 2) */
+.ladder { list-style: none; margin: 0; padding: 0; }
+.ladder-head { display: none; }
+.ladder li { display: grid; grid-template-columns: minmax(0, 1fr) 3.3rem 3.6rem; grid-template-areas: "who who who" "bar idx tb"; align-items: center; column-gap: 0.7rem; row-gap: 0.15rem; padding-block: 0.6rem; border-top: 1px solid var(--rule); }
+.ladder li:first-of-type { border-top: 0; }
+.ladder .who { grid-area: who; }
+.ladder .who b { font-weight: 600; }
+.ladder .who small { display: inline; margin-left: 0.5rem; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.04em; color: var(--muted); }
+.ladder .bar { grid-area: bar; display: block; height: 0.9rem; background: var(--accent-soft); }
+.ladder .bar i { display: block; height: 100%; background: var(--ink); }
+.ladder .idx, .ladder .tb { font-family: var(--mono); font-size: 0.85rem; text-align: right; font-variant-numeric: tabular-nums; }
+.ladder .idx { grid-area: idx; font-weight: 600; }
+.ladder .tb { grid-area: tb; color: var(--muted); }
+.ladder .me .bar i { background: var(--accent); }
+.ladder .me .who b, .ladder .me .idx { color: var(--accent); }
+@media (min-width: 44rem) {
+  .ladder-head { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 3.6rem 7.2rem; column-gap: 0.9rem; padding-bottom: 0.5rem; color: var(--muted); }
+  .ladder-head span { white-space: nowrap; }
+  .ladder-head span:nth-child(3), .ladder-head span:nth-child(4) { text-align: right; }
+  .ladder li { grid-template-columns: 15rem minmax(0, 1fr) 3.6rem 7.2rem; grid-template-areas: "who bar idx tb"; column-gap: 0.9rem; }
+  .ladder .who small { display: block; margin: 0.1rem 0 0; }
+}
+
 /* The thesis, in full */
 .prose section > .thesis { max-width: none; }
 .thesis { position: relative; isolation: isolate; margin: 3.25rem 0 0; padding: clamp(2rem, 6vw, 4rem) 0 clamp(2rem, 6vw, 3.5rem); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
@@ -283,7 +306,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <div class="label kicker">Field notes &middot; December 2026</div>
         <h1>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h1>
         <p class="dek">I wired a local, uncensored AI model into an isolated, Tor-only virtual machine on my home desktop. A first working version took one afternoon. These are my notes on what I built, how it works, and why the old cost curve just broke.</p>
-        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12-11">11 December 2026</time><span id="read-time">20 min read</span></p>
+        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12-11">11 December 2026</time><span id="read-time">21 min read</span></p>
       </div>
     </div>
 
@@ -414,7 +437,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>Then the running cost. The card is rated at 263&nbsp;watts. While the agent worked through my tests it drew 129 on average, measured every 15 seconds, and 218 at its peak. Count about 250 for the whole PC; that part is an estimate, not a meter reading. At the EU&rsquo;s average household price, <a href="https://www.euronews.com/2026/11/12/eu-household-electricity-and-gas-prices-fell-in-the-first-half-of-2026-who-pays-the-most">about 28 cents per kilowatt-hour</a> in the first half of 2026 according to Eurostat, that comes to seven cents an hour, or under &euro;1.70 for a full day and night. At the average pace of my tests the model writes about 1.7 million tokens in that time. A million tokens cost me roughly one euro: about half that on short tasks, about five with a long text in view.</p>
 
-        <p>That is not a bargain, and it is worth being honest about. Anthropic <a href="https://platform.claude.com/docs/en/about-claude/pricing">charges</a> $40 per million tokens written by Claude Fable 5.2, the most capable model it sells to everyone, and from $0.50 for its smallest one. So a lab&rsquo;s small model costs less than my electricity, and its large one is far ahead of anything on my desk. On price per token and on ability, the gaming card loses. What it removes is everything around the price: the account, the payment card, the log with a name in it, and the filter. Anthropic builds safeguards for cybersecurity into the model it sells publicly, and offers its advanced cyber capabilities only to <a href="https://www.anthropic.com/claude/fable">security teams that apply and are verified</a>. The file on my disk asks nobody.</p>
+        <p>That is not a bargain, and it is worth being honest about. Anthropic <a href="https://platform.claude.com/docs/en/about-claude/pricing">charges</a> $40 per million tokens written by Claude Fable 5.2, the most capable model it sells to everyone, and from $0.50 for its smallest one. So a lab&rsquo;s small model costs less than my electricity, and its large one is far ahead of anything on my desk. On price per token and on ability, the gaming card loses (I put numbers on the ability gap in section 3). What it removes is everything around the price: the account, the payment card, the log with a name in it, and the filter. Anthropic builds safeguards for cybersecurity into the model it sells publicly, and offers its advanced cyber capabilities only to <a href="https://www.anthropic.com/claude/fable">security teams that apply and are verified</a>. The file on my disk asks nobody.</p>
 
         <p>That takes care of the first two walls. There is no provider, and the hardware is a gaming card. The third wall is where the architecture comes in.</p>
       </section>
@@ -746,9 +769,44 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>So here is what I actually think, and it is not an argument for locking anything away. I like open models. I use them, I like open source, open collaboration and people sharing knowledge and skills, and all of that is exactly what let me build this. What I do not like is the same tools being turned on people. There is a line between safety and freedom, and I do not pretend to know where it sits. What is new is the scale. One person with a gaming PC can now do harm that used to take a team, and that is a new limit on everyone else&rsquo;s freedom. I have no answers here. I want the questions on the table, in the open, while they are still questions.</p>
 
+        <h3>Where it stands, in benchmarks</h3>
+
+        <div class="annotated">
+          <p>To see where the model stands, I put it on one scale with seven recent releases, all launched between September and December 2026. The scale comes from <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a>, an independent firm that runs the same tests on every model it lists. Its Intelligence Index averages nine of them, from coding to expert-level exam questions.</p>
+          <aside class="note"><b>Artificial Analysis</b>The firm runs the tests itself, the same way for every model, so the scores can be compared. An open-weight model is one whose file anyone can download, like mine.</aside>
+        </div>
+
+        <figure class="figure" id="figure-2">
+          <div class="canvas">
+            <div class="ladder-head label" aria-hidden="true"><span>Model</span><span>Intelligence Index (higher is better)</span><span>Index</span><span>Terminal-Bench</span></div>
+            <ol class="ladder" aria-label="Artificial Analysis Intelligence Index and Terminal-Bench 4.1 score for eight models">
+            <li><span class="who"><b>Claude Fable 5.2</b><small>Anthropic · Nov 2026</small></span><span class="bar" aria-hidden="true"><i style="width:92.5%"></i></span><span class="idx">64.8</span><span class="tb">62%</span></li>
+            <li><span class="who"><b>GPT-6.3 Astra</b><small>OpenAI · Dec 2026</small></span><span class="bar" aria-hidden="true"><i style="width:91.5%"></i></span><span class="idx">64.0</span><span class="tb">66%</span></li>
+            <li><span class="who"><b>Gemini 4 Neon</b><small>Google · Nov 2026</small></span><span class="bar" aria-hidden="true"><i style="width:87.9%"></i></span><span class="idx">61.5</span><span class="tb">65%</span></li>
+            <li><span class="who"><b>Claude Opus 5.5</b><small>Anthropic · Sep 2026</small></span><span class="bar" aria-hidden="true"><i style="width:84.5%"></i></span><span class="idx">59.1</span><span class="tb">59%</span></li>
+            <li><span class="who"><b>Claude Sonnet 5.5</b><small>Anthropic · Sep 2026</small></span><span class="bar" aria-hidden="true"><i style="width:78.2%"></i></span><span class="idx">54.7</span><span class="tb">65%</span></li>
+            <li><span class="who"><b>Kimi K3.1 Pro</b><small>open weights · Oct 2026</small></span><span class="bar" aria-hidden="true"><i style="width:66.5%"></i></span><span class="idx">46.6</span><span class="tb">68%</span></li>
+            <li><span class="who"><b>DeepSeek V4.1 Flash</b><small>open weights · Oct 2026</small></span><span class="bar" aria-hidden="true"><i style="width:46.3%"></i></span><span class="idx">32.4</span><span class="tb">32%</span></li>
+            <li class="me"><span class="who"><b>Qwen4-35B-A3B</b><small>open weights · Dec 2026 · my model</small></span><span class="bar" aria-hidden="true"><i style="width:35.3%"></i></span><span class="idx">24.7</span><span class="tb">21%</span></li>
+            </ol>
+          </div>
+          <figcaption><span class="label">Fig. 2</span>Artificial Analysis Intelligence Index v5.0.2, and the score on one of its tests, Terminal-Bench 4.1, on 12 December 2026. Each model at its best-scoring setting. Mine is the original model as Artificial Analysis ran it; my own copy is compressed and was not measured.</figcaption>
+        </figure>
+
+        <p>At the top, Claude Fable 5.2 scores 64.8. Mine scores 24.7, forty points behind. That is about where Anthropic&rsquo;s smaller models land when they are set to think less (Claude Sonnet 5.5 at its lowest setting scores 25.6), and well above the median of 14 for open models of its size.</p>
+
+        <div class="annotated">
+          <p>The column that matters most here is Terminal-Bench 4.1: a model gets a command line and a job to finish, which is the loop my agent runs. Mine finishes about one job in five. The top models finish three in five to two in three. My runs were clear goals against weak targets, the easy end of that scale, and that was enough for everything in these notes.</p>
+          <aside class="note"><b>Terminal-Bench</b>A test in which a model is given a computer terminal and tasks such as installing software, fixing a broken setup or finding a bug. Each task is either completed or not.</aside>
+        </div>
+
+        <p>Two rows read the other way. Kimi K3.1 Pro, an open-weight model, scores 68% on Terminal-Bench 4.1, level with the best closed models, but it has about 2.8 trillion parameters and needs far more than a gaming card. DeepSeek V4.1 Flash, cheap to rent at $0.30 per million tokens read, scores 32.4: the kind of assistant that could build the rest from these notes.</p>
+
+        <p>One caution. These are the scores of the original model. My copy is compressed and has its refusals removed, and I would expect it to score somewhat lower.</p>
+
         <h3>How fast this moves</h3>
 
-        <p>Qwen4-35B-A3B is December 2026. My gut says that six months from now, models half this size will be twice as capable. The measurements suggest that is, if anything, too cautious.</p>
+        <p>That chart is a snapshot, and the snapshot moves quickly. Qwen4-35B-A3B is December 2026. My gut says that six months from now, models half this size will be twice as capable. The measurements suggest that is, if anything, too cautious.</p>
 
         <div class="annotated">
           <p>The research group <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR</a> tracks how long a task an AI agent can finish on its own, measured by how long the same task takes a human professional. Between 2019 and 2024 that length doubled about every seven months. Its latest measurement, from November 2026, has it doubling about every 3.6 months. That works out to tasks roughly three times as long every six months, and ten times as long in a year.</p>
@@ -757,11 +815,9 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>Those figures are for frontier lab models on verifiable software tasks, not for messy real-world operations. Local models follow at a short and steady distance. Epoch AI finds that the best open-weight models <a href="https://epoch.ai/data-insights/open-closed-eci-gap">trail the closed frontier by about four months</a>, and that models small enough for a single consumer GPU <a href="https://epoch.ai/data-insights/consumer-gpu-model-gap">match the frontier after six to twelve months</a>.</p>
 
-        <p>Put together, the realistic expectation is this. Whatever the best cloud model can do today, a single consumer graphics card will be doing within about a year. By then, if the trend holds, the cloud models will be finishing tasks ten times as long.</p>
+        <p>Put together, the realistic expectation is this. Whatever the best cloud model can do today, a single consumer graphics card will be doing within about a year. The chart shows how much ground that is: forty points of the index between my model and the best closed one today. By then, if the trend holds, the cloud models will be finishing tasks ten times as long.</p>
 
         <p>A trend is not a law, and this one is measured on tasks with clear success criteria. But it has held since 2019, and lately it has sped up.</p>
-
-        <p>For scale, one more thing, and I will label it as what it is: an unconfirmed report, not a fact I can check. As I write this, Anthropic&rsquo;s published line-up ends at Opus 5.5, Fable 5.2 and Mythos 5.2. What circulates on X and in the trade press is that newer Opus and Sonnet models are in limited testing under borrowed names, that a restricted Mythos successor exists, and that the next large training run has been pushed to early 2027 to work on safety. Treat all of it as rumour. I include it because it cuts both ways, and both ways matter here: the frontier keeps moving, and the strongest models a lab has are usually the ones it has not shipped. Whatever sits on a gaming card in a year is already being trained.</p>
       </section>
 
       <!-- 4 -->
