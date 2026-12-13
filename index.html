@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KrcUehkUWozYbTiiwYKpzgRIHVKBEq7cfSAdUnl9Zl0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-KrcUehkUWozYbTiiwYKpzgRIHVKBEq7cfSAdUnl9Zl0='; default-src ; media-src 'self''self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Field notes · Lennert Van Hoyweghen</title>
 <meta name="description" content="Field notes by Lennert Van Hoyweghen on local AI, agents and the systems around them.">
@@ -39,10 +39,10 @@
   });
 })();
 </script>
+
 <style>
 :root { --paper: #faf6ef; --ink: #252433; --muted: #45475a; --rule: #d8d0c6; --accent: #762f44; --grid: rgba(69, 71, 90, 0.05); color-scheme: light; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper: #1e1e2e; --ink: #cdd6f4; --muted: #bac2de; --rule: #313244; --accent: #eba0ac; --grid: rgba(186, 194, 222, 0.04); color-scheme: dark; } }
-:root[data-theme="dark"] { --paper: #1e1e2e; --ink: #cdd6f4; --muted: #bac2de; --rule: #313244; --accent: #eba0ac; --grid: rgba(186, 194, 222, 0.04); color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root { --paper: #1e1e2e; --ink: #cdd6f4; --muted: #bac2de; --rule: #313244; --accent: #eba0ac; --grid: rgba(186, 194, 222, 0.04); color-scheme: dark; } }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 1.75rem 1.75rem; color: var(--ink); font-family: Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-size: 1.1875rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 main { max-width: 44rem; margin-inline: auto; padding: clamp(2.5rem, 9vw, 6rem) clamp(1.125rem, 4vw, 2rem) 4rem; }
@@ -60,10 +60,6 @@ li p { margin: 0.5rem 0 0; color: var(--muted); }
 footer { margin-top: 2.5rem; }
 footer a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.18em; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 0.55rem 0.9rem; background: var(--accent); color: var(--paper); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.78rem; font-weight: 600; text-decoration: none; border-radius: 3px; }
-.skip-link:hover { color: var(--paper); }
-.skip-link:focus, .skip-link:focus-visible { left: 1rem; top: 1rem; }
-.skip-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* lvh-ecosystem-nav:start */
 .lvh-eco-bar, .lvh-eco-footer {
@@ -498,6 +494,8 @@ footer a { color: inherit; text-decoration-color: var(--accent); text-underline-
   .lvh-eco-bar, .lvh-eco-footer { display: none !important; }
 }
 /* lvh-ecosystem-nav:end */
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 0.55rem 0.9rem; background: var(--accent); color: var(--paper); font-family: var(--mono); font-size: 0.78rem; font-weight: 600; text-decoration: none; border-radius: 3px; }
+.skip-link:focus { left: 1rem; top: 1rem; }
 </style>
 </head>
 <body>
@@ -547,7 +545,7 @@ footer a { color: inherit; text-decoration-color: var(--accent); text-underline-
   <ol>
     <li>
       <a href="tor-routed-agent/">
-        <div class="label muted"><time datetime="2026-12">December 2026</time> &middot; 15 min read</div>
+        <div class="label muted"><time datetime="2026-12">December 2026</time> &middot; 15 min read &middot; 13 min audio</div>
         <h2>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h2>
         <p>I wired a local AI model into an isolated, Tor-routed virtual machine on a 2023 gaming GPU and ran it against LedgerLite, a fresh multi-tenant Python app with eight planted security flaws. What it found, how the setup works, and why consumer hardware changes the threat model.</p>
       </a>

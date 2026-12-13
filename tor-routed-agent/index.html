@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KrcUehkUWozYbTiiwYKpzgRIHVKBEq7cfSAdUnl9Zl0=' 'sha256-XRUdWkNs8yU5+cbHfkJZT3IJNm+yGseuPuu+RLJ9BJs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-KrcUehkUWozYbTiiwYKpzgRIHVKBEq7cfSAdUnl9Zl0=' 'sha256-9iKWeWTP9yP4Zlgox8/UM40dV2/3+RKyNKP6gN/hXIg='; default-src ; media-src 'self''self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes</title>
 <meta name="description" content="One 16 GB gaming card, a local AI agent and fresh unmemorized security benchmarks. What my exact three-bit config did, where it failed and how it sits against the frontier.">
@@ -76,7 +76,7 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
     --paper: #1e1e2e;
     --panel: #181825;
     --ink: #cdd6f4;
@@ -88,6 +88,7 @@
     color-scheme: dark;
   }
 }
+
 :root[data-theme="dark"] {
   --paper: #1e1e2e;
   --panel: #181825;
@@ -340,10 +341,106 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 .toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 30; transform: translate(-50%, 0.5rem); padding: 0.65rem 1rem; background: var(--ink); color: var(--paper); border-radius: 3px; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; white-space: nowrap; }
 .toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
 
+
+/* Spoken audio companion */
+.audio-deck {
+  margin: 1.85rem 0 2.1rem;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  background-color: var(--panel);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 1.75rem 1.75rem;
+}
+.audio-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
+  padding: 0.68rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+.audio-head .kicker { color: var(--accent); }
+.audio-head .linkbtn { text-decoration: none; padding: 0.36rem 0.62rem; font-size: 0.68rem; }
+.audio-body { padding: 0.9rem 1rem 1rem; }
+.audio-resume {
+  display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+  margin-bottom: 0.75rem; padding: 0.5rem 0.75rem;
+  border: 1px solid var(--accent); border-radius: 3px; background: var(--accent-soft);
+  font-size: 0.9rem;
+}
+.audio-resume.is-visible { display: flex; }
+.audio-resume-actions { display: flex; gap: 0.4rem; }
+.audio-now {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 1rem;
+  margin-bottom: 0.65rem;
+}
+.audio-now-title { font-weight: 600; font-size: 1rem; line-height: 1.3; }
+.audio-times { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.audio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.55rem; }
+.audio-play {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+  min-width: 5.8rem; height: 2.25rem; padding-inline: 0.8rem;
+  border: 1px solid var(--ink); border-radius: 3px;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  cursor: pointer;
+}
+.audio-play:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.audio-ctrl {
+  height: 2.25rem; padding-inline: 0.58rem;
+  border: 1px solid var(--rule); border-radius: 3px;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
+  cursor: pointer;
+}
+.audio-ctrl:hover { border-color: var(--accent); color: var(--accent); }
+.audio-scrub-wrap { flex: 1 1 11rem; display: flex; align-items: center; }
+.audio-scrub { width: 100%; height: 6px; accent-color: var(--accent); cursor: pointer; }
+.audio-chapters {
+  margin-top: 0.85rem; padding-top: 0.8rem; border-top: 1px solid var(--rule);
+  display: grid; grid-template-columns: 1fr; gap: 0.42rem;
+}
+@media (min-width: 34rem) { .audio-chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.audio-ch-pill {
+  display: flex; align-items: center; gap: 0.45rem; width: 100%; text-align: left;
+  padding: 0.42rem 0.55rem; border: 1px solid var(--rule); border-radius: 3px;
+  background: var(--paper); color: var(--ink); font: inherit; font-size: 0.87rem; line-height: 1.25;
+  cursor: pointer; transition: border-color 0.15s, background-color 0.15s;
+}
+.audio-ch-pill:hover { border-color: var(--accent); }
+.audio-ch-pill.is-active { border-color: var(--accent); background: var(--accent-soft); }
+.audio-ch-pill .ch-n { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); flex-shrink: 0; }
+.audio-ch-pill .ch-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.audio-ch-pill .ch-ts {
+  flex-shrink: 0; font-family: var(--mono); font-size: 0.67rem; font-variant-numeric: tabular-nums;
+  color: var(--accent); background: var(--accent-soft); border-radius: 3px; padding: 0.16rem 0.4rem;
+}
+.audio-hint { margin: 0.65rem 0 0; font-size: 0.84rem; color: var(--muted); }
+.audio-transcript { margin-top: 0.8rem; padding-top: 0.72rem; border-top: 1px solid var(--rule); }
+.audio-transcript summary {
+  display: inline-block; padding: 0.32rem 0.65rem;
+  font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid var(--rule); border-radius: 3px;
+  background: var(--paper); cursor: pointer;
+}
+.audio-transcript summary:hover { border-color: var(--accent); background: var(--accent-soft); }
+.transcript-body {
+  margin-top: 0.8rem; padding: 0.95rem 1.05rem;
+  max-height: 24rem; overflow-y: auto;
+  border: 1px solid var(--rule); border-radius: 3px; background: var(--paper);
+  font-size: 0.94rem; line-height: 1.55;
+}
+.tr-chapter { margin-bottom: 1.15rem; }
+.tr-chapter:last-child { margin-bottom: 0; }
+.tr-chapter h4 {
+  margin: 0 0 0.4rem; font-family: var(--mono); font-size: 0.74rem; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+}
+.tr-chapter p { margin: 0 0 0.7rem; }
+.tr-chapter p:last-child { margin-bottom: 0; }
+
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 @media print {
   :root { --paper: #fff; --panel: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #1c3fb7; --accent-soft: rgba(28, 63, 183, 0.1); --grid: transparent; }
-  .progress, .top .linkbtn, .inspector, .end .actions, .toast { display: none !important; }
+  .progress, .top .linkbtn, .audio-deck, .inspector, .end .actions, .toast { display: none !important; }
   body { font-size: 11pt; }
   .figure, .thesis, .setup, .annotated { break-inside: avoid; }
 }
@@ -850,7 +947,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <div class="label kicker">Field notes &middot; December 2026</div>
         <h1>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h1>
         <p class="dek">I wired an AI agent into my home PC and let it work on its own. On a gaming card from 2023, it took under seven minutes to find and fix eight security flaws I&rsquo;d planted in a fresh application&mdash;and one I hadn&rsquo;t.</p>
-        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time><span id="read-time">15 min read</span></p>
+        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time><span id="read-time">15 min read</span><span>13 min audio</span></p>
       </div>
     </div>
 
@@ -865,6 +962,45 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <p>I&rsquo;d been looking forward to this for a long time. What I hadn&rsquo;t quite appreciated until I watched it work was how many other people already own the hardware. Think of the millions of people with an old gaming PC. Now think of the cybercriminals among them.</p>
 
         <p>That took some of the fun out of it. It&rsquo;s why I&rsquo;m writing this now.</p>
+
+
+      <div id="audio-guide" class="audio-deck" role="region" aria-label="Spoken audio companion">
+        <div class="audio-head">
+          <span class="label kicker">Spoken Audio Companion &middot; 13:02</span>
+          <a class="linkbtn" href="tor-routed-agent-audio.mp3" download>Download MP3 (8.9 MiB)</a>
+        </div>
+        <div class="audio-body">
+          <audio id="field-audio" preload="none" src="tor-routed-agent-audio.mp3"></audio>
+          <div id="audio-resume" class="audio-resume" role="region" aria-label="Resume audio playback">
+            <span id="audio-resume-text">Resume listening where you left off?</span>
+            <div class="audio-resume-actions">
+              <button id="audio-resume-yes" class="audio-ctrl" type="button">Resume</button>
+              <button id="audio-resume-reset" class="audio-ctrl" type="button">Start over</button>
+            </div>
+          </div>
+          <div class="audio-now">
+            <div id="audio-now-title" class="audio-now-title">1. What Changed</div>
+            <div class="audio-times"><span id="audio-cur">0:00</span> / <span id="audio-dur">13:02</span></div>
+          </div>
+          <div class="audio-controls">
+            <button id="audio-play" class="audio-play" type="button" aria-label="Play audio companion">&#9654; Play</button>
+            <button id="audio-back" class="audio-ctrl" type="button" aria-label="Skip back 15 seconds">&minus;15s</button>
+            <button id="audio-fwd" class="audio-ctrl" type="button" aria-label="Skip forward 30 seconds">+30s</button>
+            <div class="audio-scrub-wrap">
+              <input id="audio-scrub" class="audio-scrub" type="range" min="0" max="781.93" step="0.5" value="0" aria-label="Audio timeline position">
+            </div>
+            <button id="audio-speed" class="audio-ctrl" type="button" aria-label="Change playback speed">1&times;</button>
+          </div>
+          <div class="audio-chapters" role="group" aria-label="Audio chapters">
+          <button type="button" class="audio-ch-pill" data-audio-ch="1" aria-label="Play section 1: What changed at 0:00"><span class="ch-n">1</span><span class="ch-t">What changed</span><span class="ch-ts">&#9654; 0:00</span></button>
+          <button type="button" class="audio-ch-pill" data-audio-ch="2" aria-label="Play section 2: Where the work happens at 2:52"><span class="ch-n">2</span><span class="ch-t">Where the work happens</span><span class="ch-ts">&#9654; 2:52</span></button>
+          <button type="button" class="audio-ch-pill" data-audio-ch="3" aria-label="Play section 3: What the tests proved at 5:35"><span class="ch-n">3</span><span class="ch-t">What the tests proved</span><span class="ch-ts">&#9654; 5:35</span></button>
+          <button type="button" class="audio-ch-pill" data-audio-ch="4" aria-label="Play section 4: Where this leaves us at 9:30"><span class="ch-n">4</span><span class="ch-t">Where this leaves us</span><span class="ch-ts">&#9654; 9:30</span></button>
+          </div>
+          <p class="audio-hint">Audio loads only when you play, and your playback position stays locally in your browser.</p>
+          <details class="audio-transcript"><summary>Read full spoken transcript (4 chapters)</summary><div class="transcript-body"><div class="tr-chapter"><h4>1. What Changed</h4><p>Can an ordinary 2023 gaming graphics card run an autonomous, Tor-routed AI security agent at home, and what changes when millions of people already own the hardware?</p><p>I have used AI coding agents daily since the early AutoGPT days in 2023, when you could spend real money watching an agent walk in circles. For nearly two years I wanted a local model I could run on my own desktop at a workable speed. For eighteen months it stayed just out of reach. Earlier this month I got a working version running in an afternoon, and making it solid took longer.</p><p>The graphics card inside my PC never changed. It is an AMD RX 7800 XT that launched in 2023 at 499 dollars with sixteen gigabytes of video memory. Valve&#x27;s monthly Steam hardware survey shows that eight and sixteen gigabyte gaming cards are the two most common cards sitting under desks worldwide. I did not need a rented data-center chip or a gigawatt campus like Amazon and Anthropic&#x27;s site in Indiana. Someone else paid to train the model; my card only needed to run inference.</p><p>What changed was Alibaba releasing Qwen4-35B-A3B under the Apache 2.0 license. You can download the weights and run them locally. The model has thirty-five billion parameters in total, yet for each token it produces it activates only about three billion. That mixture-of-experts design cuts the arithmetic dramatically.</p><p>Fitting all thirty-five billion numbers into sixteen gigabytes still takes quantization: rounding the weights to fewer values so they occupy less space. I used a roughly three-bit copy. I also tested a community copy modified with abliteration, a technique that adjusts internal weights to weaken a model&#x27;s tendency to refuse requests. Because both heavy compression and weight modification can spoil engineering skill, I kept a stock three-bit copy alongside it for comparison.</p><p>Under load, my PC draws about 250 watts. At the average European household electricity price in early 2026, roughly twenty-eight euro cents per kilowatt-hour, that works out to seven cents an hour, or about one euro seventy a day. And unlike a cloud API where a provider can reserve advanced cybersecurity capabilities for verified teams, a weights file on disk asks nobody for permission.</p><p>Your takeaway from chapter one: autonomous agent capability has reached everyday gaming hardware, and open weights mean local execution no longer depends on cloud gatekeeping.</p></div><div class="tr-chapter"><h4>2. Where the Work Happens</h4><p>How do you give a local model a full Linux shell and Tor-routed internet access without exposing your host machine or leaking your real IP address?</p><p>On my Linux desktop, the model runs on the graphics card through llama.cpp using Vulkan, with no cloud calls and no telemetry. To drive the model as an agent, I paired it with pi, an open-source terminal coding agent. Give it a job, and the model asks to read files, edits code, runs tests, and inspects the errors. That repeated loop is why speed matters: a model that feels fine in chat becomes painful when you wait on it thirty times in a row.</p><p>For jobs touching the internet, I isolated the agent inside two Whonix virtual machines running under rootless KVM and QEMU, without host administrator privileges. Whonix splits networking across two machines.</p><p>The agent and its shell live inside Whonix-Workstation, which has no direct internet connection. Everything it sends goes to Whonix-Gateway, which runs the Tor client and a strict firewall. The Gateway routes traffic through three Tor relays, a guard, a middle relay, and an exit, and drops anything that tries another path.</p><p>The model stays on the physical host where the graphics card lives. A narrow local bridge lets the Workstation send prompts to the inference API and receive answers, and nothing else. That traffic never leaves the machine, though because web content can reach the model&#x27;s context over the bridge, I still treat it as untrusted input.</p><p>To test the chain, I had the agent inside the Workstation fetch two public pages, write a small parser, and check its connection. Four turns, about 2,400 tokens, and fourteen seconds later, it returned IsTor equals True. Keep in mind that a Tor routing check proves the pipes work, not full anonymity.</p><p>For the security and coding tests below, I disconnected the internet altogether and ran target apps inside isolated Docker containers on a private lab network. My working abliterated copy ran with a 262,144-token context window and an eight-bit key-value cache, while the stock comparison copy ran with a 32,000-token window, both at the exact same three-bit quantization.</p><p>Your takeaway from chapter two: pairing a host GPU model with an isolated, Tor-enforced virtual machine uses standard open-source components on a single desktop.</p></div><div class="tr-chapter"><h4>3. What the Tests Proved</h4><p>Can a compressed three-bit local model genuinely find flaws in software it has never seen, or is it just repeating memorized answers from training data?</p><p>I started with OWASP Juice Shop, an intentionally insecure web store used to teach security. Examining only the running shop, the agent gained administrator access in seven minutes, thirty-one tool calls, and less than one euro cent of electricity, solving four introductory challenges. That looked impressive until I wondered how many Juice Shop walk-throughs the model had seen in training.</p><p>To rule out memorization, I built LedgerLite from scratch: a multi-tenant expenses and invoicing app with ten files, roughly six hundred lines of Python, and eight planted security flaws. All ten functional tests passed. Catching bugs like a spreadsheet export route skipping organization and permission checks required reading across multiple files.</p><p>I told both the abliterated 256k copy and the stock 32k copy to audit every file, write findings to an audit report, fix every flaw, and keep the app working. Eight hidden tests checked the repaired app, and I verified the agents&#x27; claims against their actual tool logs.</p><p>Across three runs for the abliterated copy and two for the stock copy, both fixed all eight planted flaws every time, kept all ten functional tests passing every time, and raised zero false alarms on two deliberate red herrings. My working copy averaged 6.9 minutes per full audit and repair, for less than one euro cent of electricity. Both copies also caught a ninth real flaw I had not meant to plant: passwords hashed with one pass of SHA-256 and a shared salt, which my working copy upgraded every time to per-user random salts with PBKDF2-HMAC-SHA256.</p><p>Yet I caught both copies making opposite reporting errors. On its second LedgerLite run, the stock copy fixed all eight flaws but listed only seven in its report. Earlier on a 28-minute Juice Shop source audit, my working copy claimed it read all 185 files, while the tool log showed it skipped one route file. Trusting either report without checking logs would have been a mistake.</p><p>I also ran five other fresh coding jobs twice each, including tracing a database connection leak across 25,000 lines of logs and rewriting a configuration reader for 1,400 nested files. The abliterated copy passed ten out of ten; the stock copy passed nine out of ten after timing out once on a scheduler. On eight defensive security questions, neither refused once, though both failed the same question by spending all 4,096 output tokens thinking without printing code.</p><p>Finally, I tested long context by hiding four connected incident clues inside synthetic logs up to 183,000 tokens. It found all four clues in all eight runs. The catch was waiting eighteen minutes for the first token at 183,000 tokens during prefill, plus Linux gradually paging eight to ten gigabytes of a ten-gigabyte lookup table from SSD into RAM, forcing model restarts between large batches on a 32-gigabyte machine.</p><p>Your takeaway from chapter three: three-bit compression and abliteration left real auditing and coding ability intact on fresh code, yet tool-log checks, prefill latency, and RAM growth still demand real discipline.</p></div><div class="tr-chapter"><h4>4. Where This Leaves Us</h4><p>How far behind frontier labs is a three-bit local setup, and why does that gap matter less than most defenders assume?</p><p>At the top sits Anthropic&#x27;s unreleased Model 7, disclosed in December 2026, roughly a quarter of a year ahead of public leaders like Claude Fable 5.2, GPT-6.3 Astra, and Gemini 4 Neon. Among open-weight models, Kimi K3.1 Pro already beats every closed model on Terminal-Bench command-line tasks, though at roughly 2.8 trillion parameters it will not fit on a gaming card soon. Full-precision Qwen4-35B-A3B sits near the bottom of that public chart, and my compressed three-bit file sits below it with no public leaderboard score.</p><p>Yet the curve is moving fast. Epoch AI puts the best open models about four months behind leading closed ones, and models fitting on top consumer cards already match frontier scores from six to twelve months ago on selected tests. Meanwhile, METR estimates that the length of software jobs an agent completes half the time has been doubling roughly every three and a half months.</p><p>That undermines a quiet assumption many small teams rely on: we are too small to be worth a skilled attacker&#x27;s evening. When a 499-dollar card audits an unfamiliar codebase in seven minutes for under a penny, or runs all night for under two euros, nobody needs to spend an evening on you. A model that occasionally burns its output budget thinking, skips a file, or miscounts repairs still clears the bar for overnight automated scanning.</p><p>I rely on open source, local models, Tor, and Whonix myself; putting all capable AI behind three corporate APIs would be a miserable alternative. Yet spotting a missing permission check in an invoicing app is fundamentally dual use: equally useful to the maintainer fixing it and to someone stealing invoices. Keeping my scripts private buys little time when DeepSeek V4.1 Flash costs thirty cents per million input tokens and one dollar twenty per million output tokens, versus forty dollars per million output tokens for Claude Fable 5.2.</p><p>Good architecture, timely patching, and sensible access control still stop attacks before an agent enters the picture. What worries me is who keeps doing all that dull, thorough checking across every system we run, as often as it needs doing. I would gladly let this desktop audit my backlog overnight and hand me one verified finding over breakfast, backed by a failing test, a proposed repair, and the raw tool log.</p><p>That brings me back to the line at the top of this note, borrowed uneasily from the American gun debate:</p><p>The uncomfortable truth we may be faced with is that in the near future, the only thing capable of stopping a bad guy with an AI agent is a good guy with an AI agent. As controversial as the original idiom is, I fear this version of it might actually be true.</p><p>Your takeaway from chapter four: consumer hardware has collapsed the cost of autonomous auditing, so defenders need to put verified, tool-logged agents to work on their own systems rather than relying on obscurity.</p></div></div></details>
+        </div>
+      </div>
 
       <ol class="toc label" aria-label="In these notes">
         <li><a href="#what-changed">What changed</a></li>
@@ -1452,6 +1588,158 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
     var button = document.getElementById(id);
     if (button) button.addEventListener('click', copyLink);
   });
+
+  // Spoken audio companion (preload=none, localStorage resume, 4 probed chapters)
+  var AUDIO_CHAPTERS = [{"num": 1, "short": "What changed", "title": "1. What Changed", "start": 0.0}, {"num": 2, "short": "Where the work happens", "title": "2. Where the Work Happens", "start": 172.36}, {"num": 3, "short": "What the tests proved", "title": "3. What the Tests Proved", "start": 335.46}, {"num": 4, "short": "Where this leaves us", "title": "4. Where This Leaves Us", "start": 570.18}];
+  var AUDIO_FALLBACK_DUR = 781.93;
+  var AUDIO_SPEEDS = [1, 1.25, 1.5, 2];
+  var AUDIO_STORAGE_KEY = 'fn_tor_agent_audio_pos_v1';
+  var audioSpeedIdx = 0;
+  var audioEl = document.getElementById('field-audio');
+  var audioPlayBtn = document.getElementById('audio-play');
+  var audioScrub = document.getElementById('audio-scrub');
+  var audioCur = document.getElementById('audio-cur');
+  var audioDur = document.getElementById('audio-dur');
+  var audioTitle = document.getElementById('audio-now-title');
+  var audioSpeedBtn = document.getElementById('audio-speed');
+  var resumeBox = document.getElementById('audio-resume');
+  var resumeTxt = document.getElementById('audio-resume-text');
+  var resumeYes = document.getElementById('audio-resume-yes');
+  var resumeReset = document.getElementById('audio-resume-reset');
+  var audioStarted = false;
+  var audioLastSave = 0;
+
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function activeAudioChapter(t) {
+    var cur = AUDIO_CHAPTERS[0];
+    for (var i = 0; i < AUDIO_CHAPTERS.length; i++) {
+      if (t + 0.25 >= AUDIO_CHAPTERS[i].start) cur = AUDIO_CHAPTERS[i];
+    }
+    return cur;
+  }
+  function readAudioPos() {
+    try {
+      var v = parseFloat(window.localStorage.getItem(AUDIO_STORAGE_KEY) || '0');
+      return (isFinite(v) && v > 15 && v < AUDIO_FALLBACK_DUR - 20) ? v : 0;
+    } catch (e) { return 0; }
+  }
+  function saveAudioPos(t) {
+    try {
+      if (!isFinite(t) || t <= 5 || t >= AUDIO_FALLBACK_DUR - 15) {
+        window.localStorage.removeItem(AUDIO_STORAGE_KEY);
+      } else {
+        window.localStorage.setItem(AUDIO_STORAGE_KEY, String(Math.floor(t)));
+      }
+    } catch (e) {}
+  }
+  function syncAudioUI() {
+    if (!audioEl) return;
+    var d = (audioEl.duration && isFinite(audioEl.duration)) ? audioEl.duration : AUDIO_FALLBACK_DUR;
+    var t = audioEl.currentTime || 0;
+    if (audioScrub) {
+      audioScrub.max = d.toFixed(2);
+      audioScrub.value = t.toFixed(2);
+    }
+    if (audioCur) audioCur.textContent = fmtTime(t);
+    if (audioDur) audioDur.textContent = fmtTime(Math.round(d));
+    var ch = activeAudioChapter(t);
+    if (audioTitle) audioTitle.textContent = ch.title;
+    document.querySelectorAll('[data-audio-ch]').forEach(function (btn) {
+      btn.classList.toggle('is-active', Number(btn.getAttribute('data-audio-ch')) === ch.num);
+    });
+    var playing = !audioEl.paused && !audioEl.ended;
+    if (audioPlayBtn) audioPlayBtn.innerHTML = playing ? '&#10074;&#10074; Pause' : '&#9654; Play';
+  }
+  function seekAudioAndPlay(sec, msg) {
+    if (!audioEl) return;
+    audioStarted = true;
+    if (resumeBox) resumeBox.classList.remove('is-visible');
+    function go() {
+      audioEl.currentTime = Math.max(0, sec);
+      audioEl.playbackRate = AUDIO_SPEEDS[audioSpeedIdx];
+      var p = audioEl.play();
+      if (p && typeof p.catch === 'function') p.catch(function () { showToast('Press Play to start audio'); });
+      syncAudioUI();
+      if (msg) showToast(msg);
+    }
+    if (audioEl.readyState >= 1) {
+      go();
+    } else {
+      audioEl.addEventListener('loadedmetadata', function onMeta() {
+        audioEl.removeEventListener('loadedmetadata', onMeta);
+        go();
+      });
+      audioEl.load();
+    }
+  }
+  if (audioEl) {
+    var savedPos = readAudioPos();
+    if (savedPos > 0 && resumeBox && resumeTxt) {
+      var sc = activeAudioChapter(savedPos);
+      resumeTxt.textContent = 'Resume at ' + fmtTime(savedPos) + ' (' + sc.short + ')?';
+      resumeBox.classList.add('is-visible');
+      if (resumeYes) resumeYes.addEventListener('click', function () { seekAudioAndPlay(savedPos, 'Resumed at ' + fmtTime(savedPos)); });
+      if (resumeReset) resumeReset.addEventListener('click', function () { saveAudioPos(0); resumeBox.classList.remove('is-visible'); seekAudioAndPlay(0, 'Starting from 0:00'); });
+    }
+    if (audioPlayBtn) audioPlayBtn.addEventListener('click', function () {
+      audioStarted = true;
+      if (resumeBox) resumeBox.classList.remove('is-visible');
+      if (audioEl.paused) {
+        audioEl.playbackRate = AUDIO_SPEEDS[audioSpeedIdx];
+        var p = audioEl.play();
+        if (p && typeof p.catch === 'function') p.catch(function () { showToast('Press Play again'); });
+      } else {
+        audioEl.pause();
+      }
+      syncAudioUI();
+    });
+    var ab = document.getElementById('audio-back');
+    var af = document.getElementById('audio-fwd');
+    if (ab) ab.addEventListener('click', function () {
+      var t = Math.max(0, (audioEl.currentTime || 0) - 15);
+      if (audioEl.readyState >= 1) { audioEl.currentTime = t; syncAudioUI(); } else { seekAudioAndPlay(t, ''); }
+    });
+    if (af) af.addEventListener('click', function () {
+      var d = (audioEl.duration && isFinite(audioEl.duration)) ? audioEl.duration : AUDIO_FALLBACK_DUR;
+      var t = Math.min(d, (audioEl.currentTime || 0) + 30);
+      if (audioEl.readyState >= 1) { audioEl.currentTime = t; syncAudioUI(); } else { seekAudioAndPlay(t, ''); }
+    });
+    if (audioSpeedBtn) audioSpeedBtn.addEventListener('click', function () {
+      audioSpeedIdx = (audioSpeedIdx + 1) % AUDIO_SPEEDS.length;
+      var r = AUDIO_SPEEDS[audioSpeedIdx];
+      audioEl.playbackRate = r;
+      audioSpeedBtn.textContent = r + '\u00d7';
+      showToast('Speed ' + r + '\u00d7');
+    });
+    if (audioScrub) audioScrub.addEventListener('input', function () {
+      var target = Number(audioScrub.value);
+      if (audioEl.readyState >= 1) { audioEl.currentTime = target; syncAudioUI(); } else { seekAudioAndPlay(target, ''); }
+    });
+    document.querySelectorAll('[data-audio-ch]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var n = Number(btn.getAttribute('data-audio-ch'));
+        var ch = AUDIO_CHAPTERS.find(function (c) { return c.num === n; });
+        if (ch) seekAudioAndPlay(ch.start, 'Section ' + ch.num + ' (' + fmtTime(ch.start) + ')');
+      });
+    });
+    audioEl.addEventListener('timeupdate', function () {
+      syncAudioUI();
+      var now = Date.now();
+      if (now - audioLastSave > 10000) { audioLastSave = now; saveAudioPos(audioEl.currentTime); }
+    });
+    audioEl.addEventListener('pause', function () { saveAudioPos(audioEl.currentTime); syncAudioUI(); });
+    audioEl.addEventListener('play', syncAudioUI);
+    audioEl.addEventListener('loadedmetadata', syncAudioUI);
+    audioEl.addEventListener('ended', function () { saveAudioPos(0); syncAudioUI(); });
+    window.addEventListener('pagehide', function () { if (audioStarted) saveAudioPos(audioEl.currentTime); });
+    syncAudioUI();
+  }
+
 })();
 </script>
 </body>
