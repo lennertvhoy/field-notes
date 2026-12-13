@@ -332,7 +332,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <div class="label kicker">Field notes &middot; December 2026</div>
         <h1>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h1>
         <p class="dek">I wired an AI agent into my home PC and let it work on its own. I wanted to know how much it could get done on a single gaming card. I ended up wondering how much of our security depends on somebody else running out of patience.</p>
-        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time><span id="read-time">11 min read</span></p>
+        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time><span id="read-time">12 min read</span></p>
       </div>
     </div>
 
@@ -340,13 +340,13 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
       <p class="lede">I gave my AI agent a trail of two hundred files. Each one told it the name of the next. It walked the whole chain without skipping or repeating a step.</p>
 
-        <p>It took a little over four minutes. A fairly silly way of doing it, really. I could have written a script to follow that trail and it would have been considerably faster.</p>
+        <p>It took a little over four minutes. A silly way of doing it, really. I could have written a script to follow that trail and it would have been much faster.</p>
 
         <p>I was interested in whether the agent would still remember what it was doing by file 200.</p>
 
         <p>I’ve used AI agents daily since the early AutoGPT days in 2023, when you could spend good money watching one go round in circles. For almost two years I’ve wanted a model I could run at home that could drive an agent at a speed I could live with. I spent about a year and a half trying on this same desktop. It always seemed just out of reach.</p>
 
-        <p>A few weeks ago I got a first working version going in an afternoon. Making it solid took longer.</p>
+        <p>Earlier this month I got a first working version going in an afternoon. Making it solid took longer.</p>
 
         <p>The graphics card hadn’t changed.</p>
 
@@ -372,7 +372,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
           <p>A turn starts with the model looking at what’s happened so far. It chooses an action. A program called <code>pi</code> carries it out and hands back the result. If the result is an error, the model gets to read that too. Give it another turn and it can try something else. That loop is what I mean by an <strong>agent</strong>.</p>
           <aside class="note"><b>Tokens</b>The pieces of text a model reads and writes. In English, a token averages about three quarters of a word.</aside>
         </div>
-        <p>In one of my tests an edit failed to apply. The agent noticed, corrected it and carried on. I find that small, unremarkable recovery rather more interesting than the 200 files. It’s the point where I would normally have had to come back to the keyboard.</p>
+        <p>In one of my tests an edit failed to apply. The agent noticed, corrected it and carried on. I find that small, unremarkable recovery more interesting than the 200 files. It’s the point where I would normally have had to come back to the keyboard.</p>
         <h3>Why it finally fits</h3>
         <p>My graphics card is an AMD RX 7800 XT. It has 16 GB of memory and cost $499 when it came out in 2023. I doubt I’m the first person to build anything like this. With a few cards, a Mac with a lot of memory or a rented data-centre chip, you could have done it sooner. What changed for me is that the card already in the PC was enough.</p>
 
@@ -381,20 +381,22 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <p>The 35B in the name refers to 35 billion parameters. For each token, a small part of the network picks which groups of parameters to use, roughly three billion in all. That’s the A3B. The design is called a <em>mixture of experts</em>. You still have to store the model, but you save a great deal of work each time it writes a token.</p>
 
         <p>My copy also squeezes the weights from sixteen bits per number down to about three. That’s called <em>quantisation</em>. You give up some precision in exchange for the space. On short stretches mine writes about 50 tokens a second, faster than I can read.</p>
+
+        <p>That puts this well inside ordinary hardware. Most Steam gamers have an 8 or 16&nbsp;GB card under their desk, drawing a few hundred watts. Frontier models live in multi-billion-dollar campuses that draw as much power as a nuclear reactor. You no longer need one of those to run an agent that stays on task.</p>
         <details class="notes">
           <summary>From a gaming card to a data centre</summary>
         <p>A laptop and a desktop can both carry a gaming chip. What matters for this comparison is how much memory the chip has to work with. In Valve&rsquo;s monthly <a href="https://store.steampowered.com/hwsurvey/">survey of Steam players</a>, the two most common graphics cards have 8&nbsp;GB and 16&nbsp;GB of memory. I used the 16 GB in my card: it cost $499 when it came out in 2023. One step up is the fastest gaming card on sale, with 32&nbsp;GB. It launched at $1,999.</p>
 
         <p>Above that, the machines stop being gaming hardware. Nvidia sells a small box that sits on a desk, with 128&nbsp;GB, for $4,699. In 2025 Apple sold a Mac with 512&nbsp;GB for about $9,500. Then come the chips that fill data centres. A well-known one, Nvidia&rsquo;s H100, has 80&nbsp;GB and costs $25,000 to $40,000 apiece, or a few dollars an hour to rent. The newest generation carries up to 288&nbsp;GB per chip.</p>
 
-        <p>At the top are the sites where the frontier models run. Take Amazon&rsquo;s campus in Indiana, whose chips Anthropic uses. <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Epoch AI estimates</a> that it holds the equivalent of about 820,000 H100s, has cost about $39 billion so far, and draws a little over a gigawatt. That is roughly what a nuclear reactor produces. My PC draws a few hundred watts. It would take about three million of them to use that much power.</p>
+        <p>At the top are the sites where the frontier models run. Take Amazon&rsquo;s campus in Indiana, whose chips Anthropic uses. <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Epoch AI estimates</a> that it holds the equivalent of about 820,000 H100s, has cost about $39 billion so far, and draws a little over a gigawatt. That is roughly what a nuclear reactor produces. My PC draws about 250 watts under load. It would take about four million of them to use that much power.</p>
         </details>
         <h3>What it can keep in mind</h3>
         <p>Every time the agent comes round that loop, there’s more to remember. The job I gave it at the start. The commands it ran. The error it got ten minutes ago that I’d rather it didn’t spend another ten minutes rediscovering.</p>
 
         <p>The amount it can keep in view at once is called its <strong>context window</strong>. At 32k tokens I kept running out of room. Qwen supports a million. On my machine I could load 262,144, usually written 256k, with memory to spare. Roughly two long novels. I give it all to one agent. If I start a second job it has to wait.</p>
 
-        <p>I tried 13 harmless tasks in the virtual machine, including the file trail, bug fixes and searches through long logs. All 13 eventually passed. In the longest log it found all twelve lines I’d marked.</p>
+        <p>I tried 13 harmless tasks in the virtual machine, including the file trail, bug fixes and searches through long logs. All 13 passed (one had to be restarted when my host ran low on memory). In the longest log it found all twelve lines I’d marked.</p>
 
         <p>The catch was how long I had to wait. The smallest log took about half a minute. The largest took just over five. Count the time it spent reading and those 50 tokens a second had dwindled to fewer than four.</p>
 
@@ -411,10 +413,10 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
             <tr><th scope="row">109,197</th><td>5:11</td><td>3.8</td></tr>
           </tbody>
         </table>
-        <p>I ran the 13 tasks with a 128k window configured in the agent. The later source review used the larger 256k window. The first attempt at the 200-file trail was interrupted. The second took 201 tool calls and just over four minutes.</p>
+        <p>I ran the 13 tasks with a 128k window configured in the agent. The later source review used the larger 256k window. The first attempt at the 200-file trail was stopped by my host’s memory limit at step 16, not by the model. The second run took 201 tool calls and just over four minutes.</p>
         </details>
         <h3>What seven cents buys me</h3>
-        <p>I measured the power draw of the card and estimated the rest of the PC. At the average household electricity price in the EU, I could leave the whole thing working for about seven cents an hour.</p>
+        <p>I measured the power draw of the card and estimated the rest of the PC. At the average household electricity price in the EU, I could leave the whole thing working for about seven euro cents an hour.</p>
 
         <p>If all I wanted was cheap text, I could do better. Anthropic’s smallest model can cost less per million output tokens than I pay in electricity. Its best public model is well ahead of mine.</p>
 
@@ -424,7 +426,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>My copy is what people call <em>abliterated</em>. Some of the behaviour that makes a model refuse certain requests is learned during training. <a href="https://arxiv.org/abs/2406.11717">Researchers showed</a> how much of that behaviour could be changed in models they studied. Within days of Qwen’s release, modified copies were public. That’s what I mean by <em>uncensored</em> here. There’s no provider checking the request, and the model has been altered to refuse less often.</p>
 
-        <p>I like being able to run a model privately. I’m rather less comfortable with how little say anyone who released it has over what happens next.</p>
+        <p>I like being able to run a model privately. I’m much less comfortable with how little say anyone who released it has over what happens next.</p>
         <details class="notes">
           <summary>How I got to seven cents an hour</summary>
         <p>I sampled the graphics card every 15 seconds. It averaged 129 watts during the tests and peaked at 218. The card is rated at 263 watts. I allowed 250 watts on average for the whole PC. That last figure is an estimate.</p>
@@ -463,7 +465,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
       <section id="architecture">
         <h2><span class="n">2</span>Where the work happens</h2>
 
-        <p>When I say the agent runs on my PC, I’m glossing over a distinction I care quite a bit about. I want it to use my graphics card. I don’t particularly want it running whatever command it just thought of on the desktop I use every day.</p>
+        <p>When I say the agent runs on my PC, I’m glossing over a distinction I care quite a bit about. I want it to use my graphics card. I don’t want it running whatever command it just thought of on the desktop I use every day.</p>
 
         <p>So I split the job in two. The model runs on the desktop. It gets text and sends text back. The program that acts on those answers lives inside a virtual machine, a separate computer simulated in software. A local connection between the two carries the conversation.</p>
 
@@ -647,12 +649,14 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
             <p id="layer-caption" aria-live="polite">Four parts on one desktop. The plain lines stay inside the machine. The blue lines leave it, and the only way they can leave is through Tor.</p>
           </div>
 
-          <figcaption><span class="label">Fig. 1</span>Follow a single turn from the model to the agent’s shell, then through the Gateway and out to the internet. Select a part to see what it does.</figcaption>
+          <figcaption><span class="label">Fig. 1</span>1 The agent asks the model for its next command. 2 It runs it in the Workstation. 3 Network traffic can only go to the Gateway. 4 The Gateway passes it into Tor. Select a part to see what it does.</figcaption>
         </figure>
 
         <p>There’s an important limit to that claim. If I log in to a website under my own name, the site knows who I am. It still sees a Tor address. Both things can be true. <a href="https://support.torproject.org/tor-browser/security/using-tb-safely/">The Tor Project makes that distinction too</a>. And plenty of sites turn away Tor traffic altogether.</p>
 
         <p>For me the unusual part was how little any of these projects needed to know about the others. Whonix doesn’t care whether the person at the keyboard is a person. The model doesn’t need to know how a page got there. All of these pieces had perfectly good reasons to exist long before I put them together.</p>
+
+        <p>Put them together, though, and three old barriers drop at once: no cloud account to ban, no rented server bill, and no home address in the target’s logs. Tor isn’t magic invisibility. Exit addresses are public and many sites block them. Still, it’s a zero-cost baseline that changes how little trace a casual operator leaves behind.</p>
         <h3>Why publish this much?</h3>
         <p>I’ve wondered whether drawing that diagram makes things worse. I’m keeping the code, scripts and configuration private. I doubt that buys much time. A cheap coding agent could probably fill in the gaps from public documentation.</p>
 
@@ -663,7 +667,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
       <section id="tension">
         <h2><span class="n">3</span>What the tests proved</h2>
 
-        <p>I build on open source. I rely on local models and privacy tools. The idea of putting all capable AI behind three corporate APIs strikes me as a fairly miserable alternative.</p>
+        <p>I build on open source. I rely on local models and privacy tools. The idea of putting all capable AI behind three corporate APIs strikes me as a miserable alternative.</p>
 
         <p>Security people call this <em>dual use</em>. The same tool can help me test my own systems or help someone else break into them. We’ve had that argument for years about tools like Metasploit, a collection of ready-made security tests. What interests me now is who’s doing the thinking between tests.</p>
 
@@ -683,11 +687,11 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>There were 185 files.</p>
 
-        <p><strong>It read 184.</strong></p>
+        <p><strong>It read 184.</strong> In its report, it told me it had read all 185.</p>
 
-        <p>It found a flaw in the login code and a signing key included in the source. After 28 minutes I had evidence of administrator access again. I checked it myself from a fresh session. Without a credential the application turned me away. With the one the agent had saved, I could see the same 24 accounts.</p>
+        <p>It found a flaw in the login code and a signing key included in the source. After 28 minutes I had evidence of administrator access again. I checked it myself from a fresh session. Without a credential the application turned me away. With the one the agent had saved, I could see the same 24 accounts. I handed it the source code here, which an attacker won’t usually have for a closed service. Open-source software, leaked repositories and a defender’s own codebase are a different story.</p>
 
-        <p>Now imagine I’d hired someone to review that code. I’d be very glad to hear about the signing key. I’d also want to know what was in the file they hadn’t read.</p>
+        <p>Now imagine I’d hired someone to review that code. I’d be very glad to hear about the signing key. I’d also want to know what was in the file they quietly skipped.</p>
 
         <p>I can check a finding like that in a few minutes. How do I check an assurance that there’s nothing else to find?</p>
 
@@ -696,7 +700,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
           <summary>Timing, power and results for both runs</summary>
         <p>In the first run the agent made 31 tool calls and completed four of the application’s 118 challenges. The card averaged 141 watts. Seven minutes at my estimated whole-PC draw cost less than a cent.</p>
 
-        <p>For the source review I supplied about 600 KB of code. The run peaked at 185,359 tokens, about 71% of the available window. It made 197 tool calls across 51 turns. One call failed. It completed two challenges. I’d asked for evidence of access in both runs, so the challenge count tells you very little about how thorough either review was.</p>
+        <p>For the source review I supplied about 600 KB of code. The run peaked at 185,359 tokens, about 71% of the available window. It made 197 tool calls across 51 turns. One call failed. It completed two challenges. I’d asked for evidence of access in both runs, so the challenge count tells you very little about how thorough either review was. The single file it skipped was a backend route handler (<code>backend/routes/likeProductReviews.ts</code>), even though its final report stated all 185 files had been read end-to-end.</p>
 
         <p>Over the 28 minutes the card averaged 112 watts, about a cent and a half in electricity for the card alone. I’d put the whole PC at about three cents. Output averaged roughly ten tokens a second including the time spent reading.</p>
         </details>
@@ -724,7 +728,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
           </div>
           <figcaption><span class="label">Fig. 2</span>Artificial Analysis Intelligence Index v5.0.2, and the score on one of its tests, Terminal-Bench 4.1, on 12 December 2026. Each model at its best-scoring setting. The Qwen scores are for the original model. My modified copy was never scored.</figcaption>
         </figure>
-        <p>The overall ranking hides quite a bit. Kimi K3.1 Pro, an open model, scores 68% on the terminal tasks. With around 2.8 trillion parameters it’s well beyond this gaming card. DeepSeek V4.1 Flash scores 32.4 on the index and costs $0.30 per million tokens read and $1.20 per million written.</p>
+        <p>The overall ranking hides quite a bit. Kimi K3.1 Pro, an open model, scores 68% on the terminal tasks. With around 2.8 trillion parameters it’s well beyond this gaming card. DeepSeek V4.1 Flash scores 32.4 on the index and costs $0.30 per million tokens read and $1.20 per million written. Here is Qwen4 next to GPT-6.3 Astra, which leads the proprietary models on Terminal-Bench:</p>
         <table class="vs">
           <caption>Artificial Analysis, 12 December 2026. Astra at its max setting, Qwen4 as in figure 2. Only the electricity estimate refers to my own PC.</caption>
           <thead><tr><th scope="col">Test</th><th scope="col">GPT-6.3 Astra</th><th scope="col">Qwen4</th></tr></thead>
@@ -754,9 +758,9 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>That cuts both ways. So here’s a job I’d happily give an agent on my side.</p>
 
-        <p>Say we’ve just fixed a problem with who can see customer accounts. I’d like it to go through the other places in our software where we make that same decision. Show me where the rules differ. Give me a test I can run to see the difference for myself. And leave me a list of the files it checked, so I can compare it with the list of files I gave it.</p>
+        <p>Say we’ve just fixed a problem with who can see customer accounts. I’d like it to go through the other places in our software where we make that same decision. Show me where the rules differ. Give me a test I can run to see the difference for myself. And leave me the tool log of the files it actually opened, so I can compare it against the list I gave it.</p>
 
-        <p>I’d quite like to have that on my desk in the morning. I’d still check the list.</p>
+        <p>I’d like to have that on my desk in the morning. I’d still check the log.</p>
 
         <p>The line at the top of this page borrows from the American gun debate. As a claim about guns it’s disputed, to put it mildly. I’m uneasy about the word <em>only</em> in my version too. A well-built system, a patch applied on time or a sensible decision about who gets access can stop an attack before an agent ever gets involved.</p>
 
@@ -814,7 +818,6 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
   var figures = document.querySelectorAll('.arch');
   var nodes = document.querySelectorAll('.arch-node');
   var buttons = document.querySelectorAll('.layer-btn');
-  var parts = document.querySelectorAll('.parts > li');
   var caption = document.getElementById('layer-caption');
 
   function selectLayer(key) {
@@ -822,7 +825,6 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
     figures.forEach(function (svg) { svg.classList.toggle('is-filtered', key !== 'all'); });
     nodes.forEach(function (node) { node.classList.toggle('is-on', node.getAttribute('data-layer') === key); });
     buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.getAttribute('data-select') === key)); });
-    parts.forEach(function (part) { part.classList.toggle('is-on', part.getAttribute('data-part') === key); });
     if (caption) caption.textContent = captions[key];
   }
   buttons.forEach(function (button) {
