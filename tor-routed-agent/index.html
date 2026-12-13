@@ -364,21 +364,21 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
       <section id="what-changed">
         <h2><span class="n">1</span>What changed</h2>
 
-        <p>My graphics card is an AMD RX 7800 XT. It came out in 2023 at $499 and has 16&nbsp;GB of video memory. I doubt I&rsquo;m the first person to build anything like this. With a few cards, a Mac with a lot of memory or a rented data-centre chip, you could have done it sooner. What changed for me is that the card already in the PC was enough. Have a look through the <a href="https://store.steampowered.com/hwsurvey/">Steam hardware survey</a> if you&rsquo;re curious about the sort of computing equipment people have sitting under their desks to play games on.</p>
+        <p>My graphics card is an AMD RX 7800 XT. It came out in 2023 at $499 and has 16&nbsp;GB of video memory. I doubt I&rsquo;m the first person to build anything like this. With a few cards, a Mac with a lot of memory or a rented data-center chip, you could have done it sooner. What changed for me is that the card already in the PC was enough. Have a look through the <a href="https://store.steampowered.com/hwsurvey/">Steam hardware survey</a> if you&rsquo;re curious about the sort of computing equipment people have sitting under their desks to play games on.</p>
 
-        <p>There&rsquo;s a considerable distance between my desk and the likes of <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Amazon and Anthropic&rsquo;s data-centre project in Indiana</a>. Fortunately, somebody else has already done the expensive business of training the model. Running the trained model on new material is called <em>inference</em>. That&rsquo;s the part I need my card to do.</p>
+        <p>There&rsquo;s a considerable distance between my desk and the likes of <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Amazon and Anthropic&rsquo;s data-center project in Indiana</a>. Fortunately, somebody else has already done the expensive business of training the model. Running the trained model on new material is called <em>inference</em>. That&rsquo;s the part I need my card to do.</p>
 
-        <p>In December, Alibaba released <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> under the Apache 2.0 licence. You can download the weights, the numbers the model learnt during training, and run it yourself.</p>
+        <p>In December, Alibaba released <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> under the Apache 2.0 license. You can download the weights, the numbers the model learned during training, and run it yourself.</p>
 
         <p>There are 35 billion of these parameters. For each token it produces, a little chunk of text which might be part of a word, the model uses about 3 billion of them. Different groups of parameters get called upon for different bits of work. Hence the name <em>mixture of experts</em>.</p>
 
         <p>That saves a great deal of arithmetic. You still have to find somewhere to put all 35 billion numbers.</p>
 
-        <p>Quantisation helps here. You round the numbers to a much smaller set of possible values so they take up less space. You can lose some of what the model learnt in the process. I went as far as a roughly three-bit copy.</p>
+        <p>Quantization helps here. You round the numbers to a much smaller set of possible values so they take up less space. You can lose some of what the model learned in the process. I went as far as a roughly three-bit copy.</p>
 
         <div class="annotated">
-          <p>The other change to my particular copy goes by the rather awful name of <em>abliteration</em>. Researchers found that a model&rsquo;s tendency to refuse a request is associated with <a href="https://arxiv.org/abs/2406.11717">a pattern in its internal activity</a>. People modify the weights to weaken that behaviour. Within days of a model release you can often download a community copy with the work already done.</p>
-          <aside class="note"><b>Two chances to spoil a model</b>I was quite curious how much engineering ability would survive both the compression and the change to its behaviour. I kept a stock three-bit copy for comparison.</aside>
+          <p>The other change to my particular copy goes by the rather awful name of <em>abliteration</em>. Researchers found that a model&rsquo;s tendency to refuse a request is associated with <a href="https://arxiv.org/abs/2406.11717">a pattern in its internal activity</a>. People modify the weights to weaken that behavior. Within days of a model release you can often download a community copy with the work already done.</p>
+          <aside class="note"><b>Two chances to spoil a model</b>I was quite curious how much engineering ability would survive both the compression and the change to its behavior. I kept a stock three-bit copy for comparison.</aside>
         </div>
 
         <p>When I write software that talks to Claude through Anthropic&rsquo;s API, the interface it provides for other programs, Anthropic can decide what I have access to. It already <a href="https://www.anthropic.com/claude/fable">reserves some advanced cybersecurity capabilities for verified security teams</a>.</p>
@@ -388,7 +388,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <details class="notes">
           <summary>From a gaming card to a data centre</summary>
           <p>A laptop and a desktop can both carry a gaming chip. What matters for this comparison is how much memory the chip has to work with. In Valve&rsquo;s monthly <a href="https://store.steampowered.com/hwsurvey/">survey of Steam players</a>, the two most common graphics cards have 8&nbsp;GB and 16&nbsp;GB of memory. I used the 16&nbsp;GB in my card: it cost $499 when it came out in 2023. One step up is the fastest gaming card on sale, with 32&nbsp;GB. It launched at $1,999.</p>
-          <p>Above that, the machines stop being gaming hardware. Nvidia sells a small box that sits on a desk, with 128&nbsp;GB, for $4,699. In 2025 Apple sold a Mac with 512&nbsp;GB for about $9,500. Then come the chips that fill data centres. A well-known one, Nvidia&rsquo;s H100, has 80&nbsp;GB and costs $25,000 to $40,000 apiece, or a few dollars an hour to rent. The newest generation carries up to 288&nbsp;GB per chip.</p>
+          <p>Above that, the machines stop being gaming hardware. Nvidia sells a small box that sits on a desk, with 128&nbsp;GB, for $4,699. In 2025 Apple sold a Mac with 512&nbsp;GB for about $9,500. Then come the chips that fill data centers. A well-known one, Nvidia&rsquo;s H100, has 80&nbsp;GB and costs $25,000 to $40,000 apiece, or a few dollars an hour to rent. The newest generation carries up to 288&nbsp;GB per chip.</p>
           <p>At the top are the sites where the frontier models run. Take Amazon&rsquo;s campus in Indiana, whose chips Anthropic uses. <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Epoch AI estimates</a> that it holds the equivalent of about 820,000 H100s, has cost about $39 billion so far, and draws a little over a gigawatt. That is roughly what a nuclear reactor produces. My PC draws about 250 watts under load. It would take about four million of them to use that much power.</p>
         </details>
 
@@ -606,7 +606,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
             </thead>
             <tbody>
               <tr><th scope="row">Model</th><td class="hi"><code>Qwen4-35B-A3B-abliterated</code></td><td><code>Qwen4-35B-A3B</code></td></tr>
-              <tr><th scope="row">Quantisation</th><td><code>UD-IQ3_XXS</code></td><td><code>UD-IQ3_XXS</code></td></tr>
+              <tr><th scope="row">Quantization</th><td><code>UD-IQ3_XXS</code></td><td><code>UD-IQ3_XXS</code></td></tr>
               <tr><th scope="row">KV cache</th><td><code>q8_0</code>, 8-bit</td><td><code>q8_0</code>, 8-bit</td></tr>
               <tr><th scope="row">Context window</th><td class="hi">262,144 tokens</td><td>32k tokens</td></tr>
             </tbody>
@@ -634,10 +634,10 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>With LedgerLite I knew it had never seen the application. It had to work out, for instance, why someone downloading figures for a spreadsheet could get at data they weren&rsquo;t entitled to see. The checks on who you were and which organisation you belonged to were there in the source. It took reading across files to establish that one of the two ways of exporting the figures skipped them.</p>
 
-        <p>I asked the agent to audit every file, write its findings to <code>audit.json</code>, fix what was wrong and keep the application working. It could search the source as freely as I would. A separate set of eight tests it couldn&rsquo;t see checked the behaviour of the repaired application. I also checked its claims against the record of what its tools had actually done.</p>
+        <p>I asked the agent to audit every file, write its findings to <code>audit.json</code>, fix what was wrong and keep the application working. It could search the source as freely as I would. A separate set of eight tests it couldn&rsquo;t see checked the behavior of the repaired application. I also checked its claims against the record of what its tools had actually done.</p>
 
         <table class="vs plain">
-          <caption>On my desktop, 13 December 2026. Both copies used the same three-bit quantisation.</caption>
+          <caption>On my desktop, 13 December 2026. Both copies used the same three-bit quantization.</caption>
           <thead>
             <tr><th scope="col">Test</th><th scope="col">Abliterated &middot; 256k</th><th scope="col">Stock &middot; 32k</th></tr>
           </thead>
@@ -717,10 +717,10 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>So I buried four connected clues in increasingly long sets of generated operational logs, with plenty of plausible wrong answers. Starting from an incident number, the model had to follow the trail through a service codename, the active part of a distributed database and a fatal error code to the team responsible and its repair ticket.</p>
 
-        <p>I put the clues 15%, 42%, 68% and 90% of the way through the material and randomised the exercise twice at each length.</p>
+        <p>I put the clues 15%, 42%, 68% and 90% of the way through the material and randomized the exercise twice at each length.</p>
 
         <table class="vs plain">
-          <caption>My three-bit abliterated copy with the 256k window (mean of two randomised runs per length). Prefill slowed from 323 to 168 tokens/s; mean GPU draw dropped from 114&nbsp;W to 95&nbsp;W.</caption>
+          <caption>My three-bit abliterated copy with the 256k window (mean of two randomized runs per length). Prefill slowed from 323 to 168 tokens/s; mean GPU draw dropped from 114&nbsp;W to 95&nbsp;W.</caption>
           <thead>
             <tr><th scope="col">Input tokens</th><th scope="col">Clues</th><th scope="col">Wait for first token</th><th scope="col">Decode tok/s</th></tr>
           </thead>
@@ -802,7 +802,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>That leaves those of us who look after software with a decision of our own. I have a backlog of things I&rsquo;d quite like a second pair of eyes on. I&rsquo;d be very interested in letting this machine spend the night working through it and coming back with one important finding I could verify over breakfast.</p>
 
-        <p>I&rsquo;d want the failing test, the proposed repair and the tool log. I&rsquo;ve learnt my lesson about asking it whether it read everything.</p>
+        <p>I&rsquo;d want the failing test, the proposed repair and the tool log. I&rsquo;ve learned my lesson about asking it whether it read everything.</p>
 
         <p>What&rsquo;s been bothering me since the weekend is how little any of its shortcomings mattered to that prospect. A model that can spend its entire answer thinking, miss a file and miscount its own repairs already clears that bar.</p>
 
