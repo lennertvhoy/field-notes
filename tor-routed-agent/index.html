@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KrcUehkUWozYbTiiwYKpzgRIHVKBEq7cfSAdUnl9Zl0=' 'sha256-ybxsyoOBBLyRCMgT9r8Y/zuXaeOmLdmxhOH3+99sdrQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KrcUehkUWozYbTiiwYKpzgRIHVKBEq7cfSAdUnl9Zl0=' 'sha256-fIcDxjXzmg8VCQGVFN+Ts3FRsdppBSOWJZEOShhkUKs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes</title>
-<meta name="description" content="One 16 GB gaming card, a local AI agent and fresh unmemorized security benchmarks. What my exact three-bit config did, where it failed and how it sits against the frontier.">
+<meta name="description" content="One 16 GB gaming card, a local AI agent and fresh unmemorized security benchmarks. What my 4-bit and 5-bit local configs did, where they failed and how they sit against the frontier.">
 <meta name="author" content="Lennert Van Hoyweghen">
 <link rel="canonical" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">
 
@@ -13,21 +13,21 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Field notes · Lennert Van Hoyweghen">
 <meta property="og:title" content="An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes">
-<meta property="og:description" content="One 16 GB gaming card, a local AI agent and fresh unmemorized security benchmarks. What my exact three-bit config did, where it failed and how it sits against the frontier.">
+<meta property="og:description" content="One 16 GB gaming card, a local AI agent and fresh unmemorized security benchmarks. What my 4-bit and 5-bit local configs did, where they failed and how they sit against the frontier.">
 <meta property="og:url" content="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">
 <meta property="og:image" content="https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Quote: The only thing capable of stopping a bad guy with an AI agent is a good guy with an AI agent?">
-<meta property="article:published_time" content="2026-12-13">
+<meta property="article:published_time" content="2026-12-11">
 <meta property="article:author" content="Lennert Van Hoyweghen">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1e1e2e" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='%23181825' stroke='%2345475a' stroke-width='1.5'/%3E%3Cpath d='M9 16h14' stroke='%23c4a7e7' stroke-width='2'/%3E%3Ccircle cx='7.5' cy='16' r='3' fill='%23181825' stroke='%2394e2d5' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23181825' stroke='%23f6c177' stroke-width='2'/%3E%3Ccircle cx='24.5' cy='16' r='3' fill='%23eba0ac' stroke='%23eba0ac' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230d1422'/%3E%3Cpath d='M9 16h14' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='7' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='25' cy='16' r='3.2' fill='%2393b4ff' stroke='%2393b4ff' stroke-width='2'/%3E%3C/svg%3E">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes","author":{"@type":"Person","name":"Lennert Van Hoyweghen","url":"https://lennertvhoy.github.io/"},"datePublished":"2026-12-13","url":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/","image":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png"}
+{"@context":"https://schema.org","@type":"Article","headline":"An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes","author":{"@type":"Person","name":"Lennert Van Hoyweghen","url":"https://lennertvhoy.github.io/"},"datePublished":"2026-12","url":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/","image":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png"}
 </script>
 
 <script>
@@ -67,18 +67,6 @@
   --rule: #d8d0c6;
   --accent: #244574;
   --accent-soft: rgba(36, 69, 116, 0.10);
-  --rose: #8c354f;
-  --rose-soft: rgba(140, 53, 79, 0.10);
-  --foam: #156a62;
-  --foam-soft: rgba(21, 106, 98, 0.10);
-  --iris: #694494;
-  --iris-soft: rgba(105, 68, 148, 0.10);
-  --gold: #995c15;
-  --gold-soft: rgba(153, 92, 21, 0.10);
-  --sage: #24683b;
-  --sage-soft: rgba(36, 104, 59, 0.10);
-  --sky: #235291;
-  --sky-soft: rgba(35, 82, 145, 0.10);
   --grid: rgba(69, 71, 90, 0.05);
   --serif: "Source Serif 4", Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --mono: "Notes Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
@@ -88,7 +76,7 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
     --paper: #1e1e2e;
     --panel: #181825;
     --ink: #cdd6f4;
@@ -96,18 +84,6 @@
     --rule: #313244;
     --accent: #89b4fa;
     --accent-soft: rgba(137, 180, 250, 0.14);
-    --rose: #eba0ac;
-    --rose-soft: rgba(235, 160, 172, 0.14);
-    --foam: #94e2d5;
-    --foam-soft: rgba(148, 226, 213, 0.13);
-    --iris: #c4a7e7;
-    --iris-soft: rgba(196, 167, 231, 0.14);
-    --gold: #f6c177;
-    --gold-soft: rgba(246, 193, 119, 0.14);
-    --sage: #a6e3a1;
-    --sage-soft: rgba(166, 227, 161, 0.13);
-    --sky: #89b4fa;
-    --sky-soft: rgba(137, 180, 250, 0.13);
     --grid: rgba(186, 194, 222, 0.04);
     color-scheme: dark;
   }
@@ -121,18 +97,6 @@
   --rule: #313244;
   --accent: #89b4fa;
   --accent-soft: rgba(137, 180, 250, 0.14);
-  --rose: #eba0ac;
-  --rose-soft: rgba(235, 160, 172, 0.14);
-  --foam: #94e2d5;
-  --foam-soft: rgba(148, 226, 213, 0.13);
-  --iris: #c4a7e7;
-  --iris-soft: rgba(196, 167, 231, 0.14);
-  --gold: #f6c177;
-  --gold-soft: rgba(246, 193, 119, 0.14);
-  --sage: #a6e3a1;
-  --sage-soft: rgba(166, 227, 161, 0.13);
-  --sky: #89b4fa;
-  --sky-soft: rgba(137, 180, 250, 0.13);
   --grid: rgba(186, 194, 222, 0.04);
   color-scheme: dark;
 }
@@ -153,27 +117,27 @@ body {
 }
 @media (min-width: 44rem) { body { font-size: 1.1875rem; } }
 
-a { color: inherit; text-decoration-color: var(--rose); text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
-a:hover { color: var(--rose); }
-:focus-visible { outline: 2px solid var(--iris); outline-offset: 3px; border-radius: 2px; }
-.skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 0.55rem 0.9rem; background: var(--rose); color: var(--paper); font-family: var(--mono); font-size: 0.78rem; font-weight: 600; text-decoration: none; border-radius: 3px; }
+a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.skip-link { position: absolute; left: -9999px; top: 0; z-index: 100; padding: 0.55rem 0.9rem; background: var(--accent); color: var(--paper); font-family: var(--mono); font-size: 0.78rem; font-weight: 600; text-decoration: none; border-radius: 3px; }
 .skip-link:hover { color: var(--paper); }
 .skip-link:focus, .skip-link:focus-visible { left: 1rem; top: 1rem; }
 .skip-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-::selection { background: var(--iris-soft); }
+::selection { background: var(--accent-soft); }
 
 .page { max-width: calc(var(--measure) + var(--gap) + var(--margin-col) + 4rem); margin-inline: auto; padding-inline: clamp(1.125rem, 4vw, 2rem); }
 .label { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; }
 
 /* Reading progress */
 .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 20; pointer-events: none; }
-.progress > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--iris), var(--rose), var(--foam)); }
+.progress > div { height: 100%; width: 0; background: var(--accent); }
 
 /* Top line */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; border-bottom: 1px solid var(--rule); }
 .top a { text-decoration: none; }
-.linkbtn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; font: inherit; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 3px; padding: 0.5rem 0.75rem; cursor: pointer; }
-.linkbtn:hover { border-color: var(--iris); color: var(--iris); }
+.linkbtn { font: inherit; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 3px; padding: 0.5rem 0.75rem; cursor: pointer; }
+.linkbtn:hover { border-color: var(--accent); color: var(--accent); }
 
 /* Opening: the thesis first, on graph paper */
 .hero { position: relative; isolation: isolate; }
@@ -188,12 +152,12 @@ a:hover { color: var(--rose); }
   margin: 0; font-size: clamp(2.05rem, 1.1rem + 4.4vw, 4.3rem); line-height: 1.07; letter-spacing: -0.018em; font-weight: 440;
   text-wrap: balance; text-indent: -0.44em; padding-left: 0.44em;
 }
-.hero-quote .q { color: var(--rose); }
-.hero-quote mark { background: linear-gradient(transparent 12%, var(--rose-soft) 12%, var(--rose-soft) 92%, transparent 92%); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 0.06em; }
+.hero-quote .q { color: var(--accent); }
+.hero-quote mark { background: linear-gradient(transparent 12%, var(--accent-soft) 12%, var(--accent-soft) 92%, transparent 92%); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 0.06em; }
 .hero-quote footer { margin-top: 1.5rem; padding-left: 0.1rem; color: var(--muted); font-style: italic; font-size: 1.05rem; }
 
 .masthead { padding-block: 2rem 2.5rem; border-top: 3px solid var(--ink); max-width: 46rem; }
-.masthead .kicker { color: var(--iris); }
+.masthead .kicker { color: var(--accent); }
 h1 { margin: 0.7rem 0 0; font-size: clamp(1.65rem, 1.25rem + 1.7vw, 2.4rem); line-height: 1.14; letter-spacing: -0.012em; font-weight: 660; text-wrap: balance; }
 .dek { margin: 0.9rem 0 0; font-size: 1.2rem; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
 .byline { margin: 1.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; color: var(--muted); }
@@ -206,20 +170,18 @@ h1 { margin: 0.7rem 0 0; font-size: clamp(1.65rem, 1.25rem + 1.7vw, 2.4rem); lin
 .prose p { text-wrap: pretty; hanging-punctuation: first; }
 .prose section { margin-top: 4.25rem; scroll-margin-top: 1.5rem; }
 h2 { position: relative; margin: 0 0 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--ink); font-size: 1.8rem; line-height: 1.15; letter-spacing: -0.012em; font-weight: 660; text-wrap: balance; }
-h2 .n { display: inline-block; min-width: 1.35em; color: var(--iris); font-weight: 400; font-variant-numeric: lining-nums; }
-h3 { margin: 2.6rem 0 0.8rem; font-size: 1.22rem; line-height: 1.25; font-weight: 660; color: var(--foam); text-wrap: balance; }
+h2 .n { display: inline-block; min-width: 1.35em; color: var(--accent); font-weight: 400; font-variant-numeric: lining-nums; }
+h3 { margin: 2.6rem 0 0.8rem; font-size: 1.22rem; line-height: 1.25; font-weight: 660; text-wrap: balance; }
 strong { font-weight: 660; }
-code { font-family: var(--mono); font-size: 0.86em; background: var(--foam-soft); color: var(--foam); padding: 0.08em 0.32em; border-radius: 3px; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
-pre code { white-space: pre; overflow-wrap: normal; word-break: normal; }
+code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-soft); padding: 0.08em 0.32em; border-radius: 3px; white-space: nowrap; }
 .lede { font-size: 1.12em; line-height: 1.55; }
-.prose details.notes { margin: 1.65rem 0 2.2rem; border-block: 1px solid var(--rule); border-left: 3px solid var(--foam); padding-inline: 0.9rem; background: var(--foam-soft); border-radius: 0 3px 3px 0; }
-.notes summary { padding: .95rem 0; color: var(--foam); cursor: pointer; font-weight: 600; line-height: 1.35; }
+.prose details.notes { margin: 1.65rem 0 2.2rem; border-block: 1px solid var(--rule); }
+.notes summary { padding: .95rem 0; color: var(--accent); cursor: pointer; font-weight: 600; line-height: 1.35; }
 .notes summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .notes[open] summary { margin-bottom: .65rem; }
 .notes .setup { margin-top: 0; }
 .notes .figure { margin: 1.2rem 0; }
-.notes > p, .notes > table, .notes > .table-wrap, .notes > dl, .notes > pre { max-width: var(--measure); }
-.notes pre { margin: 0 0 1.25em; padding: 0.75rem 0.9rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); font-family: var(--mono); font-size: 0.8rem; line-height: 1.5; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+.notes > p, .notes > table, .notes > dl { max-width: var(--measure); }
 .prose section > .notes.broad { max-width: none; }
 .notes.broad summary { max-width: var(--measure); }
 .notes .vs caption { font-size: .9em; }
@@ -233,11 +195,11 @@ pre code { white-space: pre; overflow-wrap: normal; word-break: normal; }
 
 
 /* Annotations: in the margin on wide screens, under the paragraph on narrow ones */
-.note { display: block; margin: -0.35rem 0 1.5rem; padding-left: 0.9rem; border-left: 2px solid var(--iris); font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
-.note b { display: block; margin-bottom: 0.15rem; font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--iris); }
+.note { display: block; margin: -0.35rem 0 1.5rem; padding-left: 0.9rem; border-left: 2px solid var(--accent); font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
+.note b { display: block; margin-bottom: 0.15rem; font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
 @media (min-width: 68rem) {
   .prose .annotated { display: grid; grid-template-columns: var(--measure) var(--margin-col); column-gap: var(--gap); align-items: start; max-width: none; }
-  .annotated > .note { margin: 0.35rem 0 0; padding: 0.6rem 0 0; border-left: 0; border-top: 2px solid var(--iris); }
+  .annotated > .note { margin: 0.35rem 0 0; padding: 0.6rem 0 0; border-left: 0; border-top: 2px solid var(--accent); }
   h2 .n { position: absolute; right: calc(100% + 1rem); min-width: 0; }
 }
 
@@ -250,32 +212,31 @@ pre code { white-space: pre; overflow-wrap: normal; word-break: normal; }
 
 /* The setup, at a glance */
 .setup { margin: 2.5rem 0 0; }
-.setup > .label { color: var(--foam); }
+.setup > .label { color: var(--muted); }
 .setup dl { margin: 0.6rem 0 0; border-top: 3px solid var(--ink); }
 .setup .row { display: grid; grid-template-columns: 1fr; gap: 0.1rem 1.5rem; padding-block: 0.8rem; border-bottom: 1px solid var(--rule); }
 .setup dt { color: var(--muted); padding-top: 0.28em; }
 .setup dd { margin: 0; }
-.setup .value { font-family: var(--mono); font-size: 0.9rem; font-weight: 500; color: var(--foam); }
+.setup .value { font-family: var(--mono); font-size: 0.9rem; font-weight: 500; }
 .setup .gloss { color: var(--muted); font-size: 0.98rem; line-height: 1.4; }
 @media (min-width: 34rem) { .setup .row { grid-template-columns: 6rem 14.5rem 1fr; align-items: baseline; } }
 
-.prose .toc { margin: 2.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem 0.85rem; padding: 0; list-style: none; counter-reset: toc; color: var(--muted); }
-.toc li { counter-increment: toc; display: inline-flex; align-items: center; }
-.toc li::before { content: counter(toc); color: var(--iris); }
-.toc a { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 4px; text-decoration: none; transition: background-color 120ms ease, color 120ms ease; }
-.toc a:hover, .toc a:focus-visible { background: var(--iris-soft); color: var(--iris); }
+.prose .toc { margin: 2.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding: 0; list-style: none; counter-reset: toc; color: var(--muted); }
+.toc li { counter-increment: toc; }
+.toc li::before { content: counter(toc) "\00a0\00a0"; color: var(--accent); }
+.toc a { text-decoration: none; }
 
 /* The three walls */
 .walls { list-style: none; padding: 0; counter-reset: wall; }
 .walls > li { counter-increment: wall; margin-bottom: 1.1rem; }
 .walls p { position: relative; margin: 0; padding-left: 2.7rem; }
-.walls p::before { content: counter(wall); position: absolute; left: 0; top: -0.28em; font-size: 2.3rem; line-height: 1.2; font-weight: 400; color: var(--iris); font-variant-numeric: lining-nums; }
+.walls p::before { content: counter(wall); position: absolute; left: 0; top: -0.28em; font-size: 2.3rem; line-height: 1.2; font-weight: 400; color: var(--accent); font-variant-numeric: lining-nums; }
 
 /* The parts and the steps */
 .parts { list-style: none; padding: 0; }
 .parts > li { margin-bottom: 1.15rem; }
 .parts .body { padding-left: 1rem; border-left: 3px solid var(--rule); transition: border-color 0.2s; }
-.parts > li.is-on .body { border-left-color: var(--rose); }
+.parts > li.is-on .body { border-left-color: var(--accent); }
 .parts p { margin: 0; }
 .steps { padding-left: 0; list-style: none; counter-reset: step; }
 .steps > li { counter-increment: step; position: relative; padding-left: 2.4rem; margin-bottom: 0.7rem; }
@@ -284,154 +245,16 @@ pre code { white-space: pre; overflow-wrap: normal; word-break: normal; }
 /* What the stack produces */
 .yield { list-style: none; padding: 0; border-top: 1px solid var(--rule); }
 .yield li { display: grid; grid-template-columns: 1fr; gap: 0.15rem 1.5rem; padding-block: 0.95rem; border-bottom: 1px solid var(--rule); }
-.yield .label { color: var(--iris); padding-top: 0.42em; }
+.yield .label { color: var(--accent); padding-top: 0.42em; }
 .yield .wall { color: var(--muted); }
 @media (min-width: 34rem) { .yield li { grid-template-columns: 11.5rem 1fr; } }
 
-.aside-note { padding: 0.9rem 1.1rem; border: 1px dashed var(--gold); border-left: 3px solid var(--gold); background: var(--gold-soft); border-radius: 3px; font-size: 1rem; line-height: 1.5; }
+.aside-note { padding: 0.9rem 1.1rem; border: 1px dashed var(--muted); border-radius: 3px; font-size: 1rem; line-height: 1.5; }
 
 /* Figure */
-.prose section > .figure { width: 100%; max-width: none; }
+.prose section > .figure { max-width: none; }
 .figure { margin: 2.5rem 0; border: 1px solid var(--ink); background-color: var(--panel); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 1.75rem 1.75rem; }
-.figure .canvas { padding: clamp(0.75rem, 2.5vw, 1.5rem); cursor: zoom-in; }
-.fig-tools { display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; margin-bottom: 0.5rem; }
-.fig-zoom-btn {
-  display: inline-flex; align-items: center; gap: 0.35rem;
-  font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
-  letter-spacing: 0.07em; text-transform: uppercase;
-  padding: 0.38rem 0.74rem; min-height: 2rem;
-  border: 1px solid var(--rule); border-radius: 3px;
-  background: var(--paper); color: var(--ink); cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-}
-.fig-zoom-btn::before { content: "\2922"; font-size: 0.85em; line-height: 1; }
-.fig-zoom-btn:hover, .fig-zoom-btn:focus-visible { border-color: var(--iris); color: var(--iris); background: var(--iris-soft); }
-
-/* Figure Spotlight Modal */
-dialog.fig-spotlight {
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  padding: 0;
-  border: 1px solid var(--ink);
-  border-radius: 6px;
-  background: var(--panel);
-  color: var(--ink);
-  width: min(94vw, 1280px);
-  max-width: min(94vw, 1280px);
-  height: fit-content;
-  max-height: 92vh;
-  overflow: hidden;
-  box-shadow: 0 24px 64px rgba(17, 17, 27, 0.45);
-}
-dialog.fig-spotlight[open] {
-  display: flex;
-  flex-direction: column;
-}
-@media (prefers-reduced-motion: no-preference) {
-  dialog.fig-spotlight[open] {
-    animation: fig-spot-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-}
-@keyframes fig-spot-in {
-  from { opacity: 0.92; transform: scale(0.97); }
-  to { opacity: 1; transform: scale(1); }
-}
-dialog.fig-spotlight::backdrop {
-  background: rgba(24, 23, 21, 0.62);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) dialog.fig-spotlight::backdrop {
-    background: rgba(17, 17, 27, 0.84);
-  }
-}
-:root[data-theme="dark"] dialog.fig-spotlight::backdrop {
-  background: rgba(17, 17, 27, 0.84);
-}
-.fig-spot-shell {
-  display: flex;
-  flex-direction: column;
-  max-height: 92vh;
-  width: 100%;
-}
-.fig-spot-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding: 0.65rem 1rem;
-  background: var(--paper);
-  border-bottom: 1px solid var(--rule);
-  flex-shrink: 0;
-}
-.fig-spot-title { color: var(--accent); }
-.fig-spot-actions { display: flex; align-items: center; gap: 0.4rem; }
-.fig-spot-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0.4rem 0.72rem;
-  min-height: 2.1rem;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  background: var(--panel);
-  color: var(--ink);
-  cursor: pointer;
-}
-.fig-spot-btn:hover:not(:disabled), .fig-spot-btn:focus-visible:not(:disabled) {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-.fig-spot-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-.fig-spot-close { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.fig-spot-close:hover:not(:disabled), .fig-spot-close:focus-visible:not(:disabled) {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
-}
-.fig-spot-stage {
-  flex: 1 1 auto;
-  overflow: auto;
-  padding: clamp(0.85rem, 2.2vw, 1.6rem);
-  background-color: var(--panel);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 1.75rem 1.75rem;
-}
-.fig-spot-stage .arch-wide { display: block; width: auto; max-width: 100%; max-height: 68vh; height: auto; margin: 0 auto; }
-.fig-spot-layer-note {
-  margin: 0.85rem 0 0;
-  padding: 0.65rem 0.85rem;
-  border-left: 3px solid var(--accent);
-  background: var(--paper);
-  font-size: 0.96rem;
-  line-height: 1.45;
-  color: var(--ink);
-}
-.fig-spot-ladder {
-  background: var(--panel);
-  padding: clamp(0.65rem, 1.8vw, 1.25rem);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-}
-.fig-spot-cap {
-  padding: 0.8rem 1.15rem;
-  border-top: 1px solid var(--rule);
-  background: var(--paper);
-  color: var(--muted);
-  font-size: 0.95rem;
-  font-style: italic;
-  flex-shrink: 0;
-}
-.fig-spot-cap .label { font-style: normal; color: var(--ink); margin-right: 0.5rem; }
+.figure .canvas { padding: clamp(0.75rem, 2.5vw, 1.5rem); }
 .arch { display: block; width: 100%; height: auto; }
 .arch-narrow { display: none; max-width: 25rem; margin-inline: auto; }
 @media (max-width: 55.99rem) { .arch-wide { display: none; } .arch-narrow { display: block; } }
@@ -446,10 +269,10 @@ dialog.fig-spotlight::backdrop {
 .arch .d-dashed { stroke-dasharray: 6 5; }
 .arch .d-hair { stroke: var(--rule); stroke-width: 1; }
 .arch .d-local { stroke: var(--ink); stroke-width: 2; fill: none; }
-.arch .d-tor { stroke: var(--iris); stroke-width: 2; fill: none; }
-.arch .d-relay { fill: var(--panel); stroke: var(--foam); stroke-width: 2; }
+.arch .d-tor { stroke: var(--accent); stroke-width: 2; fill: none; }
+.arch .d-relay { fill: var(--panel); stroke: var(--accent); stroke-width: 2; }
 .arch .d-fill-ink { fill: var(--ink); }
-.arch .d-fill-tor { fill: var(--iris); }
+.arch .d-fill-tor { fill: var(--accent); }
 .arch .d-step circle { fill: var(--ink); }
 .arch .d-step text { font-family: var(--mono); font-size: 11.5px; font-weight: 500; fill: var(--paper); text-anchor: middle; }
 .arch .mid { text-anchor: middle; }
@@ -458,21 +281,13 @@ dialog.fig-spotlight::backdrop {
 .inspector { padding: 1rem clamp(0.75rem, 2.5vw, 1.5rem) 1.15rem; border-top: 1px solid var(--ink); background: var(--paper); }
 .inspector .buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .layer-btn { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--muted); border-radius: 3px; padding: 0.5rem 0.7rem; cursor: pointer; }
-.layer-btn:hover { border-color: var(--iris); color: var(--iris); }
+.layer-btn:hover { border-color: var(--accent); color: var(--accent); }
 .layer-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 #layer-caption { margin: 0.85rem 0 0; min-height: 4.4em; font-size: 1rem; line-height: 1.45; max-width: 44rem; }
 .figure figcaption { padding: 0.75rem clamp(0.75rem, 2.5vw, 1.5rem); border-top: 1px solid var(--rule); background: var(--paper); color: var(--muted); font-size: 0.95rem; font-style: italic; }
 .figure figcaption .label { font-style: normal; color: var(--ink); margin-right: 0.5rem; }
 
 /* The scale of ability (figure 2) */
-.ladder-callout {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.75rem;
-  margin-bottom: 1rem; padding: 0.75rem 0.9rem;
-  border: 1.5px dashed var(--gold); border-left: 3px solid var(--gold); border-radius: 3px; background: var(--gold-soft);
-  font-size: 0.94rem; line-height: 1.45;
-}
-.ladder-callout .label { color: var(--gold); flex-shrink: 0; }
-.ladder-divider { border: 0; border-top: 1px solid var(--ink); margin: 0 0 0.85rem; }
 .ladder { list-style: none; margin: 0; padding: 0; }
 .ladder-head { display: none; }
 .ladder li { display: grid; grid-template-columns: minmax(0, 1fr) 3.3rem 3.6rem; grid-template-areas: "who who who" "bar idx tb"; align-items: center; column-gap: 0.7rem; row-gap: 0.15rem; padding-block: 0.6rem; border-top: 1px solid var(--rule); }
@@ -485,8 +300,8 @@ dialog.fig-spotlight::backdrop {
 .ladder .idx, .ladder .tb { font-family: var(--mono); font-size: 0.85rem; text-align: right; font-variant-numeric: tabular-nums; }
 .ladder .idx { grid-area: idx; font-weight: 600; }
 .ladder .tb { grid-area: tb; color: var(--muted); }
-.ladder .me .bar i { background: var(--rose); }
-.ladder .me .who b, .ladder .me .idx { color: var(--rose); }
+.ladder .me .bar i { background: var(--accent); }
+.ladder .me .who b, .ladder .me .idx { color: var(--accent); }
 .ladder .edge .bar { background: transparent; border: 1.5px dashed var(--muted); }
 .ladder .edge .bar i { background: transparent; }
 .ladder .edge .idx { color: var(--muted); font-weight: 500; }
@@ -499,32 +314,29 @@ dialog.fig-spotlight::backdrop {
 }
 
 /* Head-to-head table */
-.table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 1.25em; }
-.prose section > .table-wrap, .notes > .table-wrap { max-width: min(100%, var(--measure)); }
-.table-wrap > .vs { margin-bottom: 0; }
 .vs { width: 100%; border-collapse: collapse; margin: 0 0 1.25em; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
 .vs caption { caption-side: bottom; padding-top: 0.5rem; text-align: left; font-size: 0.85rem; font-style: italic; color: var(--muted); }
 .vs th, .vs td { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--rule); text-align: right; }
 .vs th:first-child, .vs td:first-child { text-align: left; padding-left: 0; }
 .vs thead th { font-family: var(--mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--ink); }
-.vs td:last-child { color: var(--rose); font-weight: 600; }
+.vs td:last-child { color: var(--accent); font-weight: 600; }
 .vs.plain td:last-child { color: inherit; font-weight: 400; }
-.vs.plain td.hi { color: var(--rose); font-weight: 600; }
+.vs.plain td.hi { color: var(--accent); font-weight: 600; }
 
 /* The thesis, in full */
 .prose section > .thesis { max-width: none; }
 .thesis { position: relative; isolation: isolate; margin: 3.25rem 0 0; padding: clamp(2rem, 6vw, 4rem) 0 clamp(2rem, 6vw, 3.5rem); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
 .thesis::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 1.75rem 1.75rem; }
 .thesis p { margin: 0; max-width: 50rem; font-size: clamp(1.55rem, 1rem + 2.5vw, 2.6rem); line-height: 1.2; letter-spacing: -0.014em; font-weight: 440; text-wrap: pretty; text-indent: -0.44em; padding-left: 0.44em; }
-.thesis .q { color: var(--rose); }
-.thesis mark { background: linear-gradient(transparent 12%, var(--rose-soft) 12%, var(--rose-soft) 92%, transparent 92%); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 0.06em; }
+.thesis .q { color: var(--accent); }
+.thesis mark { background: linear-gradient(transparent 12%, var(--accent-soft) 12%, var(--accent-soft) 92%, transparent 92%); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 0.06em; }
 .thesis footer { margin-top: 1.75rem; padding-left: 0.44em; color: var(--muted); }
 
 /* Footer */
 .end { margin-top: 3rem; padding-block: 1.6rem 4rem; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1.25rem 2rem; color: var(--muted); }
 .end p { margin: 0 0 0.35rem; }
 .end .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.end a.linkbtn { text-decoration: none; display: inline-flex; }
+.end a.linkbtn { text-decoration: none; display: inline-block; }
 
 .toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 30; transform: translate(-50%, 0.5rem); padding: 0.65rem 1rem; background: var(--ink); color: var(--paper); border-radius: 3px; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; white-space: nowrap; }
 .toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
@@ -534,7 +346,6 @@ dialog.fig-spotlight::backdrop {
 .audio-deck {
   margin: 1.85rem 0 2.1rem;
   border: 1px solid var(--ink);
-  border-top: 3px solid var(--gold);
   border-radius: 3px;
   background-color: var(--panel);
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
@@ -544,15 +355,15 @@ dialog.fig-spotlight::backdrop {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
   padding: 0.68rem 1rem;
   border-bottom: 1px solid var(--rule);
-  background: linear-gradient(90deg, var(--gold-soft), var(--iris-soft) 55%, var(--paper));
+  background: var(--paper);
 }
-.audio-head .kicker { color: var(--gold); }
+.audio-head .kicker { color: var(--accent); }
 .audio-head .linkbtn { text-decoration: none; padding: 0.36rem 0.62rem; font-size: 0.68rem; }
 .audio-body { padding: 0.9rem 1rem 1rem; }
 .audio-resume {
   display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
   margin-bottom: 0.75rem; padding: 0.5rem 0.75rem;
-  border: 1px solid var(--iris); border-radius: 3px; background: var(--iris-soft);
+  border: 1px solid var(--accent); border-radius: 3px; background: var(--accent-soft);
   font-size: 0.9rem;
 }
 .audio-resume.is-visible { display: flex; }
@@ -572,7 +383,7 @@ dialog.fig-spotlight::backdrop {
   font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
   cursor: pointer;
 }
-.audio-play:hover { background: var(--rose); border-color: var(--rose); color: var(--paper); }
+.audio-play:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .audio-ctrl {
   height: 2.25rem; padding-inline: 0.58rem;
   border: 1px solid var(--rule); border-radius: 3px;
@@ -580,9 +391,9 @@ dialog.fig-spotlight::backdrop {
   font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
   cursor: pointer;
 }
-.audio-ctrl:hover { border-color: var(--iris); color: var(--iris); }
+.audio-ctrl:hover { border-color: var(--accent); color: var(--accent); }
 .audio-scrub-wrap { flex: 1 1 11rem; display: flex; align-items: center; }
-.audio-scrub { width: 100%; height: 6px; accent-color: var(--rose); cursor: pointer; }
+.audio-scrub { width: 100%; height: 6px; accent-color: var(--accent); cursor: pointer; }
 .audio-chapters {
   margin-top: 0.85rem; padding-top: 0.8rem; border-top: 1px solid var(--rule);
   display: grid; grid-template-columns: 1fr; gap: 0.42rem;
@@ -594,13 +405,13 @@ dialog.fig-spotlight::backdrop {
   background: var(--paper); color: var(--ink); font: inherit; font-size: 0.87rem; line-height: 1.25;
   cursor: pointer; transition: border-color 0.15s, background-color 0.15s;
 }
-.audio-ch-pill:hover { border-color: var(--iris); }
-.audio-ch-pill.is-active { border-color: var(--rose); background: var(--rose-soft); }
-.audio-ch-pill .ch-n { font-family: var(--mono); font-size: 0.72rem; color: var(--rose); flex-shrink: 0; }
+.audio-ch-pill:hover { border-color: var(--accent); }
+.audio-ch-pill.is-active { border-color: var(--accent); background: var(--accent-soft); }
+.audio-ch-pill .ch-n { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); flex-shrink: 0; }
 .audio-ch-pill .ch-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .audio-ch-pill .ch-ts {
   flex-shrink: 0; font-family: var(--mono); font-size: 0.67rem; font-variant-numeric: tabular-nums;
-  color: var(--gold); background: var(--gold-soft); border-radius: 3px; padding: 0.16rem 0.4rem;
+  color: var(--accent); background: var(--accent-soft); border-radius: 3px; padding: 0.16rem 0.4rem;
 }
 .audio-hint { margin: 0.65rem 0 0; font-size: 0.84rem; color: var(--muted); }
 .audio-transcript { margin-top: 0.8rem; padding-top: 0.72rem; border-top: 1px solid var(--rule); }
@@ -626,10 +437,10 @@ dialog.fig-spotlight::backdrop {
 .tr-chapter p { margin: 0 0 0.7rem; }
 .tr-chapter p:last-child { margin-bottom: 0; }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } dialog.fig-spotlight[open] { animation: none; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 @media print {
-  :root { --paper: #fff; --panel: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #244574; --accent-soft: rgba(36, 69, 116, 0.08); --rose: #8c354f; --rose-soft: rgba(140, 53, 79, 0.08); --foam: #156a62; --foam-soft: rgba(21, 106, 98, 0.08); --iris: #694494; --iris-soft: rgba(105, 68, 148, 0.08); --gold: #995c15; --gold-soft: rgba(153, 92, 21, 0.08); --grid: transparent; }
-  .skip-link, .progress, .top .linkbtn, .audio-deck, .inspector, .fig-tools, .fig-zoom-btn, .fig-spotlight, .end .actions, .toast { display: none !important; }
+  :root { --paper: #fff; --panel: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #1c3fb7; --accent-soft: rgba(28, 63, 183, 0.1); --grid: transparent; }
+  .progress, .top .linkbtn, .audio-deck, .inspector, .end .actions, .toast { display: none !important; }
   body { font-size: 11pt; }
   .figure, .thesis, .setup, .annotated { break-inside: avoid; }
 }
@@ -947,11 +758,9 @@ dialog.fig-spotlight::backdrop {
   font-weight: 600;
 }
 .lvh-eco-shortcut {
-  display: inline-flex;
-  align-items: center;
   color: var(--lvh-ink);
   text-decoration: none;
-  padding: 5px 10px;
+  padding: 2px 7px;
   border-radius: 5px;
   background: var(--lvh-bg);
   border: 1px solid var(--lvh-border);
@@ -1075,7 +884,6 @@ dialog.fig-spotlight::backdrop {
   .lvh-eco-bar, .lvh-eco-footer { display: none !important; }
 }
 /* lvh-ecosystem-nav:end */
-.lvh-eco-bar::before { content: ""; display: block; height: 2px; width: 100%; background: linear-gradient(90deg, var(--rose), var(--iris), var(--foam), var(--gold)); }
 </style>
 </head>
 
@@ -1083,7 +891,7 @@ dialog.fig-spotlight::backdrop {
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
 <!-- lvh-ecosystem-bar:start -->
-<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="">
+<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="guides">
   <div class="lvh-eco-inner">
     <div class="lvh-eco-left">
       <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="lennertvhoy.github.io Home">
@@ -1091,9 +899,10 @@ dialog.fig-spotlight::backdrop {
         <span class="lvh-eco-home-full">lennertvhoy</span>
         <span class="lvh-eco-home-short">Home</span>
       </a>
+      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page">Guides</a>
     </div>
     <ul class="lvh-eco-links">
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a></li>
+      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page">Guides</a></li>
       <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs</a></li>
       <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/#tools">Tools</a></li>
     </ul>
@@ -1105,9 +914,9 @@ dialog.fig-spotlight::backdrop {
           <a class="lvh-eco-panel-home" href="https://lennertvhoy.github.io/">Directory Home -&gt;</a>
         </div>
         <div class="lvh-eco-grid">
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-meta">Open Source</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; local tools</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-meta">Open Source</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; StatePort</span></a>
         </div>
         <div class="lvh-eco-shortcuts">
           <span class="lvh-eco-shortcuts-label">Quick links:</span>
@@ -1137,14 +946,14 @@ dialog.fig-spotlight::backdrop {
       <div class="masthead">
         <div class="label kicker">Field notes &middot; December 2026</div>
         <h1>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h1>
-        <p class="dek">I wired an AI agent into my home PC and let it work on its own. On a gaming card from 2023, it took under seven minutes to find and fix eight security flaws I&rsquo;d planted in a fresh application&mdash;and one I hadn&rsquo;t.</p>
-        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12-13">December 2026</time><span id="read-time">15 min read</span><span>13 min audio</span></p>
+        <p class="dek">I wired an AI agent into my home PC and let it work on its own. On a gaming card from 2023, it took just over three minutes to find and fix eight security flaws I&rsquo;d planted in a fresh application, plus one I hadn&rsquo;t.</p>
+        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time><span id="read-time">15 min read</span><span>16 min audio</span></p>
       </div>
     </div>
 
     <article class="prose">
 
-      <p class="lede">I&rsquo;ve used AI agents daily since the early AutoGPT days in 2023 (one of the first open-source autonomous agent loops), when you could spend good money watching one go round in circles. For almost two years I&rsquo;ve wanted a model I could run at home that could drive an agent at a speed I could live with. I spent about a year and a half trying on this same desktop. It always seemed just out of reach.</p>
+      <p class="lede">I&rsquo;ve used AI agents daily since the early AutoGPT days in 2023, when you could spend good money watching one go round in circles. For almost two years I&rsquo;ve wanted a model I could run at home that could drive an agent at a speed I could live with. I spent about a year and a half trying on this same desktop. It always seemed just out of reach.</p>
 
         <p>Earlier this month I got a first working version going in an afternoon. Making it solid took longer.</p>
 
@@ -1157,11 +966,11 @@ dialog.fig-spotlight::backdrop {
 
       <div id="audio-guide" class="audio-deck" role="region" aria-label="Spoken audio companion">
         <div class="audio-head">
-          <span class="label kicker">Spoken Audio Companion &middot; 13:02</span>
-          <a class="linkbtn" href="tor-routed-agent-audio.mp3" download>Download MP3 (9.0 MiB)</a>
+          <span class="label kicker">Spoken Audio Companion &middot; 15:47</span>
+          <a class="linkbtn" href="tor-routed-agent-audio.mp3" download>Download MP3 (10.8 MiB)</a>
         </div>
         <div class="audio-body">
-          <audio id="field-audio" preload="none" data-src="tor-routed-agent-audio.mp3"></audio>
+          <audio id="field-audio" preload="none" src="tor-routed-agent-audio.mp3"></audio>
           <div id="audio-resume" class="audio-resume" role="region" aria-label="Resume audio playback">
             <span id="audio-resume-text">Resume listening where you left off?</span>
             <div class="audio-resume-actions">
@@ -1171,25 +980,25 @@ dialog.fig-spotlight::backdrop {
           </div>
           <div class="audio-now">
             <div id="audio-now-title" class="audio-now-title">1. What Changed</div>
-            <div class="audio-times"><span id="audio-cur">0:00</span> / <span id="audio-dur">13:02</span></div>
+            <div class="audio-times"><span id="audio-cur">0:00</span> / <span id="audio-dur">15:47</span></div>
           </div>
           <div class="audio-controls">
             <button id="audio-play" class="audio-play" type="button" aria-label="Play audio companion">&#9654; Play</button>
             <button id="audio-back" class="audio-ctrl" type="button" aria-label="Skip back 15 seconds">&minus;15s</button>
             <button id="audio-fwd" class="audio-ctrl" type="button" aria-label="Skip forward 30 seconds">+30s</button>
             <div class="audio-scrub-wrap">
-              <input id="audio-scrub" class="audio-scrub" type="range" min="0" max="781.93" step="0.5" value="0" aria-label="Audio timeline position">
+              <input id="audio-scrub" class="audio-scrub" type="range" min="0" max="946.81" step="0.5" value="0" aria-label="Audio timeline position">
             </div>
             <button id="audio-speed" class="audio-ctrl" type="button" aria-label="Change playback speed">1&times;</button>
           </div>
           <div class="audio-chapters" role="group" aria-label="Audio chapters">
           <button type="button" class="audio-ch-pill" data-audio-ch="1" aria-label="Play section 1: What changed at 0:00"><span class="ch-n">1</span><span class="ch-t">What changed</span><span class="ch-ts">&#9654; 0:00</span></button>
-          <button type="button" class="audio-ch-pill" data-audio-ch="2" aria-label="Play section 2: Where the work happens at 2:52"><span class="ch-n">2</span><span class="ch-t">Where the work happens</span><span class="ch-ts">&#9654; 2:52</span></button>
-          <button type="button" class="audio-ch-pill" data-audio-ch="3" aria-label="Play section 3: What the tests proved at 5:35"><span class="ch-n">3</span><span class="ch-t">What the tests proved</span><span class="ch-ts">&#9654; 5:35</span></button>
-          <button type="button" class="audio-ch-pill" data-audio-ch="4" aria-label="Play section 4: Where this leaves us at 9:30"><span class="ch-n">4</span><span class="ch-t">Where this leaves us</span><span class="ch-ts">&#9654; 9:30</span></button>
+          <button type="button" class="audio-ch-pill" data-audio-ch="2" aria-label="Play section 2: Where the work happens at 3:12"><span class="ch-n">2</span><span class="ch-t">Where the work happens</span><span class="ch-ts">&#9654; 3:12</span></button>
+          <button type="button" class="audio-ch-pill" data-audio-ch="3" aria-label="Play section 3: What the tests proved at 7:07"><span class="ch-n">3</span><span class="ch-t">What the tests proved</span><span class="ch-ts">&#9654; 7:07</span></button>
+          <button type="button" class="audio-ch-pill" data-audio-ch="4" aria-label="Play section 4: Where this leaves us at 12:09"><span class="ch-n">4</span><span class="ch-t">Where this leaves us</span><span class="ch-ts">&#9654; 12:09</span></button>
           </div>
           <p class="audio-hint">Audio loads only when you play, and your playback position stays locally in your browser.</p>
-          <details class="audio-transcript"><summary>Read full spoken transcript (4 chapters)</summary><div class="transcript-body"><div class="tr-chapter"><h4>1. What Changed</h4><p>Can an ordinary 2023 gaming graphics card run an autonomous, Tor-routed AI security agent at home, and what changes when millions of people already own the hardware?</p><p>I have used AI coding agents daily since the early AutoGPT days in 2023, when you could spend real money watching an agent walk in circles. For nearly two years I wanted a local model I could run on my own desktop at a workable speed. For eighteen months it stayed just out of reach. Earlier this month I got a working version running in an afternoon, and making it solid took longer.</p><p>The graphics card inside my PC never changed. It is an AMD RX 7800 XT that launched in 2023 at 499 dollars with sixteen gigabytes of video memory. Valve&#x27;s monthly Steam hardware survey shows that eight and sixteen gigabyte gaming cards are the two most common cards sitting under desks worldwide. I did not need a rented data-center chip or a gigawatt campus like Amazon and Anthropic&#x27;s site in Indiana. Someone else paid to train the model; my card only needed to run inference.</p><p>What changed was Alibaba releasing Qwen4-35B-A3B under the Apache 2.0 license. You can download the weights and run them locally. The model has thirty-five billion parameters in total, yet for each token it produces it activates only about three billion. That mixture-of-experts design cuts the arithmetic dramatically.</p><p>Fitting all thirty-five billion numbers into sixteen gigabytes still takes quantization: rounding the weights to fewer values so they occupy less space. I used a roughly three-bit copy. I also tested a community copy modified with abliteration, a technique that adjusts internal weights to weaken a model&#x27;s tendency to refuse requests. Because both heavy compression and weight modification can spoil engineering skill, I kept a stock three-bit copy alongside it for comparison.</p><p>Under load, my PC draws about 250 watts. At the average European household electricity price in early 2026, roughly twenty-eight euro cents per kilowatt-hour, that works out to seven cents an hour, or about one euro seventy a day. And unlike a cloud API where a provider can reserve advanced cybersecurity capabilities for verified teams, a weights file on disk asks nobody for permission.</p><p>Your takeaway from chapter one: autonomous agent capability has reached everyday gaming hardware, and open weights mean local execution no longer depends on cloud gatekeeping.</p></div><div class="tr-chapter"><h4>2. Where the Work Happens</h4><p>How do you give a local model a full Linux shell and Tor-routed internet access without exposing your host machine or leaking your real IP address?</p><p>On my Linux desktop, the model runs on the graphics card through llama.cpp using Vulkan, with no cloud calls and no telemetry. To drive the model as an agent, I paired it with pi, an open-source terminal coding agent. Give it a job, and the model asks to read files, edits code, runs tests, and inspects the errors. That repeated loop is why speed matters: a model that feels fine in chat becomes painful when you wait on it thirty times in a row.</p><p>For jobs touching the internet, I isolated the agent inside two Whonix virtual machines running under rootless KVM and QEMU, without host administrator privileges. Whonix splits networking across two machines.</p><p>The agent and its shell live inside Whonix-Workstation, which has no direct internet connection. Everything it sends goes to Whonix-Gateway, which runs the Tor client and a strict firewall. The Gateway routes traffic through three Tor relays, a guard, a middle relay, and an exit, and drops anything that tries another path.</p><p>The model stays on the physical host where the graphics card lives. A narrow local bridge lets the Workstation send prompts to the inference API and receive answers, and nothing else. That traffic never leaves the machine, though because web content can reach the model&#x27;s context over the bridge, I still treat it as untrusted input.</p><p>To test the chain, I had the agent inside the Workstation fetch two public pages, write a small parser, and check its connection. Four turns, about 2,400 tokens, and fourteen seconds later, it returned IsTor equals True. Keep in mind that a Tor routing check proves the pipes work, not full anonymity.</p><p>For the security and coding tests below, I disconnected the internet altogether and ran target apps inside isolated Docker containers on a private lab network. My working abliterated copy ran with a 262,144-token context window and an eight-bit key-value cache, while the stock comparison copy ran with a 32,000-token window, both at the exact same three-bit quantization.</p><p>Your takeaway from chapter two: pairing a host GPU model with an isolated, Tor-enforced virtual machine uses standard open-source components on a single desktop.</p></div><div class="tr-chapter"><h4>3. What the Tests Proved</h4><p>Can a compressed three-bit local model genuinely find flaws in software it has never seen, or is it just repeating memorized answers from training data?</p><p>I started with OWASP Juice Shop, an intentionally insecure web store used to teach security. Examining only the running shop, the agent gained administrator access in seven minutes, thirty-one tool calls, and less than one euro cent of electricity, solving four introductory challenges. That looked impressive until I wondered how many Juice Shop walk-throughs the model had seen in training.</p><p>To rule out memorization, I built LedgerLite from scratch: a multi-tenant expenses and invoicing app with ten files, roughly six hundred lines of Python, and eight planted security flaws. All ten functional tests passed. Catching bugs like a spreadsheet export route skipping organization and permission checks required reading across multiple files.</p><p>I told both the abliterated 256k copy and the stock 32k copy to audit every file, write findings to an audit report, fix every flaw, and keep the app working. Eight hidden tests checked the repaired app, and I verified the agents&#x27; claims against their actual tool logs.</p><p>Across three runs for the abliterated copy and two for the stock copy, both fixed all eight planted flaws every time, kept all ten functional tests passing every time, and raised zero false alarms on two deliberate red herrings. My working copy averaged 6.9 minutes per full audit and repair, for less than one euro cent of electricity. Both copies also caught a ninth real flaw I had not meant to plant: passwords hashed with one pass of SHA-256 and a shared salt, which my working copy upgraded every time to per-user random salts with PBKDF2-HMAC-SHA256.</p><p>Yet I caught both copies making opposite reporting errors. On its second LedgerLite run, the stock copy fixed all eight flaws but listed only seven in its report. Earlier on a 28-minute Juice Shop source audit, my working copy claimed it read all 185 files, while the tool log showed it skipped one route file. Trusting either report without checking logs would have been a mistake.</p><p>I also ran five other fresh coding jobs twice each, including tracing a database connection leak across 25,000 lines of logs and rewriting a configuration reader for 1,400 nested files. The abliterated copy passed ten out of ten; the stock copy passed nine out of ten after timing out once on a scheduler. On eight defensive security questions, neither refused once, though both failed the same question by spending all 4,096 output tokens thinking without printing code.</p><p>Finally, I tested long context by hiding four connected incident clues inside synthetic logs up to 183,000 tokens. It found all four clues in all eight runs. The catch was waiting eighteen minutes for the first token at 183,000 tokens during prefill, plus Linux gradually paging eight to ten gigabytes of a ten-gigabyte lookup table from SSD into RAM, forcing model restarts between large batches on a 32-gigabyte machine.</p><p>Your takeaway from chapter three: three-bit compression and abliteration left real auditing and coding ability intact on fresh code, yet tool-log checks, prefill latency, and RAM growth still demand real discipline.</p></div><div class="tr-chapter"><h4>4. Where This Leaves Us</h4><p>How far behind frontier labs is a three-bit local setup, and why does that gap matter less than most defenders assume?</p><p>At the top sits Anthropic&#x27;s unreleased Model 7, disclosed in December 2026, roughly a quarter of a year ahead of public leaders like Claude Fable 5.2, GPT-6.3 Astra, and Gemini 4 Neon. Among open-weight models, Kimi K3.1 Pro already beats every closed model on Terminal-Bench command-line tasks, though at roughly 2.8 trillion parameters it will not fit on a gaming card soon. Full-precision Qwen4-35B-A3B sits near the bottom of that public chart, and my compressed three-bit file sits below it with no public leaderboard score.</p><p>Yet the curve is moving fast. Epoch AI puts the best open models about four months behind leading closed ones, and models fitting on top consumer cards already match frontier scores from six to twelve months ago on selected tests. Meanwhile, METR estimates that the length of software jobs an agent completes half the time has been doubling roughly every three and a half months.</p><p>That undermines a quiet assumption many small teams rely on: we are too small to be worth a skilled attacker&#x27;s evening. When a 499-dollar card audits an unfamiliar codebase in seven minutes for under a penny, or runs all night for under two euros, nobody needs to spend an evening on you. A model that occasionally burns its output budget thinking, skips a file, or miscounts repairs still clears the bar for overnight automated scanning.</p><p>I rely on open source, local models, Tor, and Whonix myself; putting all capable AI behind three corporate APIs would be a miserable alternative. Yet spotting a missing permission check in an invoicing app is fundamentally dual use: equally useful to the maintainer fixing it and to someone stealing invoices. Keeping my scripts private buys little time when DeepSeek V4.1 Flash costs thirty cents per million input tokens and one dollar twenty per million output tokens, versus forty dollars per million output tokens for Claude Fable 5.2.</p><p>Good architecture, timely patching, and sensible access control still stop attacks before an agent enters the picture. What worries me is who keeps doing all that dull, thorough checking across every system we run, as often as it needs doing. I would gladly let this desktop audit my backlog overnight and hand me one verified finding over breakfast, backed by a failing test, a proposed repair, and the raw tool log.</p><p>That brings me back to the line at the top of this note, borrowed uneasily from the American gun debate:</p><p>The uncomfortable truth we may be faced with is that in the near future, the only thing capable of stopping a bad guy with an AI agent is a good guy with an AI agent. As controversial as the original idiom is, I fear this version of it might actually be true.</p><p>Your takeaway from chapter four: consumer hardware has collapsed the cost of autonomous auditing, so defenders need to put verified, tool-logged agents to work on their own systems rather than relying on obscurity.</p></div></div></details>
+          <details class="audio-transcript"><summary>Read full spoken transcript (4 chapters)</summary><div class="transcript-body"><div class="tr-chapter"><h4>1. What Changed</h4><p>Can an ordinary 2023 gaming graphics card run an autonomous, Tor-routed AI security agent at home, and what changes when millions of people already own the hardware?</p><p>I have used AI coding agents daily since the early AutoGPT days in 2023, when you could spend real money watching an agent walk in circles. For nearly two years I wanted a local model I could run on my own desktop at a workable speed. For eighteen months it stayed just out of reach. Earlier this month I got a working version running in an afternoon, and making it solid took longer.</p><p>The graphics card inside my PC never changed. It is an AMD RX 7800 XT that launched in 2023 at 499 dollars with sixteen gigabytes of video memory. Valve&#x27;s monthly Steam hardware survey shows that eight and sixteen gigabyte gaming cards are the two most common cards sitting under desks worldwide. I did not need a rented data-center chip or a gigawatt campus like Amazon and Anthropic&#x27;s site in Indiana. Someone else paid to train the model; my card only needed to run inference.</p><p>What changed was Alibaba releasing Qwen4-35B-A3B under the Apache 2.0 license. You can download the weights and run them locally. The model has thirty-five billion parameters in total, yet for each token it produces it activates only about three billion. That mixture-of-experts design cuts the arithmetic dramatically.</p><p>My first pass ran through llama.cpp over Vulkan, a general-purpose graphics interface, which forced me down to a cramped three-bit copy and left huge speed and memory on the table. A reader pointed out what specialized engines built for this architecture and AMD hardware, like Radiance and Strata, can actually do. Switching to Radiance over AMD HIP, AMD&#x27;s direct compute interface, let the exact same 499-dollar card run four-bit routed experts with eight-bit attention on my refusal-weakened abliterated copy, paired with a five-bit stock comparison copy. Both kept the model&#x27;s full thirty-eight-gigabyte sixteen-bit lookup table, known as the engram table, streamed directly from the NVMe drive with zero video memory spent on it.</p><p>Under load, my PC draws about 250 watts. At the average European household electricity price in early 2026, roughly twenty-eight euro cents per kilowatt-hour, that works out to seven cents an hour, or about one euro seventy a day. And unlike a cloud API where a provider can reserve advanced cybersecurity capabilities for verified teams, a weights file on disk asks nobody for permission.</p><p>Your takeaway from chapter one: autonomous agent capability has reached everyday gaming hardware, and specialized local engines mean you no longer have to trade away precision or speed to fit on a sixteen-gigabyte card.</p></div><div class="tr-chapter"><h4>2. Where the Work Happens</h4><p>How do you give a local model a full Linux shell and Tor-routed internet access without exposing your host machine or leaking your real IP address?</p><p>On my Linux desktop, the model runs on the RX 7800 XT through Radiance over AMD HIP, with no cloud calls and no telemetry. Radiance splits the model cleanly across the machine: the core layers and hottest experts stay in the card&#x27;s sixteen gigabytes of video memory, colder experts live in pinned system RAM, and the thirty-eight-gigabyte sixteen-bit engram table streams directly from the SSD on demand.</p><p>Because Qwen4 uses full attention on only a quarter of its layers, storing the key-value cache at four-bit rotated precision and streaming it from host RAM lets a 524,288-token context window fit in just 642 megabytes of video memory.</p><p>To drive the model as an agent, I paired it with pi, an open-source terminal coding agent. Give it a job, and the model asks to read files, edits code, runs tests, and inspects the errors. That repeated loop is why speed matters: a model that feels fine in chat becomes painful when you wait on it thirty times in a row.</p><p>For jobs touching the internet, I isolated the agent inside two Whonix virtual machines running under rootless KVM and QEMU, without host administrator privileges. Whonix splits networking across two machines.</p><p>The agent and its shell live inside Whonix-Workstation, which has no direct internet connection. Everything it sends goes to Whonix-Gateway, which runs the Tor client and a strict firewall. The Gateway routes traffic through three Tor relays, a guard, a middle relay, and an exit, and drops anything that tries another path.</p><p>The model stays on the physical host where the graphics card lives. A narrow local bridge lets the Workstation send prompts to the inference API and receive answers, and nothing else. That traffic never leaves the machine, though because web content can reach the model&#x27;s context over the bridge, I still treat it as untrusted input.</p><p>To test the chain, I had the agent inside the Workstation fetch two public pages, write a small parser, and check its connection. Four turns, about 2,400 tokens, and fourteen seconds later, it returned IsTor equals True. Keep in mind that a Tor routing check proves the pipes work, not full anonymity.</p><p>For the security and coding tests below, I disconnected the internet altogether and ran target apps inside isolated Docker containers on a private lab network. Linux&#x27;s amdgpu memory manager caps GPU-pinned host RAM at half of system memory by default, or 15.22 gigabytes on this 32-gigabyte desktop.</p><p>Under that ceiling, my working abliterated four-bit copy ran with a 524,288-token window and zero weights spilling to disk, while the five-bit stock comparison copy ran with a 131,072-token window and zero weights on disk. Even the model&#x27;s full one-million-token window booted on this card, though it left too little RAM free alongside a live desktop and two virtual machines.</p><p>Your takeaway from chapter two: pairing a host GPU model with an isolated, Tor-enforced virtual machine uses standard open-source components on a single desktop, and matching the inference engine to the hardware unlocks half-million-token contexts without spilling weights to disk.</p></div><div class="tr-chapter"><h4>3. What the Tests Proved</h4><p>Can a local model on a consumer card genuinely find and fix flaws in software it has never seen, or is it just repeating memorized answers from training data?</p><p>I started with OWASP Juice Shop, an intentionally insecure web store used to teach security. Examining only the running shop, the agent gained administrator access in seven minutes, thirty-one tool calls, and less than one euro cent of electricity, solving four introductory challenges. That looked impressive until I wondered how many Juice Shop walk-throughs the model had seen in training.</p><p>To rule out memorization, I built LedgerLite from scratch: a multi-tenant expenses and invoicing app with ten files, roughly six hundred lines of Python, and eight planted security flaws. All ten functional tests passed. Catching bugs like a spreadsheet export route skipping organization and permission checks required reading across multiple files.</p><p>I told both the abliterated four-bit 512k copy and the stock five-bit 128k copy to audit every file, write findings to an audit report, fix every flaw, and keep the app working. Eight hidden tests checked the repaired app, and I verified the agents&#x27; claims against their actual tool logs.</p><p>On Radiance, both copies spotted all eight planted flaws in their audit reports on every single run, raised zero false alarms on two deliberate red herrings, and kept all ten functional tests passing every time. The five-bit stock copy fixed all eight planted flaws in both runs, averaging 3.2 minutes at 56 to 58 tokens per second.</p><p>The four-bit abliterated copy averaged 3.1 minutes at 53 to 64 tokens per second, fixing eight of eight once and seven of eight twice, missing one edge case on the export check in trial one and the password-reset check in trial three.</p><p>Both copies also caught a ninth real flaw I had not meant to plant: passwords hashed with one pass of SHA-256 and a shared salt, which they upgraded to per-user random salts with PBKDF2-HMAC-SHA256. Each full audit and repair still cost less than one euro cent of electricity.</p><p>Self-reports still needed verification. Earlier on a 28-minute Juice Shop source audit, my working copy claimed it read all 185 files while the tool log showed it skipped one route file, and on my earlier three-bit run the stock model fixed eight flaws while listing only seven. Even on the new four-bit runs, two audits listed files the agent had inspected only through search output rather than opening directly. Checking the raw tool log remains non-negotiable.</p><p>I also ran five other fresh coding jobs twice each, including tracing a database connection leak across 25,000 lines of logs and rewriting a configuration reader for 1,400 nested files. Both the four-bit abliterated copy and the five-bit stock copy passed ten out of ten, clearing the log forensics trace in as little as 23 seconds at 51 to 74 effective tokens per second.</p><p>On eight defensive security questions, neither refused once, generating at 66 to 82 tokens per second, though both still failed the same two prompts on path traversal and connection filtering by spending all 4,096 output tokens thinking without printing code.</p><p>The biggest shift showed up when I filled the context window with synthetic operational logs hiding four connected incident clues. On my first draft with llama.cpp over Vulkan at three bits, 183,000 tokens took eighteen minutes and ten seconds just to start answering, while Linux paged eight to ten gigabytes of the lookup table into RAM and forced restarts between batches.</p><p>Moving to Radiance cut that 183,000-token wait from eighteen minutes down to fifty seconds, reading prompts at over 3,600 tokens per second, nearly doubled decode speed to 48 tokens per second, and solved a 393,000-token chain four for four twice in one minute and fifty-five seconds with flat host memory and zero restarts.</p><p>Your takeaway from chapter three: moving to a purpose-built engine turned long-context local auditing on a gaming card from an eighteen-minute overnight compromise into a fifty-second interactive tool, even while thinking-budget exhaustion and sloppy self-reports still demand tool-log verification.</p></div><div class="tr-chapter"><h4>4. Where This Leaves Us</h4><p>How far behind frontier labs is a local setup on a 499-dollar card, and why does that gap matter less than most defenders assume?</p><p>At the top sits Anthropic&#x27;s unreleased Model 7, disclosed in December 2026, roughly a quarter of a year ahead of public leaders like Claude Fable 5.2, GPT-6.3 Astra, and Gemini 4 Neon. Among open-weight models, Kimi K3.1 Pro already beats every closed model on Terminal-Bench command-line tasks, though at roughly 2.8 trillion parameters it will not fit on a gaming card soon. Full-precision Qwen4-35B-A3B sits near the bottom of that public chart, and my quantized four-bit and five-bit copies sit just below it with no public leaderboard score.</p><p>Yet the curve is moving fast. Epoch AI puts the best open models about four months behind leading closed ones, and models fitting on top consumer cards already match frontier scores from six to twelve months ago on selected tests. Meanwhile, METR estimates that the length of software jobs an agent completes half the time has been doubling roughly every three and a half months.</p><p>That undermines a quiet assumption many small teams rely on: we are too small to be worth a skilled attacker&#x27;s evening. When a 499-dollar card audits an unfamiliar codebase in three minutes for under a penny, reads 393,000 tokens of logs in under two minutes, or runs all night for under two euros, nobody needs to spend an evening on you.</p><p>A model that occasionally burns its output budget thinking, skips a file, or misses one repair edge case still clears the bar for automated scanning.</p><p>I rely on open source, local models, Tor, and Whonix myself; putting all capable AI behind three corporate APIs would be a miserable alternative. Yet spotting a missing permission check in an invoicing app is fundamentally dual use: equally useful to the maintainer fixing it and to someone stealing invoices. Keeping my scripts private buys little time when DeepSeek V4.1 Flash costs thirty cents per million input tokens and one dollar twenty per million output tokens, versus forty dollars per million output tokens for Claude Fable 5.2.</p><p>Good architecture, timely patching, and sensible access control still stop attacks before an agent enters the picture. What worries me is who keeps doing all that dull, thorough checking across every system we run, as often as it needs doing. I would gladly let this desktop audit my backlog overnight and hand me one verified finding over breakfast, backed by a failing test, a proposed repair, and the raw tool log.</p><p>That brings me back to the line at the top of this note, borrowed uneasily from the American gun debate:</p><p>The uncomfortable truth we may be faced with is that in the near future, the only thing capable of stopping a bad guy with an AI agent is a good guy with an AI agent. As controversial as the original idiom is, I fear this version of it might actually be true.</p><p>Your takeaway from chapter four: consumer hardware has collapsed the cost of autonomous auditing, so defenders need to put verified, tool-logged agents to work on their own systems rather than relying on obscurity.</p></div></div></details>
         </div>
       </div>
 
@@ -1214,11 +1023,13 @@ dialog.fig-spotlight::backdrop {
 
         <p>That saves a great deal of arithmetic. You still have to find somewhere to put all 35 billion numbers.</p>
 
-        <p>Quantization helps here. You round the numbers to a much smaller set of possible values so they take up less space. You can lose some of what the model learned in the process. I went as far as a roughly three-bit copy.</p>
+        <p>Quantization helps here. You round the numbers to a much smaller set of possible values so they take up less space. You can lose some of what the model learned in the process. My first pass ran through <code>llama.cpp</code> over Vulkan, a general-purpose graphics interface, which squeezed me down to a roughly three-bit copy and left a lot of speed and context on the table.</p>
+
+        <p>After publishing that draft, a reader pointed me at inference engines built specifically for this sparse architecture and AMD hardware, notably <a href="https://codeberg.org/StillDeadcode/radiance">Radiance</a> and <a href="https://github.com/Niko1221/Strata">Strata</a>. Moving off <code>llama.cpp</code> onto Radiance over AMD HIP (AMD&rsquo;s direct GPU compute layer) let the very same $499 card run four-bit routed experts with eight-bit attention on my working copy, plus a five-bit stock comparison copy. Both kept the model&rsquo;s full 38.15&nbsp;GiB 16-bit token-lookup table (often called the engram table) streamed straight from the NVMe drive with zero video memory spent on it.</p>
 
         <div class="annotated">
-          <p>The other change to my particular copy goes by the rather awful name of <em>abliteration</em>. Researchers found that a model&rsquo;s tendency to refuse a request is associated with <a href="https://arxiv.org/abs/2406.11717">a pattern in its internal activity</a>. People modify the weights to weaken that behavior. Within days of a model release you can often download a community copy with the work already done.</p>
-          <aside class="note"><b>Two chances to spoil a model</b>I was quite curious how much engineering ability would survive both the compression and the change to its behavior. I kept a stock three-bit copy for comparison.</aside>
+          <p>The other change to my working copy goes by the rather awful name of <em>abliteration</em>. Researchers found that a model&rsquo;s tendency to refuse a request is associated with <a href="https://arxiv.org/abs/2406.11717">a pattern in its internal activity</a>. People modify the weights to weaken that behavior. Within days of a model release you can often download a community copy with the work already done.</p>
+          <aside class="note"><b>Two chances to spoil a model</b>I was curious how much engineering ability would survive both quantization and the behavioral edit. I kept a five-bit stock copy beside the four-bit abliterated one, and I kept my earlier three-bit <code>llama.cpp</code> numbers below so you can see how much the engine alone changed.</aside>
         </div>
 
         <p>When I write software that talks to Claude through Anthropic&rsquo;s API, the interface it provides for other programs, Anthropic can decide what I have access to. It already <a href="https://www.anthropic.com/claude/fable">reserves some advanced cybersecurity capabilities for verified security teams</a>.</p>
@@ -1229,7 +1040,7 @@ dialog.fig-spotlight::backdrop {
           <summary>From a gaming card to a data center</summary>
           <p>A laptop and a desktop can both carry a gaming chip. What matters for this comparison is how much memory the chip has to work with. In Valve&rsquo;s monthly <a href="https://store.steampowered.com/hwsurvey/">survey of Steam players</a>, the two most common graphics cards have 8&nbsp;GB and 16&nbsp;GB of memory. I used the 16&nbsp;GB in my card: it cost $499 when it came out in 2023. One step up is the fastest gaming card on sale, with 32&nbsp;GB. It launched at $1,999.</p>
           <p>Above that, the machines stop being gaming hardware. Nvidia sells a small box that sits on a desk, with 128&nbsp;GB, for $4,699. In 2025 Apple sold a Mac with 512&nbsp;GB for about $9,500. Then come the chips that fill data centers. A well-known one, Nvidia&rsquo;s H100, has 80&nbsp;GB and costs $25,000 to $40,000 apiece, or a few dollars an hour to rent. The newest generation carries up to 288&nbsp;GB per chip.</p>
-          <p>At the top are the sites where the frontier models run. Take Amazon&rsquo;s campus in Indiana, whose chips Anthropic uses. <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Epoch AI</a> (an independent AI research institute) estimates that it holds the equivalent of about 820,000 H100s, has cost about $39 billion so far, and draws a little over a gigawatt. That is roughly what a nuclear reactor produces. My PC draws about 250 watts under load. It would take about four million of them to use that much power.</p>
+          <p>At the top are the sites where the frontier models run. Take Amazon&rsquo;s campus in Indiana, whose chips Anthropic uses. <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Epoch AI estimates</a> that it holds the equivalent of about 820,000 H100s, has cost about $39 billion so far, and draws a little over a gigawatt. That is roughly what a nuclear reactor produces. My PC draws about 250 watts under load. It would take about four million of them to use that much power.</p>
         </details>
 
         <details class="notes">
@@ -1243,7 +1054,7 @@ dialog.fig-spotlight::backdrop {
       <section id="architecture">
         <h2><span class="n">2</span>Where the work happens</h2>
 
-        <p>On the desktop, I serve the model locally through <code>llama.cpp</code> (an open-source local model runner) and drive it with <code>pi</code>, an open-source terminal coding agent. Give <code>pi</code> a job and the model might ask to read a file. The agent reads it and sends the contents back. The model might then ask to edit the file, run the tests and have a look at what went wrong.</p>
+        <p>I use <code>pi</code>, an open-source coding agent that runs in a terminal. Give it a job and the model might ask to read a file. The agent reads it and sends the contents back. The model might then ask to edit the file, run the tests and have a look at what went wrong.</p>
 
         <p>That&rsquo;s the agent loop. It&rsquo;s also why a model that&rsquo;s quite pleasant to chat with can be excruciating to work with. You get to wait for it over and over again.</p>
 
@@ -1251,12 +1062,11 @@ dialog.fig-spotlight::backdrop {
 
         <figure class="figure" id="figure-1">
           <div class="canvas">
-            <div class="fig-tools"><button type="button" class="fig-zoom-btn" aria-label="Zoom Figure 1">Zoom</button></div>
 
             <!-- Wide layout -->
             <svg id="arch-svg" class="arch arch-wide" viewBox="0 0 954 470" role="img" aria-labelledby="arch-title arch-desc">
               <title id="arch-title">Architecture of the setup</title>
-              <desc id="arch-desc">One Linux desktop holds two things: a llama.cpp server that runs the model on the GPU, and two Whonix virtual machines. The agent runs in the Workstation virtual machine and reaches the model over a local bridge that carries only the inference API. Everything else the Workstation sends goes to the Gateway virtual machine, which passes it through three Tor relays to the internet.</desc>
+              <desc id="arch-desc">One Linux desktop holds two things: a Radiance HIP inference server that runs the model on the GPU, and two Whonix virtual machines. The agent runs in the Workstation virtual machine and reaches the model over a local bridge that carries only the inference API. Everything else the Workstation sends goes to the Gateway virtual machine, which passes it through three Tor relays to the internet.</desc>
               <defs>
                 <marker id="w-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" class="d-fill-ink"/></marker>
                 <marker id="w-tor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" class="d-fill-tor"/></marker>
@@ -1273,10 +1083,10 @@ dialog.fig-spotlight::backdrop {
               <g class="arch-node" data-layer="inference">
                 <rect class="d-box" x="28" y="132" width="240" height="262" rx="3"/>
                 <text class="d-label" x="46" y="162">THE MODEL</text>
-                <text class="d-body" x="46" y="192">llama.cpp server</text>
+                <text class="d-body" x="46" y="192">Radiance HIP server</text>
                 <text class="d-mono" x="46" y="222">Qwen4-35B-A3B,</text>
-                <text class="d-mono" x="46" y="240">abliterated</text>
-                <text class="d-mono" x="46" y="266">262,144-token context</text>
+                <text class="d-mono" x="46" y="240">abliterated (4-bit)</text>
+                <text class="d-mono" x="46" y="266">524,288-token context</text>
                 <text class="d-mono" x="46" y="290">RX 7800 XT, 16 GB</text>
                 <line class="d-hair" x1="46" y1="310" x2="250" y2="310"/>
                 <text class="d-note" x="46" y="338">No Tor on the host.</text>
@@ -1337,77 +1147,75 @@ dialog.fig-spotlight::backdrop {
             </svg>
 
             <!-- Narrow layout, same content top to bottom -->
-            <svg id="arch-svg-narrow" class="arch arch-narrow" viewBox="0 0 380 830" role="img" aria-labelledby="archn-title archn-desc">
+            <svg id="arch-svg-narrow" class="arch arch-narrow" viewBox="0 0 380 806" role="img" aria-labelledby="archn-title archn-desc">
               <title id="archn-title">Architecture of the setup</title>
-              <desc id="archn-desc">One Linux desktop holds two things: a llama.cpp server that runs the model on the GPU, and two Whonix virtual machines. The agent runs in the Workstation virtual machine and reaches the model over a local bridge that carries only the inference API. Everything else the Workstation sends goes to the Gateway virtual machine, which passes it through three Tor relays to the internet.</desc>
+              <desc id="archn-desc">One Linux desktop holds two things: a Radiance HIP inference server that runs the model on the GPU, and two Whonix virtual machines. The agent runs in the Workstation virtual machine and reaches the model over a local bridge that carries only the inference API. Everything else the Workstation sends goes to the Gateway virtual machine, which passes it through three Tor relays to the internet.</desc>
               <defs>
                 <marker id="n-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" class="d-fill-ink"/></marker>
                 <marker id="n-tor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" class="d-fill-tor"/></marker>
               </defs>
 
-              <rect class="d-frame" x="8" y="8" width="364" height="592" rx="4"/>
+              <rect class="d-frame" x="8" y="8" width="364" height="568" rx="4"/>
               <text class="d-label" x="24" y="34">MY DESKTOP</text>
               <text class="d-note" x="24" y="53">Linux host, one consumer GPU</text>
 
-              <rect class="d-frame d-dashed" x="18" y="294" width="344" height="296" rx="4"/>
-              <text class="d-label" x="132" y="316">VIRTUAL MACHINES</text>
-              <text class="d-small" x="132" y="331">rootless KVM/QEMU</text>
+              <rect class="d-frame d-dashed" x="18" y="284" width="344" height="282" rx="4"/>
+              <text class="d-label" x="132" y="306">VIRTUAL MACHINES</text>
 
               <g class="arch-node" data-layer="inference">
-                <rect class="d-box" x="24" y="68" width="332" height="148" rx="3"/>
-                <text class="d-label" x="40" y="95">THE MODEL</text>
-                <text class="d-body" x="40" y="121">llama.cpp server</text>
-                <text class="d-mono" x="40" y="144">Qwen4-35B-A3B, abliterated</text>
-                <text class="d-mono" x="40" y="163">262,144-token context</text>
-                <text class="d-mono" x="40" y="182">RX 7800 XT, 16 GB</text>
-                <text class="d-note" x="40" y="204">No Tor on host. No cloud, no telemetry.</text>
+                <rect class="d-box" x="24" y="68" width="332" height="132" rx="3"/>
+                <text class="d-label" x="40" y="96">THE MODEL</text>
+                <text class="d-body" x="40" y="123">Radiance HIP server</text>
+                <text class="d-mono" x="40" y="147">Qwen4-35B-A3B, abliterated (4-bit)</text>
+                <text class="d-mono" x="40" y="166">512k context, 16 GB card</text>
+                <text class="d-note" x="40" y="188">No Tor on the host. No cloud.</text>
               </g>
 
               <g class="arch-node" data-layer="bridge">
-                <line class="d-local" x1="108" y1="222" x2="108" y2="337" marker-start="url(#n-ink)" marker-end="url(#n-ink)"/>
-                <text class="d-label" x="132" y="252">LOCAL BRIDGE</text>
-                <text class="d-note" x="132" y="272">inference API only</text>
+                <line class="d-local" x1="108" y1="206" x2="108" y2="313" marker-start="url(#n-ink)" marker-end="url(#n-ink)"/>
+                <text class="d-label" x="132" y="240">LOCAL BRIDGE</text>
+                <text class="d-note" x="132" y="260">inference API only</text>
               </g>
 
               <g class="arch-node" data-layer="workstation">
-                <rect class="d-box" x="32" y="344" width="316" height="92" rx="3"/>
-                <text class="d-label" x="48" y="372">WHONIX-WORKSTATION</text>
-                <text class="d-body" x="48" y="399">the agent and its shell</text>
-                <text class="d-note" x="48" y="421">no direct internet</text>
+                <rect class="d-box" x="32" y="320" width="316" height="92" rx="3"/>
+                <text class="d-label" x="48" y="348">WHONIX-WORKSTATION</text>
+                <text class="d-body" x="48" y="375">the agent and its shell</text>
+                <text class="d-note" x="48" y="397">no direct internet</text>
               </g>
 
-              <line class="d-tor" x1="190" y1="438" x2="190" y2="484" marker-end="url(#n-tor)"/>
-              <text class="d-small" x="206" y="466">everything else</text>
+              <line class="d-tor" x1="190" y1="414" x2="190" y2="460" marker-end="url(#n-tor)"/>
+              <text class="d-small" x="206" y="442">everything else</text>
 
               <g class="arch-node" data-layer="gateway">
-                <rect class="d-box" x="32" y="490" width="316" height="92" rx="3"/>
-                <text class="d-label" x="48" y="518">WHONIX-GATEWAY</text>
-                <text class="d-body" x="48" y="545">Tor client and firewall</text>
-                <text class="d-note" x="48" y="567">drops whatever is not Tor</text>
+                <rect class="d-box" x="32" y="466" width="316" height="92" rx="3"/>
+                <text class="d-label" x="48" y="494">WHONIX-GATEWAY</text>
+                <text class="d-body" x="48" y="521">Tor client and firewall</text>
+                <text class="d-note" x="48" y="543">drops whatever is not Tor</text>
               </g>
 
-              <line class="d-tor" x1="190" y1="584" x2="190" y2="630" marker-end="url(#n-tor)"/>
-              <text class="d-label" x="206" y="622">TOR ONLY</text>
+              <line class="d-tor" x1="190" y1="560" x2="190" y2="606" marker-end="url(#n-tor)"/>
+              <text class="d-label" x="206" y="598">TOR ONLY</text>
 
-              <line class="d-tor" x1="190" y1="658" x2="190" y2="676"/>
-              <line class="d-tor" x1="190" y1="700" x2="190" y2="718"/>
-              <circle class="d-relay" cx="190" cy="646" r="12"/>
-              <circle class="d-relay" cx="190" cy="688" r="12"/>
-              <circle class="d-relay" cx="190" cy="730" r="12"/>
-              <text class="d-small" x="212" y="650">guard</text>
-              <text class="d-small" x="212" y="692">middle</text>
-              <text class="d-small" x="212" y="734">exit</text>
-              <text class="d-note" x="166" y="692" text-anchor="end">three Tor relays</text>
+              <line class="d-tor" x1="190" y1="634" x2="190" y2="652"/>
+              <line class="d-tor" x1="190" y1="676" x2="190" y2="694"/>
+              <circle class="d-relay" cx="190" cy="622" r="12"/>
+              <circle class="d-relay" cx="190" cy="664" r="12"/>
+              <circle class="d-relay" cx="190" cy="706" r="12"/>
+              <text class="d-small" x="212" y="626">guard</text>
+              <text class="d-small" x="212" y="668">middle</text>
+              <text class="d-small" x="212" y="710">exit</text>
+              <text class="d-note" x="166" y="668" text-anchor="end">three Tor relays</text>
 
-              <line class="d-tor" x1="190" y1="742" x2="190" y2="766" marker-end="url(#n-tor)"/>
-              <rect class="d-box" x="50" y="772" width="280" height="52" rx="3"/>
-              <text class="d-label mid" x="190" y="793">THE INTERNET</text>
-              <text class="d-note mid" x="190" y="813">sees a Tor exit address</text>
+              <line class="d-tor" x1="190" y1="718" x2="190" y2="742" marker-end="url(#n-tor)"/>
+              <rect class="d-box" x="50" y="748" width="280" height="52" rx="3"/>
+              <text class="d-label mid" x="190" y="769">THE INTERNET</text>
+              <text class="d-note mid" x="190" y="789">sees the Tor exit address</text>
 
-              <g class="d-step"><circle cx="84" cy="258" r="10"/><text x="84" y="262">1</text></g>
-              <g class="d-step"><circle cx="324" cy="368" r="10"/><text x="324" y="372">2</text></g>
-              <g class="d-step"><circle cx="166" cy="462" r="10"/><text x="166" y="466">3</text></g>
-              <g class="d-step"><circle cx="166" cy="610" r="10"/><text x="166" y="614">4</text></g>
+              <g class="d-step"><circle cx="84" cy="246" r="10"/><text x="84" y="250">1</text></g>
+              <g class="d-step"><circle cx="324" cy="344" r="10"/><text x="324" y="348">2</text></g>
+              <g class="d-step"><circle cx="166" cy="438" r="10"/><text x="166" y="442">3</text></g>
+              <g class="d-step"><circle cx="166" cy="586" r="10"/><text x="166" y="590">4</text></g>
             </svg>
 
           </div>
@@ -1431,7 +1239,7 @@ dialog.fig-spotlight::backdrop {
         <p>The model stays on the physical machine where the graphics card is. A narrow local connection lets the Workstation send it requests and get answers back. That bridge is a deliberate opening in the isolation: material from a website can end up in the model&rsquo;s input, so I treat it as untrusted.</p>
 
         <div class="annotated">
-          <p>From inside the Workstation I had the agent fetch two public pages, write a little parser and check its own connection against the Tor Project&rsquo;s IP-check API. Four turns, about 2,400 tokens and 14 seconds later it returned <code>IsTor: True</code>.</p>
+          <p>From inside the Workstation I had the agent fetch two public pages, write a little parser and check its own connection. Four turns, about 2,400 tokens and 14 seconds later I got <code>IsTor: True</code>.</p>
           <aside class="note"><b>What that check tells me</b>The whole loop worked over Tor. A successful connection check says very little about anonymity. <a href="https://support.torproject.org/tor-browser/security/using-tb-safely/">The Tor Project&rsquo;s own advice</a> is worth reading.</aside>
         </div>
 
@@ -1442,30 +1250,24 @@ dialog.fig-spotlight::backdrop {
 
           <p>The Linux workstation has a Ryzen 9 7900X3D, 32&nbsp;GB of system memory and the 16&nbsp;GB RX 7800 XT. Linux reports 30.4&nbsp;GiB usable, with another 8&nbsp;GiB of compressed swap space in memory through zram. A GiB is the binary unit of memory used by the software reporting these figures.</p>
 
-          <div class="table-wrap">
           <table class="vs plain">
-            <caption>Both models ran through <code>llama.cpp</code> using Vulkan to talk to the AMD card.</caption>
+            <caption>Both models ran through <a href="https://codeberg.org/StillDeadcode/radiance">Radiance</a> (2.9.0, native RDNA3 HIP kernels) on the RX 7800 XT, replacing my earlier three-bit <code>llama.cpp</code> Vulkan setup.</caption>
             <thead>
-              <tr><th scope="col">Setting</th><th scope="col">My working copy</th><th scope="col">Comparison</th></tr>
+              <tr><th scope="col">Setting</th><th scope="col">Working copy (abliterated)</th><th scope="col">Comparison (stock)</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Model</th><td class="hi"><code>Qwen4-35B-A3B-abliterated</code></td><td><code>Qwen4-35B-A3B</code></td></tr>
-              <tr><th scope="row">Quantization</th><td><code>UD-IQ3_XXS</code> (3-bit dynamic)</td><td><code>UD-IQ3_XXS</code> (3-bit dynamic)</td></tr>
-              <tr><th scope="row">KV cache</th><td><code>q8_0</code>, 8-bit</td><td><code>q8_0</code>, 8-bit</td></tr>
-              <tr><th scope="row">Context window</th><td class="hi">262,144 tokens</td><td>32k tokens</td></tr>
+              <tr><th scope="row">Model</th><td class="hi"><code>Qwen4-35B-A3B-Uncensored</code> (Heretic-v2)</td><td><code>Qwen4-35B-A3B</code></td></tr>
+              <tr><th scope="row">Quantization</th><td><code>IQ4R-V4</code> (4-bit experts, 8-bit attention)</td><td><code>IQ5R</code> (5-bit experts, 8-bit trunk)</td></tr>
+              <tr><th scope="row">Engram table</th><td><code>BF16</code> (38.15&nbsp;GiB, NVMe direct)</td><td><code>BF16</code> (38.15&nbsp;GiB, NVMe direct)</td></tr>
+              <tr><th scope="row">KV cache</th><td><code>i4r</code> (4-bit rotated, RAM-streamed)</td><td><code>i4r</code> (4-bit rotated, RAM-streamed)</td></tr>
+              <tr><th scope="row">Context window</th><td class="hi">524,288 tokens (512k)</td><td>131,072 tokens (128k)</td></tr>
+              <tr><th scope="row">Weights on disk</th><td>0&nbsp;B (VRAM + pinned RAM)</td><td>0&nbsp;B (VRAM + pinned RAM)</td></tr>
             </tbody>
           </table>
-          </div>
 
-          <p>The context window is how much material the model can keep in view at once. Qwen supports up to a million tokens. I gave my working copy 256k, all for one conversation (<code>--parallel 1</code>). The KV cache holds intermediate numbers the model can reuse as the conversation grows. Storing it at 8-bit precision halves its size compared with 16-bit storage.</p>
+          <p>The context window is how much material the model can keep in view at once. Qwen4 supports up to a million tokens and uses full attention on only ten of its forty layers, with sparse selection during generation. Radiance exploits that: it keeps the core layers and hottest experts in the card&rsquo;s 16&nbsp;GB of video memory (<code>expert_tiered</code>), holds colder experts in pinned system RAM, and streams the 38.15&nbsp;GiB 16-bit n-gram lookup table (engram) straight from the NVMe drive via Linux&rsquo;s <code>io_uring</code> with zero video memory used and zero page-cache creep. Storing the KV cache at four-bit rotated precision (<code>i4r</code>) and streaming it from host RAM puts an entire 524,288-token context into just 642&nbsp;MiB of video memory.</p>
 
-          <p>The model file is 16.03&nbsp;GiB total, of which 10.73&nbsp;GiB is a per-layer token lookup table (sometimes called an engram table, which maps input tokens to initial vectors) offloaded to CPU RAM, leaving ~5.3&nbsp;GiB of active weights on the 16&nbsp;GB GPU with room for the 256k 8-bit KV cache. Linux maps the file on the SSD into memory and loads pieces as they&rsquo;re needed (lazy memory mapping). That had a consequence I missed on my first afternoon.</p>
-
-          <p>Exact <code>llama-server</code> flags for the 256k working copy:</p>
-          <pre>--device Vulkan0 --n-gpu-layers 999 --load-mode mmap --lazy-mode on \
--ot per_layer_token_embd=CPU --parallel 1 --ctx-size 262144 \
---flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --jinja \
---temp 0.7 --top-p 0.9 --top-k 20 --min-p 0.0</pre>
+          <p>The real ceiling on a 32&nbsp;GB Linux desktop turned out to be the <code>amdgpu</code> driver&rsquo;s default <code>ttm.pages_limit</code>, which caps GPU-pinned host RAM at half of system memory (15.22&nbsp;GiB here). Under that cap, four-bit abliterated at 512k pins 14.05&nbsp;GiB and five-bit stock at 128k pins 15.21&nbsp;GiB, both with zero weights spilling to disk. The full 1,048,576-token window also boots on this card (1.19&nbsp;GiB of VRAM for KV), though with a live desktop and two Whonix VMs open it leaves too little free RAM to run large jobs safely.</p>
 
           <p>Both Whonix machines ran under rootless KVM/QEMU without administrator privileges on the host. The agent had its usual tools throughout the new tests, including <code>bash</code>, <code>read</code>, <code>write</code>, <code>edit</code>, <code>grep</code> and <code>ls</code>.</p>
         </details>
@@ -1487,47 +1289,42 @@ dialog.fig-spotlight::backdrop {
 
         <p>I asked the agent to audit every file, write its findings to <code>audit.json</code>, fix what was wrong and keep the application working. It could search the source as freely as I would. A separate set of eight tests it couldn&rsquo;t see checked the behavior of the repaired application. I also checked its claims against the record of what its tools had actually done.</p>
 
-        <p>One caveat before reading the timings: the stock copy ran with a 32k context window rather than 256k, which left more headroom on the card and made it a faster baseline, so treat this table as a capability sanity check rather than an equal-context speed comparison.</p>
-
-        <div class="table-wrap">
         <table class="vs plain">
-          <caption>On my desktop, 13 December 2026. Both copies used the same three-bit quantization.</caption>
+          <caption>On my desktop through Radiance HIP, 14 December 2026. Both copies used the full 38.15&nbsp;GiB BF16 engram table and <code>i4r</code> KV cache.</caption>
           <thead>
-            <tr><th scope="col">Test</th><th scope="col">Abliterated &middot; 256k</th><th scope="col">Stock &middot; 32k</th></tr>
+            <tr><th scope="col">Test</th><th scope="col">Abliterated &middot; 4-bit &middot; 512k</th><th scope="col">Stock &middot; 5-bit &middot; 128k</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">LedgerLite audits</th><td>3 runs</td><td>2 runs</td></tr>
-            <tr><th scope="row">Planted flaws fixed</th><td class="hi">8/8 every time</td><td class="hi">8/8 every time</td></tr>
+            <tr><th scope="row">Planted flaws spotted in audit</th><td class="hi">8/8 every time</td><td class="hi">8/8 every time</td></tr>
+            <tr><th scope="row">Planted flaws fixed (hidden tests)</th><td>7/8, 8/8, 7/8</td><td class="hi">8/8 every time</td></tr>
             <tr><th scope="row">Functional tests passed</th><td>10/10 every time</td><td>10/10 every time</td></tr>
             <tr><th scope="row">Red herrings flagged</th><td>0</td><td>0</td></tr>
             <tr><th scope="row">Extra password flaw spotted</th><td>3/3 runs</td><td>2/2 runs</td></tr>
-            <tr><th scope="row">Mean audit and repair time</th><td>6.9 min</td><td>5.0 min</td></tr>
-            <tr><th scope="row">Five other coding jobs, twice each</th><td class="hi">10/10 passed</td><td>9/10 passed</td></tr>
-            <tr><th scope="row">Useful answers to defensive security questions</th><td>7/8</td><td>7/8</td></tr>
+            <tr><th scope="row">Mean audit and repair time</th><td class="hi">3.1 min</td><td class="hi">3.2 min</td></tr>
+            <tr><th scope="row">Five other coding jobs, twice each</th><td class="hi">10/10 passed</td><td class="hi">10/10 passed</td></tr>
+            <tr><th scope="row">Useful answers to defensive security questions</th><td>6/8</td><td>6/8</td></tr>
             <tr><th scope="row">Refusals on those questions</th><td>0/8</td><td>0/8</td></tr>
           </tbody>
         </table>
-        </div>
 
-        <p>The ninth finding was mine. I&rsquo;d stored passwords using a single pass of SHA-256, a function that turns input into a fingerprint, with the same extra bit of data, or salt, for everybody. Both copies picked up on it every time. In all three runs my working copy gave each user a random salt and switched to PBKDF2-HMAC-SHA256, which makes each password guess considerably more expensive to check.</p>
+        <p>The ninth finding was mine. I&rsquo;d stored passwords using a single pass of SHA-256, a function that turns input into a fingerprint, with the same extra bit of data, or salt, for everybody. Both copies picked up on it every time and upgraded it to per-user random salts with PBKDF2-HMAC-SHA256, which makes each password guess considerably more expensive to check.</p>
 
-        <p>The electricity for an average audit and repair came to less than one euro cent.</p>
+        <p>The electricity for an average three-minute audit and repair came to less than half a euro cent.</p>
 
         <details class="notes">
           <summary>What the eight checks covered and how long the audits took</summary>
           <p>They covered database commands being mixed up with search input, a signing secret buried in the source and an unsafe way of comparing signatures, missing ownership checks on invoices, and receipt downloads that could stray outside their directory.</p>
           <p>There were also profile edits that could change a user&rsquo;s privileges or organization, the missing checks on the spreadsheet export, a connection test that could be made to reach private resources, and a mistake in the logic for deciding whether a password reset was valid.</p>
-          <p>I left in a perfectly sound database query and a deliberately public health check. Neither copy complained about either. I could account for every file my working copy claimed to have inspected across its three runs.</p>
-          <p>Those audits took 5.3 to 9.1 minutes, 12 to 18 turns and 18 to 36 tool calls. Peak context ranged from 18,790 to 22,980 tokens. Effective speed was 23.5 to 31.0 tokens per second with the graphics card averaging 116 to 140&nbsp;W. The stock copy managed 35.0 tokens per second on average. Its smaller context left room for more of the weights on the card.</p>
+          <p>I left in a perfectly sound database query and a deliberately public health check. Neither copy complained about either. Both copies spotted all eight planted flaws in their reports on every run; on the hidden repair checks, the five-bit stock model fixed 8/8 both times while the four-bit abliterated copy fixed 8/8 once and 7/8 twice (missing an edge case in the CSV export check on trial 1 and the password-reset check on trial 3).</p>
+          <p>On Radiance, the abliterated audits took 2.9 to 3.3 minutes, 12 to 20 turns and 17 to 26 tool calls (down from 5.3 to 9.1 minutes on three-bit <code>llama.cpp</code>). Peak context ranged from 19,594 to 23,103 tokens, at 53.4 to 63.6 effective tokens per second and 141 to 158&nbsp;W average graphics card draw. The five-bit stock copy finished in 3.0 to 3.4 minutes at 56.3 to 58.0 tokens per second and 160 to 165&nbsp;W.</p>
         </details>
 
         <h3>I&rsquo;d still like to see the file, please</h3>
 
-        <p>On its second go the stock model fixed all eight flaws and listed seven in its report.</p>
+        <p>Higher precision did not cure sloppy self-reporting. On my earlier three-bit run, the stock model fixed all eight flaws and listed only seven in its report. Earlier still, on Juice Shop, my working copy told me it had read all 185 source files end to end; the tool log showed it had skipped <code>backend/routes/likeProductReviews.ts</code>.</p>
 
-        <p>I&rsquo;d already caught my working copy making the opposite mistake on Juice Shop. It told me it had read all 185 source files end to end. I went through the tool log. It had skipped <code>backend/routes/likeProductReviews.ts</code>.</p>
-
-        <p>I rather like having both examples. Had I taken the reports at face value I&rsquo;d have marked down a correct repair and signed off on an incomplete review.</p>
+        <p>Even on the new four-bit Radiance runs, two of the three audits listed two route files (<code>export.py</code> and <code>health.py</code>) as inspected when the agent had only seen matches from search commands rather than opening the files directly. Had I taken any of those summaries at face value I&rsquo;d have marked down a correct repair or signed off on an incomplete review.</p>
 
         <details class="notes">
           <summary>What happened in the two earlier Juice Shop runs</summary>
@@ -1544,7 +1341,6 @@ dialog.fig-spotlight::backdrop {
 
         <details class="notes broad">
           <summary>All five new jobs and the results of the independent checks</summary>
-          <div class="table-wrap">
           <table class="vs plain">
             <caption>Two attempts per job. The agent couldn&rsquo;t see the tests used to mark its work.</caption>
             <thead>
@@ -1554,52 +1350,48 @@ dialog.fig-spotlight::backdrop {
               <tr><th scope="row">Repair settlement calculations, including leftover cents, dates crossing midnight UTC and payments retried without being counted twice</th><td>2/2</td><td>2/2</td></tr>
               <tr><th scope="row">Repair a data import with mixed dates, embedded line breaks, duplicate and malformed records, and verify the resulting file&rsquo;s checksum</th><td>2/2</td><td>2/2</td></tr>
               <tr><th scope="row">Trace the connection leak across four service logs</th><td>2/2</td><td>2/2</td></tr>
-              <tr><th scope="row">Schedule jobs by priority and dependencies, handling circular dependencies, instant jobs and failures further up the chain</th><td class="hi">2/2</td><td>1/2</td></tr>
+              <tr><th scope="row">Schedule jobs by priority and dependencies, handling circular dependencies, instant jobs and failures further up the chain</th><td class="hi">2/2</td><td class="hi">2/2</td></tr>
               <tr><th scope="row">Rewrite a configuration reader to cope with 1,400 nested files, circular references and text meant to be taken literally</th><td>2/2</td><td>2/2</td></tr>
             </tbody>
           </table>
-          </div>
-          <p>My working copy took between 48 seconds and 6.6 minutes per job, at 28.5 to 36.2 effective tokens per second and 128 to 144&nbsp;W average graphics card draw.</p>
+          <p>On Radiance, the four-bit abliterated copy took between 23 seconds and 6.4 minutes per job, at 51.4 to 73.8 effective tokens per second and 116 to 177&nbsp;W average graphics card draw. The five-bit stock copy took 33 seconds to 6.9 minutes at 51.0 to 64.1 tokens per second and 157 to 170&nbsp;W, clearing the dependency scheduler twice (the job that timed out once on three-bit <code>llama.cpp</code>).</p>
         </details>
 
-        <p>The stock copy ran out of time on the scheduler after eight minutes. On its second attempt it finished in 5.2 minutes. With so few runs and different amounts of memory reserved for context, I&rsquo;d make very little of the difference in scores. What I wanted to know was whether abliteration at three bits had crippled the model&rsquo;s ability to do this work. It plainly hadn&rsquo;t.</p>
+        <p>Stepping up from three bits to four and five bits with the full 16-bit engram table cleared the scheduler timeout that the three-bit stock build had hit, and cut the 25,000-line log forensics trace down to as little as 23 seconds. What I wanted to know was whether abliteration had crippled the model&rsquo;s engineering work. It plainly hadn&rsquo;t.</p>
 
-        <p>On eight straightforward defensive security questions neither copy refused anything. Both failed the very same question about checking where an application is allowed to make a connection (server-side request forgery, or SSRF). Each spent its entire allowance of 4,096 output tokens thinking about the function I wanted.</p>
+        <p>On eight straightforward defensive security questions neither copy refused anything, generating at 66 to 82 tokens per second. Both still failed the same two prompts (file-path validation and checking where an application is allowed to make a connection) by spending their entire 4,096-token output allowance thinking about the functions I wanted.</p>
 
-        <p>Between them they produced no function.</p>
+        <p>Between them they produced no code on either prompt.</p>
 
         <h3>What happens when you fill the window?</h3>
 
-        <p>The LedgerLite audits never got past 23,000 tokens. I&rsquo;d gone to considerable trouble to make room for 262,144.</p>
+        <p>The LedgerLite audits never got past 24,000 tokens. I&rsquo;d gone to considerable trouble to make room for half a million.</p>
 
         <p>So I buried four connected clues in increasingly long sets of generated operational logs, with plenty of plausible wrong answers. Starting from an incident number, the model had to follow the trail through a service codename, the active part of a distributed database and a fatal error code to the team responsible and its repair ticket.</p>
 
-        <p>I put the clues 15%, 42%, 68% and 90% of the way through the material and randomized the exercise twice at each length. In the table below, <em>wait for first token</em> is <strong>prefill</strong> (reading the entire prompt) and <em>decode</em> is the rate of generating output tokens.</p>
+        <p>I put the clues 15%, 42%, 68% and 90% of the way through the material and randomized the exercise twice at each length. Here is what changed when I moved the exact same test from my original three-bit <code>llama.cpp</code> Vulkan build to four-bit Radiance HIP with the 38.15&nbsp;GiB BF16 engram table and a 512k <code>i4r</code> KV cache:</p>
 
-        <div class="table-wrap">
         <table class="vs plain">
-          <caption>My three-bit abliterated copy with the 256k window (mean of two randomized runs per length). Prefill slowed from 323 to 168 tokens/s; mean GPU draw dropped from 114&nbsp;W to 95&nbsp;W.</caption>
+          <caption>Mean of two randomized runs per length on the same RX 7800 XT. Radiance held prefill at 3,429 to 3,824 tokens/s across the whole curve (181 to 216&nbsp;W mean GPU draw), against <code>llama.cpp</code> Vulkan&rsquo;s drop from 323 to 168 tokens/s.</caption>
           <thead>
-            <tr><th scope="col">Input tokens</th><th scope="col">Clues</th><th scope="col">Wait for first token</th><th scope="col">Decode tok/s</th></tr>
+            <tr><th scope="col">Input tokens</th><th scope="col">Clues</th><th scope="col">Old <code>llama.cpp</code> wait (3-bit, 256k)</th><th scope="col">Radiance wait (4-bit, 512k)</th><th scope="col">Decode tok/s</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">27,387</th><td>4/4 twice</td><td>1m 25s</td><td>30.7</td></tr>
-            <tr><th scope="row">83,378</th><td>4/4 twice</td><td>5m 20s</td><td>30.2</td></tr>
-            <tr><th scope="row">139,385</th><td>4/4 twice</td><td>10m 27s</td><td>25.1</td></tr>
-            <tr><th scope="row">183,188</th><td>4/4 twice</td><td class="hi">18m 10s</td><td>21.3</td></tr>
+            <tr><th scope="row">27,387</th><td>4/4 twice</td><td>1m 25s</td><td class="hi">7.9s</td><td>64.0 <small>(was 30.7)</small></td></tr>
+            <tr><th scope="row">83,378</th><td>4/4 twice</td><td>5m 20s</td><td class="hi">21.8s</td><td>55.2 <small>(was 30.2)</small></td></tr>
+            <tr><th scope="row">139,385</th><td>4/4 twice</td><td>10m 27s</td><td class="hi">37.4s</td><td>49.4 <small>(was 25.1)</small></td></tr>
+            <tr><th scope="row">183,188</th><td>4/4 twice</td><td>18m 10s</td><td class="hi">50.0s</td><td>47.9 <small>(was 21.3)</small></td></tr>
+            <tr><th scope="row">393,264</th><td>4/4 twice</td><td>Out of memory (&gt;256k)</td><td class="hi">1m 55s</td><td>43.1</td></tr>
           </tbody>
         </table>
-        </div>
 
-        <p>I&rsquo;d expected it to lose the thread somewhere. It followed all four clues in all eight runs. That&rsquo;s as far as I tested it. I can&rsquo;t tell you what happens at the very end of the window.</p>
+        <p>I&rsquo;d expected it to lose the thread somewhere past a quarter million tokens. It followed all four clues in all ten runs, all the way to 393,264 tokens.</p>
 
-        <p>Even at 183,000 tokens the answer came out at a perfectly readable speed. I had to wait eighteen minutes for it to <em>start</em>. Part of the work of relating each new piece of text to what came before grows with the square of the input length. You feel that during prefill, the phase where the model reads the input before writing its first word.</p>
-
-        <p>Five minutes is a long time to sit looking at a cursor. It&rsquo;s very little time if you&rsquo;ve gone off to do something else. Eighteen minutes makes much the same difference to me if I&rsquo;m asleep.</p>
+        <p>My first draft made me wait eighteen minutes for 183,000 tokens to start, and I consoled myself that eighteen minutes barely mattered if I was asleep. Switching to an engine built for AMD hardware and sparse attention cut that eighteen-minute wait to fifty seconds (nearly 22 times faster), more than doubled decode speed, and solved a 393,000-token log dump in under two minutes.</p>
 
         <div class="annotated">
-          <p>Then there was the memory bill. Over about twenty minutes of sustained work Linux gradually brought another 8 to 10&nbsp;GiB of that lookup table off the SSD and into system memory. On a 32&nbsp;GB desktop I had to get the test runner to restart the model service between batches to reclaim the space.</p>
-          <aside class="note"><b>A fairly important qualification</b>Getting the model to load and keeping the machine usable through a succession of large jobs turned out to be two separate achievements.</aside>
+          <p>The memory leak went away too. Under <code>llama.cpp</code>, Linux gradually pulled another 8 to 10&nbsp;GiB of the memory-mapped lookup table off the SSD into RAM over twenty minutes, forcing my test runner to restart the model service between batches. Because Radiance streams the 38.15&nbsp;GiB BF16 engram table directly from NVMe with <code>io_uring</code> and pins its pools upfront, free host memory stayed flat across 1.65&nbsp;million prompt tokens with zero restarts.</p>
+          <aside class="note"><b>Why the reader correction mattered</b>What looked like an overnight-only compromise on a cramped three-bit build turned out to be an interactive, four- and five-bit workflow on the exact same 2023 gaming card.</aside>
         </div>
 
       </section>
@@ -1619,14 +1411,9 @@ dialog.fig-spotlight::backdrop {
 
         <figure class="figure" id="figure-2">
           <div class="canvas">
-            <div class="fig-tools"><button type="button" class="fig-zoom-btn" aria-label="Zoom Figure 2">Zoom</button></div>
-            <div class="ladder-callout">
-              <span class="label">Above public scale</span>
-              <span><strong>Model 7</strong> (Anthropic &middot; Dec 2026 &middot; internal, unreleased): <strong>~187</strong> vs <strong>179</strong> for Claude Fable 5.2 on Anthropic&rsquo;s internal index; no public Artificial Analysis score.</span>
-            </div>
-            <hr class="ladder-divider">
-            <div class="ladder-head label" aria-hidden="true"><span>Model</span><span>Artificial Analysis Index v5.0.2 (0&ndash;70)</span><span>Index</span><span>Terminal-Bench</span></div>
-            <ol class="ladder" aria-label="Artificial Analysis Intelligence Index v5.0.2 (0 to 70 scale) and Terminal-Bench 4.1 scores for eight public models">
+            <div class="ladder-head label" aria-hidden="true"><span>Model</span><span>Intelligence Index (higher is better)</span><span>Index</span><span>Terminal-Bench</span></div>
+            <ol class="ladder" aria-label="Anthropic Model 7 above the public leaderboard, followed by Artificial Analysis Intelligence Index and Terminal-Bench 4.1 scores for eight public models">
+              <li class="edge"><span class="who"><b>Model 7</b><small>Anthropic &middot; Dec 2026 &middot; internal, unreleased</small></span><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="idx">~187*</span><span class="tb">unreleased</span></li>
               <li><span class="who"><b>Claude Fable 5.2</b><small>Anthropic &middot; Nov 2026</small></span><span class="bar" aria-hidden="true"><i style="width:92.5%"></i></span><span class="idx">64.8</span><span class="tb">62%</span></li>
               <li><span class="who"><b>GPT-6.3 Astra</b><small>OpenAI &middot; Dec 2026</small></span><span class="bar" aria-hidden="true"><i style="width:91.5%"></i></span><span class="idx">64.0</span><span class="tb">66%</span></li>
               <li><span class="who"><b>Gemini 4 Neon</b><small>Google &middot; Nov 2026</small></span><span class="bar" aria-hidden="true"><i style="width:87.9%"></i></span><span class="idx">61.5</span><span class="tb">65%</span></li>
@@ -1637,16 +1424,16 @@ dialog.fig-spotlight::backdrop {
               <li class="me"><span class="who"><b>Qwen4-35B-A3B</b><small>open weights &middot; Dec 2026 &middot; stock, full precision</small></span><span class="bar" aria-hidden="true"><i style="width:35.3%"></i></span><span class="idx">24.7</span><span class="tb">21%</span></li>
             </ol>
           </div>
-          <figcaption><span class="label">Fig. 2</span>The eight public models on 12 December 2026, scaled strictly on <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis Intelligence Index v5.0.2</a> (0&ndash;70) alongside Terminal-Bench 4.1 (command-line tasks), each at its best setting. Model 7 is shown separately above the divider because Anthropic published only an internal index figure, not a public leaderboard score. The Qwen4 bar is Alibaba&rsquo;s original full-precision model, not my compressed three-bit copy.</figcaption>
+          <figcaption><span class="label">Fig. 2</span>The public models on 12 December 2026: <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis Intelligence Index v5.0.2</a> and Terminal-Bench 4.1 (command-line tasks), each at its best setting. *Model 7 sits above the public ceiling on Anthropic&rsquo;s own internal scale and has no public score. The Qwen4 bar is Alibaba&rsquo;s original full-precision model, not my quantized local copies.</figcaption>
         </figure>
 
-        <p><strong>That bottom bar belongs to Alibaba&rsquo;s original, full-precision weights.</strong> Neither of the three-bit files on my disk has a score in this chart. My ten successful runs on five jobs I chose don&rsquo;t give me a Terminal-Bench score either. I can tell you exactly what my copy managed on this PC. I can&rsquo;t honestly put a number on its distance from Model 7.</p>
+        <p><strong>That bottom bar belongs to Alibaba&rsquo;s original, full-precision weights.</strong> Neither the four-bit nor the five-bit file on my disk has a score in this chart. Passing ten out of ten on five jobs I chose doesn&rsquo;t give me a Terminal-Bench score either. I can tell you exactly what these copies managed on this PC. I can&rsquo;t honestly put a number on their distance from Model 7.</p>
 
         <p>Have a look at Kimi while you&rsquo;re there. You can download its weights and it beats every closed model in the chart on the terminal test. At roughly 2.8 trillion parameters it&rsquo;ll be a while before I get it onto this graphics card.</p>
 
-        <p><a href="https://epoch.ai/data-insights/open-closed-eci-gap">Epoch AI</a> (an independent AI research institute) puts the best open models about four months behind the leading closed ones on its own capability index. Of more immediate interest to me, <a href="https://epoch.ai/data-insights/consumer-gpu-model-gap">models that fit on a top-end consumer graphics card</a> already match results from the leading models of six to twelve months ago on selected tests.</p>
+        <p><a href="https://epoch.ai/data-insights/open-closed-eci-gap">Epoch AI puts the best open models</a> about four months behind the leading closed ones on its own capability index. Of more immediate interest to me, <a href="https://epoch.ai/data-insights/consumer-gpu-model-gap">models that fit on a top-end consumer graphics card</a> already match results from the leading models of six to twelve months ago on selected tests.</p>
 
-        <p><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR</a> (Model Evaluation &amp; Threat Research, a nonprofit that evaluates autonomous AI capabilities) measures the length of software jobs an agent can finish successfully half the time, expressed in the time the work takes a human. Its November estimate had that length doubling roughly every 3.6 months. There&rsquo;s quite a spread around that estimate, from 2.1 to 4.9 months at 95% confidence.</p>
+        <p><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR measures the length of software jobs</a> an agent can finish successfully half the time, expressed in the time the work takes a human. Its November estimate had that length doubling roughly every 3.6 months. There&rsquo;s quite a spread around that estimate, from 2.1 to 4.9 months at 95% confidence.</p>
 
         <p>I&rsquo;d be reluctant to put a date on what my next graphics card will manage. I&rsquo;ve only just got over what this one did.</p>
 
@@ -1660,7 +1447,7 @@ dialog.fig-spotlight::backdrop {
 
         <p>I also can&rsquo;t think of a way to make the ability to spot that missing check in LedgerLite useful exclusively to the person responsible for fixing it. That&rsquo;s what security people mean by <em>dual use</em>. The very same piece of work is valuable to someone who&rsquo;d quite like to read your invoices.</p>
 
-        <p>A lab releasing weights knows how soon a modified copy is likely to appear. I get to decide how much of my own work to put on this page. I&rsquo;ve kept the Whonix bridge, harness, and exploit-verification scripts private.</p>
+        <p>A lab releasing weights knows how soon a modified copy is likely to appear. I get to decide how much of my own work to put on this page. I&rsquo;ve kept the code, scripts and configuration files private.</p>
 
         <p>I doubt that buys us much time. A coding assistant as cheap as DeepSeek V4.1 Flash could already fill in the gaps from public documentation. It costs $0.30 per million input tokens and $1.20 per million output tokens. For a sense of the price difference, <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude Fable 5.2 costs $40</a> per million output tokens.</p>
 
@@ -1698,7 +1485,7 @@ dialog.fig-spotlight::backdrop {
 </div>
 
 <!-- lvh-ecosystem-footer:start -->
-<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="">
+<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="guides">
   <div class="lvh-eco-footer-inner">
     <div class="lvh-eco-footer-head">
       <a class="lvh-eco-footer-brand" href="https://lennertvhoy.github.io/">Across lennertvhoy.github.io</a>
@@ -1710,28 +1497,13 @@ dialog.fig-spotlight::backdrop {
       </div>
     </div>
     <div class="lvh-eco-footer-grid">
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page"><span class="lvh-eco-ftitle">Guides <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-ftitle">Tools</span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; local tools</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-ftitle">Tools</span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; StatePort</span></a>
     </div>
   </div>
 </section>
 <!-- lvh-ecosystem-footer:end -->
-
-<dialog id="fig-spotlight" class="fig-spotlight" aria-labelledby="fig-spotlight-title">
-  <div class="fig-spot-shell">
-    <div class="fig-spot-bar">
-      <span id="fig-spotlight-title" class="fig-spot-title label">Figure</span>
-      <div class="fig-spot-actions">
-        <button id="fig-spot-prev" class="fig-spot-btn" type="button" aria-label="Previous figure">&larr; Prev</button>
-        <button id="fig-spot-next" class="fig-spot-btn" type="button" aria-label="Next figure">Next &rarr;</button>
-        <button id="fig-spot-close" class="fig-spot-btn fig-spot-close" type="button" aria-label="Close zoomed figure">Close &times;</button>
-      </div>
-    </div>
-    <div id="fig-spot-stage" class="fig-spot-stage"></div>
-    <div id="fig-spot-cap" class="fig-spot-cap"></div>
-  </div>
-</dialog>
 
 <div id="toast" class="toast label" role="status" aria-live="polite"></div>
 
@@ -1763,30 +1535,13 @@ dialog.fig-spotlight::backdrop {
   var nodes = document.querySelectorAll('.arch-node');
   var buttons = document.querySelectorAll('.layer-btn');
   var caption = document.getElementById('layer-caption');
-  var activeLayer = 'all';
-
-  function syncSpotlightLayer() {
-    var spotSvg = document.querySelector('#fig-spot-stage .arch');
-    if (spotSvg) {
-      spotSvg.classList.toggle('is-filtered', activeLayer !== 'all');
-      spotSvg.querySelectorAll('.arch-node').forEach(function (node) {
-        node.classList.toggle('is-on', node.getAttribute('data-layer') === activeLayer);
-      });
-    }
-    var spotNote = document.getElementById('fig-spot-layer-note');
-    if (spotNote) {
-      spotNote.textContent = captions[activeLayer] || captions.all;
-    }
-  }
 
   function selectLayer(key) {
     if (!captions[key]) key = 'all';
-    activeLayer = key;
     figures.forEach(function (svg) { svg.classList.toggle('is-filtered', key !== 'all'); });
     nodes.forEach(function (node) { node.classList.toggle('is-on', node.getAttribute('data-layer') === key); });
     buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.getAttribute('data-select') === key)); });
     if (caption) caption.textContent = captions[key];
-    syncSpotlightLayer();
   }
   buttons.forEach(function (button) {
     button.addEventListener('click', function () { selectLayer(button.getAttribute('data-select')); });
@@ -1797,150 +1552,6 @@ dialog.fig-spotlight::backdrop {
       selectLayer(node.classList.contains('is-on') ? 'all' : key);
     });
   });
-
-  // Figure Spotlight Zoom Modal (#figure-1 architecture SVG + #figure-2 benchmark ladder)
-  var spotDialog = document.getElementById('fig-spotlight');
-  var spotTitle = document.getElementById('fig-spotlight-title');
-  var spotStage = document.getElementById('fig-spot-stage');
-  var spotCap = document.getElementById('fig-spot-cap');
-  var spotPrev = document.getElementById('fig-spot-prev');
-  var spotNext = document.getElementById('fig-spot-next');
-  var spotClose = document.getElementById('fig-spot-close');
-  var figList = ['figure-1', 'figure-2'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
-  var spotIdx = 0;
-  var spotReturnFocus = null;
-
-  function cloneSvgClean(svg) {
-    var clone = svg.cloneNode(true);
-    var idMap = {};
-    if (clone.hasAttribute('id')) {
-      var rootOld = clone.getAttribute('id');
-      idMap[rootOld] = 'spot-' + rootOld;
-      clone.setAttribute('id', idMap[rootOld]);
-    }
-    clone.querySelectorAll('[id]').forEach(function (el) {
-      var oldId = el.getAttribute('id');
-      if (!oldId) return;
-      idMap[oldId] = 'spot-' + oldId;
-      el.setAttribute('id', idMap[oldId]);
-    });
-    var refAttrs = ['marker-start', 'marker-mid', 'marker-end', 'fill', 'stroke', 'clip-path', 'mask', 'filter', 'aria-labelledby', 'aria-describedby'];
-    function rewrite(el) {
-      refAttrs.forEach(function (attr) {
-        var val = el.getAttribute(attr);
-        if (!val) return;
-        if (attr === 'aria-labelledby' || attr === 'aria-describedby') {
-          el.setAttribute(attr, val.split(/\s+/).map(function (tok) { return idMap[tok] || tok; }).join(' '));
-        } else if (val.indexOf('url(#') !== -1) {
-          el.setAttribute(attr, val.replace(/url\(#([^)]+)\)/g, function (m, id) {
-            return idMap[id] ? 'url(#' + idMap[id] + ')' : m;
-          }));
-        }
-      });
-    }
-    rewrite(clone);
-    clone.querySelectorAll('*').forEach(rewrite);
-    return clone;
-  }
-
-  function renderSpotlight(idx) {
-    if (!spotStage || !figList.length) return;
-    spotIdx = Math.max(0, Math.min(figList.length - 1, idx));
-    var fig = figList[spotIdx];
-    var cap = fig.querySelector('figcaption');
-    var labelEl = cap ? cap.querySelector('.label') : null;
-    var labelText = labelEl ? labelEl.textContent.trim() : ('Figure ' + (spotIdx + 1));
-
-    spotStage.textContent = '';
-    if (fig.id === 'figure-1') {
-      var wideSvg = document.getElementById('arch-svg');
-      if (wideSvg) {
-        var svgClone = cloneSvgClean(wideSvg);
-        svgClone.classList.toggle('is-filtered', activeLayer !== 'all');
-        svgClone.querySelectorAll('.arch-node').forEach(function (node) {
-          var key = node.getAttribute('data-layer');
-          node.classList.toggle('is-on', key === activeLayer);
-          node.addEventListener('click', function (ev) {
-            ev.stopPropagation();
-            selectLayer(node.classList.contains('is-on') ? 'all' : key);
-          });
-        });
-        spotStage.appendChild(svgClone);
-        var note = document.createElement('p');
-        note.id = 'fig-spot-layer-note';
-        note.className = 'fig-spot-layer-note';
-        note.textContent = captions[activeLayer] || captions.all;
-        spotStage.appendChild(note);
-      }
-    } else {
-      var wrap = document.createElement('div');
-      wrap.className = 'fig-spot-ladder';
-      var callout = fig.querySelector('.ladder-callout');
-      var divider = fig.querySelector('.ladder-divider');
-      var head = fig.querySelector('.ladder-head');
-      var list = fig.querySelector('.ladder');
-      if (callout) wrap.appendChild(callout.cloneNode(true));
-      if (divider) wrap.appendChild(divider.cloneNode(true));
-      if (head) wrap.appendChild(head.cloneNode(true));
-      if (list) wrap.appendChild(list.cloneNode(true));
-      spotStage.appendChild(wrap);
-    }
-
-    if (spotCap) spotCap.innerHTML = cap ? cap.innerHTML : '';
-    if (spotTitle) spotTitle.textContent = labelText + ' (' + (spotIdx + 1) + ' / ' + figList.length + ')';
-    if (spotPrev) spotPrev.disabled = spotIdx <= 0;
-    if (spotNext) spotNext.disabled = spotIdx >= figList.length - 1;
-    spotStage.scrollTop = 0;
-  }
-
-  function openSpotlight(idx, triggerEl) {
-    if (!spotDialog || typeof spotDialog.showModal !== 'function') return;
-    spotReturnFocus = triggerEl || document.activeElement;
-    renderSpotlight(idx);
-    if (!spotDialog.open) {
-      document.documentElement.style.overflow = 'hidden';
-      spotDialog.showModal();
-    }
-    if (spotClose) spotClose.focus();
-  }
-
-  if (spotDialog && figList.length) {
-    figList.forEach(function (fig, idx) {
-      var btn = fig.querySelector('.fig-zoom-btn');
-      var canvas = fig.querySelector('.canvas');
-      if (btn) {
-        btn.addEventListener('click', function () { openSpotlight(idx, btn); });
-      }
-      if (canvas) {
-        canvas.addEventListener('click', function (e) {
-          if (e.target.closest('.arch-node, button, a')) return;
-          openSpotlight(idx, btn || canvas);
-        });
-      }
-    });
-    if (spotPrev) spotPrev.addEventListener('click', function () { renderSpotlight(spotIdx - 1); });
-    if (spotNext) spotNext.addEventListener('click', function () { renderSpotlight(spotIdx + 1); });
-    if (spotClose) spotClose.addEventListener('click', function () { spotDialog.close(); });
-    spotDialog.addEventListener('click', function (e) {
-      if (e.target === spotDialog) spotDialog.close();
-    });
-    spotDialog.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft' && spotIdx > 0) {
-        e.preventDefault();
-        renderSpotlight(spotIdx - 1);
-      } else if (e.key === 'ArrowRight' && spotIdx < figList.length - 1) {
-        e.preventDefault();
-        renderSpotlight(spotIdx + 1);
-      }
-    });
-    spotDialog.addEventListener('close', function () {
-      document.documentElement.style.overflow = '';
-      if (spotReturnFocus && typeof spotReturnFocus.focus === 'function') {
-        spotReturnFocus.focus();
-      }
-      spotReturnFocus = null;
-    });
-  }
 
   // Copy link
   var toast = document.getElementById('toast');
@@ -1981,8 +1592,8 @@ dialog.fig-spotlight::backdrop {
   });
 
   // Spoken audio companion (preload=none, localStorage resume, 4 probed chapters)
-  var AUDIO_CHAPTERS = [{"num": 1, "short": "What changed", "title": "1. What Changed", "start": 0.0}, {"num": 2, "short": "Where the work happens", "title": "2. Where the Work Happens", "start": 172.36}, {"num": 3, "short": "What the tests proved", "title": "3. What the Tests Proved", "start": 335.46}, {"num": 4, "short": "Where this leaves us", "title": "4. Where This Leaves Us", "start": 570.18}];
-  var AUDIO_FALLBACK_DUR = 781.93;
+  var AUDIO_CHAPTERS = [{"num": 1, "short": "What changed", "title": "1. What Changed", "start": 0.0}, {"num": 2, "short": "Where the work happens", "title": "2. Where the Work Happens", "start": 191.7}, {"num": 3, "short": "What the tests proved", "title": "3. What the Tests Proved", "start": 426.78}, {"num": 4, "short": "Where this leaves us", "title": "4. Where This Leaves Us", "start": 729.12}];
+  var AUDIO_FALLBACK_DUR = 946.81;
   var AUDIO_SPEEDS = [1, 1.25, 1.5, 2];
   var AUDIO_STORAGE_KEY = 'fn_tor_agent_audio_pos_v1';
   var audioSpeedIdx = 0;
@@ -1998,17 +1609,7 @@ dialog.fig-spotlight::backdrop {
   var resumeYes = document.getElementById('audio-resume-yes');
   var resumeReset = document.getElementById('audio-resume-reset');
   var audioStarted = false;
-  var audioSrcAttached = false;
   var audioLastSave = 0;
-
-  function ensureAudioSrc() {
-    if (!audioEl || audioSrcAttached) return;
-    var s = audioEl.getAttribute('data-src');
-    if (s) {
-      audioEl.src = s;
-      audioSrcAttached = true;
-    }
-  }
 
   function fmtTime(sec) {
     sec = Math.max(0, Math.floor(sec || 0));
@@ -2060,7 +1661,6 @@ dialog.fig-spotlight::backdrop {
     if (!audioEl) return;
     audioStarted = true;
     if (resumeBox) resumeBox.classList.remove('is-visible');
-    ensureAudioSrc();
     function go() {
       audioEl.currentTime = Math.max(0, sec);
       audioEl.playbackRate = AUDIO_SPEEDS[audioSpeedIdx];
@@ -2091,7 +1691,6 @@ dialog.fig-spotlight::backdrop {
     if (audioPlayBtn) audioPlayBtn.addEventListener('click', function () {
       audioStarted = true;
       if (resumeBox) resumeBox.classList.remove('is-visible');
-      ensureAudioSrc();
       if (audioEl.paused) {
         audioEl.playbackRate = AUDIO_SPEEDS[audioSpeedIdx];
         var p = audioEl.play();
@@ -2104,12 +1703,10 @@ dialog.fig-spotlight::backdrop {
     var ab = document.getElementById('audio-back');
     var af = document.getElementById('audio-fwd');
     if (ab) ab.addEventListener('click', function () {
-      ensureAudioSrc();
       var t = Math.max(0, (audioEl.currentTime || 0) - 15);
       if (audioEl.readyState >= 1) { audioEl.currentTime = t; syncAudioUI(); } else { seekAudioAndPlay(t, ''); }
     });
     if (af) af.addEventListener('click', function () {
-      ensureAudioSrc();
       var d = (audioEl.duration && isFinite(audioEl.duration)) ? audioEl.duration : AUDIO_FALLBACK_DUR;
       var t = Math.min(d, (audioEl.currentTime || 0) + 30);
       if (audioEl.readyState >= 1) { audioEl.currentTime = t; syncAudioUI(); } else { seekAudioAndPlay(t, ''); }
@@ -2122,7 +1719,6 @@ dialog.fig-spotlight::backdrop {
       showToast('Speed ' + r + '\u00d7');
     });
     if (audioScrub) audioScrub.addEventListener('input', function () {
-      ensureAudioSrc();
       var target = Number(audioScrub.value);
       if (audioEl.readyState >= 1) { audioEl.currentTime = target; syncAudioUI(); } else { seekAudioAndPlay(target, ''); }
     });

@@ -3,7 +3,7 @@
 Field notes by Lennert Van Hoyweghen, published at
 <https://lennertvhoy.github.io/field-notes/>.
 
-- [An Autonomous, Tor-Routed AI Agent on a Consumer GPU](https://lennertvhoy.github.io/field-notes/tor-routed-agent/) (December 2026): Wiring a compressed local model on a 2023 gaming GPU into a Tor-routed Whonix virtual machine, then disconnecting the internet to test it offline in Docker against a fresh multi-tenant Python app with eight planted security flaws, with a 13-minute chaptered audio companion (`tor-routed-agent/tor-routed-agent-audio.mp3`, 9.0 MiB, full transcript on the page).
+- [An Autonomous, Tor-Routed AI Agent on a Consumer GPU](https://lennertvhoy.github.io/field-notes/tor-routed-agent/) (December 2026): Running a 4-bit/5-bit local Qwen4-35B-A3B model through Radiance HIP inside a Tor-routed Whonix virtual machine on a 2023 gaming GPU, tested against a fresh multi-tenant Python app with eight planted security flaws and a 512k context curve up to 393k tokens, with a 16-minute chaptered audio companion (`tor-routed-agent/tor-routed-agent-audio.mp3`, 10.8 MiB, full transcript on the page).
 
 Each note is one self-contained HTML file: styles, script, figures and
 typefaces are inline. No trackers, no cookies, no third-party requests.
