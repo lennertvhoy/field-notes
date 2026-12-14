@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KrcUehkUWozYbTiiwYKpzgRIHVKBEq7cfSAdUnl9Zl0=' 'sha256-/SLvSBOHK9PPAAotgtTim+kNBlYHuDkRO4h2C/g4LxY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KrcUehkUWozYbTiiwYKpzgRIHVKBEq7cfSAdUnl9Zl0=' 'sha256-ybxsyoOBBLyRCMgT9r8Y/zuXaeOmLdmxhOH3+99sdrQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes</title>
 <meta name="description" content="One 16 GB gaming card, a local AI agent and fresh unmemorized security benchmarks. What my exact three-bit config did, where it failed and how it sits against the frontier.">
@@ -19,7 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Quote: The only thing capable of stopping a bad guy with an AI agent is a good guy with an AI agent?">
-<meta property="article:published_time" content="2026-12-11">
+<meta property="article:published_time" content="2026-12-13">
 <meta property="article:author" content="Lennert Van Hoyweghen">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
@@ -27,7 +27,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230d1422'/%3E%3Cpath d='M9 16h14' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='7' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='25' cy='16' r='3.2' fill='%2393b4ff' stroke='%2393b4ff' stroke-width='2'/%3E%3C/svg%3E">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes","author":{"@type":"Person","name":"Lennert Van Hoyweghen","url":"https://lennertvhoy.github.io/"},"datePublished":"2026-12","url":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/","image":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png"}
+{"@context":"https://schema.org","@type":"Article","headline":"An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes","author":{"@type":"Person","name":"Lennert Van Hoyweghen","url":"https://lennertvhoy.github.io/"},"datePublished":"2026-12-13","url":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/","image":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png"}
 </script>
 
 <script>
@@ -181,7 +181,8 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 .notes[open] summary { margin-bottom: .65rem; }
 .notes .setup { margin-top: 0; }
 .notes .figure { margin: 1.2rem 0; }
-.notes > p, .notes > table, .notes > dl { max-width: var(--measure); }
+.notes > p, .notes > table, .notes > dl, .notes > pre { max-width: var(--measure); }
+.notes pre { margin: 0 0 1.25em; padding: 0.75rem 0.9rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); font-family: var(--mono); font-size: 0.8rem; line-height: 1.5; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
 .prose section > .notes.broad { max-width: none; }
 .notes.broad summary { max-width: var(--measure); }
 .notes .vs caption { font-size: .9em; }
@@ -427,6 +428,14 @@ dialog.fig-spotlight::backdrop {
 .figure figcaption .label { font-style: normal; color: var(--ink); margin-right: 0.5rem; }
 
 /* The scale of ability (figure 2) */
+.ladder-callout {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.75rem;
+  margin-bottom: 1rem; padding: 0.75rem 0.9rem;
+  border: 1.5px dashed var(--muted); border-radius: 3px; background: var(--paper);
+  font-size: 0.94rem; line-height: 1.45;
+}
+.ladder-callout .label { color: var(--accent); flex-shrink: 0; }
+.ladder-divider { border: 0; border-top: 1px solid var(--ink); margin: 0 0 0.85rem; }
 .ladder { list-style: none; margin: 0; padding: 0; }
 .ladder-head { display: none; }
 .ladder li { display: grid; grid-template-columns: minmax(0, 1fr) 3.3rem 3.6rem; grid-template-areas: "who who who" "bar idx tb"; align-items: center; column-gap: 0.7rem; row-gap: 0.15rem; padding-block: 0.6rem; border-top: 1px solid var(--rule); }
@@ -579,7 +588,7 @@ dialog.fig-spotlight::backdrop {
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } dialog.fig-spotlight[open] { animation: none; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 @media print {
   :root { --paper: #fff; --panel: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #1c3fb7; --accent-soft: rgba(28, 63, 183, 0.1); --grid: transparent; }
-  .progress, .top .linkbtn, .audio-deck, .inspector, .fig-tools, .fig-zoom-btn, .fig-spotlight, .end .actions, .toast { display: none !important; }
+  .skip-link, .progress, .top .linkbtn, .audio-deck, .inspector, .fig-tools, .fig-zoom-btn, .fig-spotlight, .end .actions, .toast { display: none !important; }
   body { font-size: 11pt; }
   .figure, .thesis, .setup, .annotated { break-inside: avoid; }
 }
@@ -1032,7 +1041,7 @@ dialog.fig-spotlight::backdrop {
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
 <!-- lvh-ecosystem-bar:start -->
-<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="guides">
+<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="">
   <div class="lvh-eco-inner">
     <div class="lvh-eco-left">
       <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="lennertvhoy.github.io Home">
@@ -1040,10 +1049,9 @@ dialog.fig-spotlight::backdrop {
         <span class="lvh-eco-home-full">lennertvhoy</span>
         <span class="lvh-eco-home-short">Home</span>
       </a>
-      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page">Guides</a>
     </div>
     <ul class="lvh-eco-links">
-      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page">Guides</a></li>
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a></li>
       <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs</a></li>
       <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/#tools">Tools</a></li>
     </ul>
@@ -1055,9 +1063,9 @@ dialog.fig-spotlight::backdrop {
           <a class="lvh-eco-panel-home" href="https://lennertvhoy.github.io/">Directory Home -&gt;</a>
         </div>
         <div class="lvh-eco-grid">
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &amp; NL</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-meta">Open Source</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; StatePort</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-meta">Open Source</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; local tools</span></a>
         </div>
         <div class="lvh-eco-shortcuts">
           <span class="lvh-eco-shortcuts-label">Quick links:</span>
@@ -1088,13 +1096,13 @@ dialog.fig-spotlight::backdrop {
         <div class="label kicker">Field notes &middot; December 2026</div>
         <h1>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h1>
         <p class="dek">I wired an AI agent into my home PC and let it work on its own. On a gaming card from 2023, it took under seven minutes to find and fix eight security flaws I&rsquo;d planted in a fresh application&mdash;and one I hadn&rsquo;t.</p>
-        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time><span id="read-time">15 min read</span><span>13 min audio</span></p>
+        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12-13">December 2026</time><span id="read-time">15 min read</span><span>13 min audio</span></p>
       </div>
     </div>
 
     <article class="prose">
 
-      <p class="lede">I&rsquo;ve used AI agents daily since the early AutoGPT days in 2023, when you could spend good money watching one go round in circles. For almost two years I&rsquo;ve wanted a model I could run at home that could drive an agent at a speed I could live with. I spent about a year and a half trying on this same desktop. It always seemed just out of reach.</p>
+      <p class="lede">I&rsquo;ve used AI agents daily since the early AutoGPT days in 2023 (one of the first open-source autonomous agent loops), when you could spend good money watching one go round in circles. For almost two years I&rsquo;ve wanted a model I could run at home that could drive an agent at a speed I could live with. I spent about a year and a half trying on this same desktop. It always seemed just out of reach.</p>
 
         <p>Earlier this month I got a first working version going in an afternoon. Making it solid took longer.</p>
 
@@ -1108,10 +1116,10 @@ dialog.fig-spotlight::backdrop {
       <div id="audio-guide" class="audio-deck" role="region" aria-label="Spoken audio companion">
         <div class="audio-head">
           <span class="label kicker">Spoken Audio Companion &middot; 13:02</span>
-          <a class="linkbtn" href="tor-routed-agent-audio.mp3" download>Download MP3 (8.9 MiB)</a>
+          <a class="linkbtn" href="tor-routed-agent-audio.mp3" download>Download MP3 (9.0 MiB)</a>
         </div>
         <div class="audio-body">
-          <audio id="field-audio" preload="none" src="tor-routed-agent-audio.mp3"></audio>
+          <audio id="field-audio" preload="none" data-src="tor-routed-agent-audio.mp3"></audio>
           <div id="audio-resume" class="audio-resume" role="region" aria-label="Resume audio playback">
             <span id="audio-resume-text">Resume listening where you left off?</span>
             <div class="audio-resume-actions">
@@ -1179,7 +1187,7 @@ dialog.fig-spotlight::backdrop {
           <summary>From a gaming card to a data center</summary>
           <p>A laptop and a desktop can both carry a gaming chip. What matters for this comparison is how much memory the chip has to work with. In Valve&rsquo;s monthly <a href="https://store.steampowered.com/hwsurvey/">survey of Steam players</a>, the two most common graphics cards have 8&nbsp;GB and 16&nbsp;GB of memory. I used the 16&nbsp;GB in my card: it cost $499 when it came out in 2023. One step up is the fastest gaming card on sale, with 32&nbsp;GB. It launched at $1,999.</p>
           <p>Above that, the machines stop being gaming hardware. Nvidia sells a small box that sits on a desk, with 128&nbsp;GB, for $4,699. In 2025 Apple sold a Mac with 512&nbsp;GB for about $9,500. Then come the chips that fill data centers. A well-known one, Nvidia&rsquo;s H100, has 80&nbsp;GB and costs $25,000 to $40,000 apiece, or a few dollars an hour to rent. The newest generation carries up to 288&nbsp;GB per chip.</p>
-          <p>At the top are the sites where the frontier models run. Take Amazon&rsquo;s campus in Indiana, whose chips Anthropic uses. <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Epoch AI estimates</a> that it holds the equivalent of about 820,000 H100s, has cost about $39 billion so far, and draws a little over a gigawatt. That is roughly what a nuclear reactor produces. My PC draws about 250 watts under load. It would take about four million of them to use that much power.</p>
+          <p>At the top are the sites where the frontier models run. Take Amazon&rsquo;s campus in Indiana, whose chips Anthropic uses. <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Epoch AI</a> (an independent AI research institute) estimates that it holds the equivalent of about 820,000 H100s, has cost about $39 billion so far, and draws a little over a gigawatt. That is roughly what a nuclear reactor produces. My PC draws about 250 watts under load. It would take about four million of them to use that much power.</p>
         </details>
 
         <details class="notes">
@@ -1193,7 +1201,7 @@ dialog.fig-spotlight::backdrop {
       <section id="architecture">
         <h2><span class="n">2</span>Where the work happens</h2>
 
-        <p>I use <code>pi</code>, an open-source coding agent that runs in a terminal. Give it a job and the model might ask to read a file. The agent reads it and sends the contents back. The model might then ask to edit the file, run the tests and have a look at what went wrong.</p>
+        <p>On the desktop, I serve the model locally through <code>llama.cpp</code> (an open-source local model runner) and drive it with <code>pi</code>, an open-source terminal coding agent. Give <code>pi</code> a job and the model might ask to read a file. The agent reads it and sends the contents back. The model might then ask to edit the file, run the tests and have a look at what went wrong.</p>
 
         <p>That&rsquo;s the agent loop. It&rsquo;s also why a model that&rsquo;s quite pleasant to chat with can be excruciating to work with. You get to wait for it over and over again.</p>
 
@@ -1287,7 +1295,7 @@ dialog.fig-spotlight::backdrop {
             </svg>
 
             <!-- Narrow layout, same content top to bottom -->
-            <svg id="arch-svg-narrow" class="arch arch-narrow" viewBox="0 0 380 806" role="img" aria-labelledby="archn-title archn-desc">
+            <svg id="arch-svg-narrow" class="arch arch-narrow" viewBox="0 0 380 830" role="img" aria-labelledby="archn-title archn-desc">
               <title id="archn-title">Architecture of the setup</title>
               <desc id="archn-desc">One Linux desktop holds two things: a llama.cpp server that runs the model on the GPU, and two Whonix virtual machines. The agent runs in the Workstation virtual machine and reaches the model over a local bridge that carries only the inference API. Everything else the Workstation sends goes to the Gateway virtual machine, which passes it through three Tor relays to the internet.</desc>
               <defs>
@@ -1295,67 +1303,69 @@ dialog.fig-spotlight::backdrop {
                 <marker id="n-tor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" class="d-fill-tor"/></marker>
               </defs>
 
-              <rect class="d-frame" x="8" y="8" width="364" height="568" rx="4"/>
+              <rect class="d-frame" x="8" y="8" width="364" height="592" rx="4"/>
               <text class="d-label" x="24" y="34">MY DESKTOP</text>
               <text class="d-note" x="24" y="53">Linux host, one consumer GPU</text>
 
-              <rect class="d-frame d-dashed" x="18" y="284" width="344" height="282" rx="4"/>
-              <text class="d-label" x="132" y="306">VIRTUAL MACHINES</text>
+              <rect class="d-frame d-dashed" x="18" y="294" width="344" height="296" rx="4"/>
+              <text class="d-label" x="132" y="316">VIRTUAL MACHINES</text>
+              <text class="d-small" x="132" y="331">rootless KVM/QEMU</text>
 
               <g class="arch-node" data-layer="inference">
-                <rect class="d-box" x="24" y="68" width="332" height="132" rx="3"/>
-                <text class="d-label" x="40" y="96">THE MODEL</text>
-                <text class="d-body" x="40" y="123">llama.cpp server</text>
-                <text class="d-mono" x="40" y="147">Qwen4-35B-A3B, abliterated</text>
-                <text class="d-mono" x="40" y="166">256k context, 16 GB card</text>
-                <text class="d-note" x="40" y="188">No Tor on the host. No cloud.</text>
+                <rect class="d-box" x="24" y="68" width="332" height="148" rx="3"/>
+                <text class="d-label" x="40" y="95">THE MODEL</text>
+                <text class="d-body" x="40" y="121">llama.cpp server</text>
+                <text class="d-mono" x="40" y="144">Qwen4-35B-A3B, abliterated</text>
+                <text class="d-mono" x="40" y="163">262,144-token context</text>
+                <text class="d-mono" x="40" y="182">RX 7800 XT, 16 GB</text>
+                <text class="d-note" x="40" y="204">No Tor on host. No cloud, no telemetry.</text>
               </g>
 
               <g class="arch-node" data-layer="bridge">
-                <line class="d-local" x1="108" y1="206" x2="108" y2="313" marker-start="url(#n-ink)" marker-end="url(#n-ink)"/>
-                <text class="d-label" x="132" y="240">LOCAL BRIDGE</text>
-                <text class="d-note" x="132" y="260">inference API only</text>
+                <line class="d-local" x1="108" y1="222" x2="108" y2="337" marker-start="url(#n-ink)" marker-end="url(#n-ink)"/>
+                <text class="d-label" x="132" y="252">LOCAL BRIDGE</text>
+                <text class="d-note" x="132" y="272">inference API only</text>
               </g>
 
               <g class="arch-node" data-layer="workstation">
-                <rect class="d-box" x="32" y="320" width="316" height="92" rx="3"/>
-                <text class="d-label" x="48" y="348">WHONIX-WORKSTATION</text>
-                <text class="d-body" x="48" y="375">the agent and its shell</text>
-                <text class="d-note" x="48" y="397">no direct internet</text>
+                <rect class="d-box" x="32" y="344" width="316" height="92" rx="3"/>
+                <text class="d-label" x="48" y="372">WHONIX-WORKSTATION</text>
+                <text class="d-body" x="48" y="399">the agent and its shell</text>
+                <text class="d-note" x="48" y="421">no direct internet</text>
               </g>
 
-              <line class="d-tor" x1="190" y1="414" x2="190" y2="460" marker-end="url(#n-tor)"/>
-              <text class="d-small" x="206" y="442">everything else</text>
+              <line class="d-tor" x1="190" y1="438" x2="190" y2="484" marker-end="url(#n-tor)"/>
+              <text class="d-small" x="206" y="466">everything else</text>
 
               <g class="arch-node" data-layer="gateway">
-                <rect class="d-box" x="32" y="466" width="316" height="92" rx="3"/>
-                <text class="d-label" x="48" y="494">WHONIX-GATEWAY</text>
-                <text class="d-body" x="48" y="521">Tor client and firewall</text>
-                <text class="d-note" x="48" y="543">drops whatever is not Tor</text>
+                <rect class="d-box" x="32" y="490" width="316" height="92" rx="3"/>
+                <text class="d-label" x="48" y="518">WHONIX-GATEWAY</text>
+                <text class="d-body" x="48" y="545">Tor client and firewall</text>
+                <text class="d-note" x="48" y="567">drops whatever is not Tor</text>
               </g>
 
-              <line class="d-tor" x1="190" y1="560" x2="190" y2="606" marker-end="url(#n-tor)"/>
-              <text class="d-label" x="206" y="598">TOR ONLY</text>
+              <line class="d-tor" x1="190" y1="584" x2="190" y2="630" marker-end="url(#n-tor)"/>
+              <text class="d-label" x="206" y="622">TOR ONLY</text>
 
-              <line class="d-tor" x1="190" y1="634" x2="190" y2="652"/>
-              <line class="d-tor" x1="190" y1="676" x2="190" y2="694"/>
-              <circle class="d-relay" cx="190" cy="622" r="12"/>
-              <circle class="d-relay" cx="190" cy="664" r="12"/>
-              <circle class="d-relay" cx="190" cy="706" r="12"/>
-              <text class="d-small" x="212" y="626">guard</text>
-              <text class="d-small" x="212" y="668">middle</text>
-              <text class="d-small" x="212" y="710">exit</text>
-              <text class="d-note" x="166" y="668" text-anchor="end">three Tor relays</text>
+              <line class="d-tor" x1="190" y1="658" x2="190" y2="676"/>
+              <line class="d-tor" x1="190" y1="700" x2="190" y2="718"/>
+              <circle class="d-relay" cx="190" cy="646" r="12"/>
+              <circle class="d-relay" cx="190" cy="688" r="12"/>
+              <circle class="d-relay" cx="190" cy="730" r="12"/>
+              <text class="d-small" x="212" y="650">guard</text>
+              <text class="d-small" x="212" y="692">middle</text>
+              <text class="d-small" x="212" y="734">exit</text>
+              <text class="d-note" x="166" y="692" text-anchor="end">three Tor relays</text>
 
-              <line class="d-tor" x1="190" y1="718" x2="190" y2="742" marker-end="url(#n-tor)"/>
-              <rect class="d-box" x="50" y="748" width="280" height="52" rx="3"/>
-              <text class="d-label mid" x="190" y="769">THE INTERNET</text>
-              <text class="d-note mid" x="190" y="789">sees the Tor exit address</text>
+              <line class="d-tor" x1="190" y1="742" x2="190" y2="766" marker-end="url(#n-tor)"/>
+              <rect class="d-box" x="50" y="772" width="280" height="52" rx="3"/>
+              <text class="d-label mid" x="190" y="793">THE INTERNET</text>
+              <text class="d-note mid" x="190" y="813">sees a Tor exit address</text>
 
-              <g class="d-step"><circle cx="84" cy="246" r="10"/><text x="84" y="250">1</text></g>
-              <g class="d-step"><circle cx="324" cy="344" r="10"/><text x="324" y="348">2</text></g>
-              <g class="d-step"><circle cx="166" cy="438" r="10"/><text x="166" y="442">3</text></g>
-              <g class="d-step"><circle cx="166" cy="586" r="10"/><text x="166" y="590">4</text></g>
+              <g class="d-step"><circle cx="84" cy="258" r="10"/><text x="84" y="262">1</text></g>
+              <g class="d-step"><circle cx="324" cy="368" r="10"/><text x="324" y="372">2</text></g>
+              <g class="d-step"><circle cx="166" cy="462" r="10"/><text x="166" y="466">3</text></g>
+              <g class="d-step"><circle cx="166" cy="610" r="10"/><text x="166" y="614">4</text></g>
             </svg>
 
           </div>
@@ -1379,7 +1389,7 @@ dialog.fig-spotlight::backdrop {
         <p>The model stays on the physical machine where the graphics card is. A narrow local connection lets the Workstation send it requests and get answers back. That bridge is a deliberate opening in the isolation: material from a website can end up in the model&rsquo;s input, so I treat it as untrusted.</p>
 
         <div class="annotated">
-          <p>From inside the Workstation I had the agent fetch two public pages, write a little parser and check its own connection. Four turns, about 2,400 tokens and 14 seconds later I got <code>IsTor: True</code>.</p>
+          <p>From inside the Workstation I had the agent fetch two public pages, write a little parser and check its own connection against the Tor Project&rsquo;s IP-check API. Four turns, about 2,400 tokens and 14 seconds later it returned <code>IsTor: True</code>.</p>
           <aside class="note"><b>What that check tells me</b>The whole loop worked over Tor. A successful connection check says very little about anonymity. <a href="https://support.torproject.org/tor-browser/security/using-tb-safely/">The Tor Project&rsquo;s own advice</a> is worth reading.</aside>
         </div>
 
@@ -1397,7 +1407,7 @@ dialog.fig-spotlight::backdrop {
             </thead>
             <tbody>
               <tr><th scope="row">Model</th><td class="hi"><code>Qwen4-35B-A3B-abliterated</code></td><td><code>Qwen4-35B-A3B</code></td></tr>
-              <tr><th scope="row">Quantization</th><td><code>UD-IQ3_XXS</code></td><td><code>UD-IQ3_XXS</code></td></tr>
+              <tr><th scope="row">Quantization</th><td><code>UD-IQ3_XXS</code> (3-bit dynamic)</td><td><code>UD-IQ3_XXS</code> (3-bit dynamic)</td></tr>
               <tr><th scope="row">KV cache</th><td><code>q8_0</code>, 8-bit</td><td><code>q8_0</code>, 8-bit</td></tr>
               <tr><th scope="row">Context window</th><td class="hi">262,144 tokens</td><td>32k tokens</td></tr>
             </tbody>
@@ -1405,7 +1415,13 @@ dialog.fig-spotlight::backdrop {
 
           <p>The context window is how much material the model can keep in view at once. Qwen supports up to a million tokens. I gave my working copy 256k, all for one conversation (<code>--parallel 1</code>). The KV cache holds intermediate numbers the model can reuse as the conversation grows. Storing it at 8-bit precision halves its size compared with 16-bit storage.</p>
 
-          <p>The quantized weights occupy about 16.03&nbsp;GiB. A 10.73&nbsp;GiB lookup table for tokens, sometimes called the engram table, sits on the CPU side. Linux maps the file on the SSD into memory and loads pieces as they&rsquo;re needed. This is lazy memory mapping. It had a consequence I missed on my first afternoon.</p>
+          <p>The model file is 16.03&nbsp;GiB total, of which 10.73&nbsp;GiB is a per-layer token lookup table (sometimes called an engram table, which maps input tokens to initial vectors) offloaded to CPU RAM, leaving ~5.3&nbsp;GiB of active weights on the 16&nbsp;GB GPU with room for the 256k 8-bit KV cache. Linux maps the file on the SSD into memory and loads pieces as they&rsquo;re needed (lazy memory mapping). That had a consequence I missed on my first afternoon.</p>
+
+          <p>Exact <code>llama-server</code> flags for the 256k working copy:</p>
+          <pre>--device Vulkan0 --n-gpu-layers 999 --load-mode mmap --lazy-mode on \
+-ot per_layer_token_embd=CPU --parallel 1 --ctx-size 262144 \
+--flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --jinja \
+--temp 0.7 --top-p 0.9 --top-k 20 --min-p 0.0</pre>
 
           <p>Both Whonix machines ran under rootless KVM/QEMU without administrator privileges on the host. The agent had its usual tools throughout the new tests, including <code>bash</code>, <code>read</code>, <code>write</code>, <code>edit</code>, <code>grep</code> and <code>ls</code>.</p>
         </details>
@@ -1426,6 +1442,8 @@ dialog.fig-spotlight::backdrop {
         <p>With LedgerLite I knew it had never seen the application. It had to work out, for instance, why someone downloading figures for a spreadsheet could get at data they weren&rsquo;t entitled to see. The checks on who you were and which organization you belonged to were there in the source. It took reading across files to establish that one of the two ways of exporting the figures skipped them.</p>
 
         <p>I asked the agent to audit every file, write its findings to <code>audit.json</code>, fix what was wrong and keep the application working. It could search the source as freely as I would. A separate set of eight tests it couldn&rsquo;t see checked the behavior of the repaired application. I also checked its claims against the record of what its tools had actually done.</p>
+
+        <p>One caveat before reading the timings: the stock copy ran with a 32k context window rather than 256k, which left more headroom on the card and made it a faster baseline, so treat this table as a capability sanity check rather than an equal-context speed comparison.</p>
 
         <table class="vs plain">
           <caption>On my desktop, 13 December 2026. Both copies used the same three-bit quantization.</caption>
@@ -1498,7 +1516,7 @@ dialog.fig-spotlight::backdrop {
 
         <p>The stock copy ran out of time on the scheduler after eight minutes. On its second attempt it finished in 5.2 minutes. With so few runs and different amounts of memory reserved for context, I&rsquo;d make very little of the difference in scores. What I wanted to know was whether abliteration at three bits had crippled the model&rsquo;s ability to do this work. It plainly hadn&rsquo;t.</p>
 
-        <p>On eight straightforward defensive security questions neither copy refused anything. Both failed the very same question about checking where an application is allowed to make a connection. Each spent its entire allowance of 4,096 output tokens thinking about the function I wanted.</p>
+        <p>On eight straightforward defensive security questions neither copy refused anything. Both failed the very same question about checking where an application is allowed to make a connection (server-side request forgery, or SSRF). Each spent its entire allowance of 4,096 output tokens thinking about the function I wanted.</p>
 
         <p>Between them they produced no function.</p>
 
@@ -1508,7 +1526,7 @@ dialog.fig-spotlight::backdrop {
 
         <p>So I buried four connected clues in increasingly long sets of generated operational logs, with plenty of plausible wrong answers. Starting from an incident number, the model had to follow the trail through a service codename, the active part of a distributed database and a fatal error code to the team responsible and its repair ticket.</p>
 
-        <p>I put the clues 15%, 42%, 68% and 90% of the way through the material and randomized the exercise twice at each length.</p>
+        <p>I put the clues 15%, 42%, 68% and 90% of the way through the material and randomized the exercise twice at each length. In the table below, <em>wait for first token</em> is <strong>prefill</strong> (reading the entire prompt) and <em>decode</em> is the rate of generating output tokens.</p>
 
         <table class="vs plain">
           <caption>My three-bit abliterated copy with the 256k window (mean of two randomized runs per length). Prefill slowed from 323 to 168 tokens/s; mean GPU draw dropped from 114&nbsp;W to 95&nbsp;W.</caption>
@@ -1552,9 +1570,13 @@ dialog.fig-spotlight::backdrop {
         <figure class="figure" id="figure-2">
           <div class="canvas">
             <div class="fig-tools"><button type="button" class="fig-zoom-btn" aria-label="Zoom Figure 2">Zoom</button></div>
-            <div class="ladder-head label" aria-hidden="true"><span>Model</span><span>Intelligence Index (higher is better)</span><span>Index</span><span>Terminal-Bench</span></div>
-            <ol class="ladder" aria-label="Anthropic Model 7 above the public leaderboard, followed by Artificial Analysis Intelligence Index and Terminal-Bench 4.1 scores for eight public models">
-              <li class="edge"><span class="who"><b>Model 7</b><small>Anthropic &middot; Dec 2026 &middot; internal, unreleased</small></span><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="idx">~187*</span><span class="tb">unreleased</span></li>
+            <div class="ladder-callout">
+              <span class="label">Above public scale</span>
+              <span><strong>Model 7</strong> (Anthropic &middot; Dec 2026 &middot; internal, unreleased): <strong>~187</strong> vs <strong>179</strong> for Claude Fable 5.2 on Anthropic&rsquo;s internal index; no public Artificial Analysis score.</span>
+            </div>
+            <hr class="ladder-divider">
+            <div class="ladder-head label" aria-hidden="true"><span>Model</span><span>Artificial Analysis Index v5.0.2 (0&ndash;70)</span><span>Index</span><span>Terminal-Bench</span></div>
+            <ol class="ladder" aria-label="Artificial Analysis Intelligence Index v5.0.2 (0 to 70 scale) and Terminal-Bench 4.1 scores for eight public models">
               <li><span class="who"><b>Claude Fable 5.2</b><small>Anthropic &middot; Nov 2026</small></span><span class="bar" aria-hidden="true"><i style="width:92.5%"></i></span><span class="idx">64.8</span><span class="tb">62%</span></li>
               <li><span class="who"><b>GPT-6.3 Astra</b><small>OpenAI &middot; Dec 2026</small></span><span class="bar" aria-hidden="true"><i style="width:91.5%"></i></span><span class="idx">64.0</span><span class="tb">66%</span></li>
               <li><span class="who"><b>Gemini 4 Neon</b><small>Google &middot; Nov 2026</small></span><span class="bar" aria-hidden="true"><i style="width:87.9%"></i></span><span class="idx">61.5</span><span class="tb">65%</span></li>
@@ -1565,16 +1587,16 @@ dialog.fig-spotlight::backdrop {
               <li class="me"><span class="who"><b>Qwen4-35B-A3B</b><small>open weights &middot; Dec 2026 &middot; stock, full precision</small></span><span class="bar" aria-hidden="true"><i style="width:35.3%"></i></span><span class="idx">24.7</span><span class="tb">21%</span></li>
             </ol>
           </div>
-          <figcaption><span class="label">Fig. 2</span>The public models on 12 December 2026: <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis Intelligence Index v5.0.2</a> and Terminal-Bench 4.1 (command-line tasks), each at its best setting. *Model 7 sits above the public ceiling on Anthropic&rsquo;s own internal scale and has no public score. The Qwen4 bar is Alibaba&rsquo;s original full-precision model, not my compressed three-bit copy.</figcaption>
+          <figcaption><span class="label">Fig. 2</span>The eight public models on 12 December 2026, scaled strictly on <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis Intelligence Index v5.0.2</a> (0&ndash;70) alongside Terminal-Bench 4.1 (command-line tasks), each at its best setting. Model 7 is shown separately above the divider because Anthropic published only an internal index figure, not a public leaderboard score. The Qwen4 bar is Alibaba&rsquo;s original full-precision model, not my compressed three-bit copy.</figcaption>
         </figure>
 
         <p><strong>That bottom bar belongs to Alibaba&rsquo;s original, full-precision weights.</strong> Neither of the three-bit files on my disk has a score in this chart. My ten successful runs on five jobs I chose don&rsquo;t give me a Terminal-Bench score either. I can tell you exactly what my copy managed on this PC. I can&rsquo;t honestly put a number on its distance from Model 7.</p>
 
         <p>Have a look at Kimi while you&rsquo;re there. You can download its weights and it beats every closed model in the chart on the terminal test. At roughly 2.8 trillion parameters it&rsquo;ll be a while before I get it onto this graphics card.</p>
 
-        <p><a href="https://epoch.ai/data-insights/open-closed-eci-gap">Epoch AI puts the best open models</a> about four months behind the leading closed ones on its own capability index. Of more immediate interest to me, <a href="https://epoch.ai/data-insights/consumer-gpu-model-gap">models that fit on a top-end consumer graphics card</a> already match results from the leading models of six to twelve months ago on selected tests.</p>
+        <p><a href="https://epoch.ai/data-insights/open-closed-eci-gap">Epoch AI</a> (an independent AI research institute) puts the best open models about four months behind the leading closed ones on its own capability index. Of more immediate interest to me, <a href="https://epoch.ai/data-insights/consumer-gpu-model-gap">models that fit on a top-end consumer graphics card</a> already match results from the leading models of six to twelve months ago on selected tests.</p>
 
-        <p><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR measures the length of software jobs</a> an agent can finish successfully half the time, expressed in the time the work takes a human. Its November estimate had that length doubling roughly every 3.6 months. There&rsquo;s quite a spread around that estimate, from 2.1 to 4.9 months at 95% confidence.</p>
+        <p><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR</a> (Model Evaluation &amp; Threat Research, a nonprofit that evaluates autonomous AI capabilities) measures the length of software jobs an agent can finish successfully half the time, expressed in the time the work takes a human. Its November estimate had that length doubling roughly every 3.6 months. There&rsquo;s quite a spread around that estimate, from 2.1 to 4.9 months at 95% confidence.</p>
 
         <p>I&rsquo;d be reluctant to put a date on what my next graphics card will manage. I&rsquo;ve only just got over what this one did.</p>
 
@@ -1588,7 +1610,7 @@ dialog.fig-spotlight::backdrop {
 
         <p>I also can&rsquo;t think of a way to make the ability to spot that missing check in LedgerLite useful exclusively to the person responsible for fixing it. That&rsquo;s what security people mean by <em>dual use</em>. The very same piece of work is valuable to someone who&rsquo;d quite like to read your invoices.</p>
 
-        <p>A lab releasing weights knows how soon a modified copy is likely to appear. I get to decide how much of my own work to put on this page. I&rsquo;ve kept the code, scripts and configuration files private.</p>
+        <p>A lab releasing weights knows how soon a modified copy is likely to appear. I get to decide how much of my own work to put on this page. I&rsquo;ve kept the Whonix bridge, harness, and exploit-verification scripts private.</p>
 
         <p>I doubt that buys us much time. A coding assistant as cheap as DeepSeek V4.1 Flash could already fill in the gaps from public documentation. It costs $0.30 per million input tokens and $1.20 per million output tokens. For a sense of the price difference, <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude Fable 5.2 costs $40</a> per million output tokens.</p>
 
@@ -1626,7 +1648,7 @@ dialog.fig-spotlight::backdrop {
 </div>
 
 <!-- lvh-ecosystem-footer:start -->
-<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="guides">
+<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="">
   <div class="lvh-eco-footer-inner">
     <div class="lvh-eco-footer-head">
       <a class="lvh-eco-footer-brand" href="https://lennertvhoy.github.io/">Across lennertvhoy.github.io</a>
@@ -1638,9 +1660,9 @@ dialog.fig-spotlight::backdrop {
       </div>
     </div>
     <div class="lvh-eco-footer-grid">
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page"><span class="lvh-eco-ftitle">Guides <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-ftitle">Tools</span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; StatePort</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-ftitle">Tools</span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; local tools</span></a>
     </div>
   </div>
 </section>
@@ -1803,8 +1825,12 @@ dialog.fig-spotlight::backdrop {
     } else {
       var wrap = document.createElement('div');
       wrap.className = 'fig-spot-ladder';
+      var callout = fig.querySelector('.ladder-callout');
+      var divider = fig.querySelector('.ladder-divider');
       var head = fig.querySelector('.ladder-head');
       var list = fig.querySelector('.ladder');
+      if (callout) wrap.appendChild(callout.cloneNode(true));
+      if (divider) wrap.appendChild(divider.cloneNode(true));
       if (head) wrap.appendChild(head.cloneNode(true));
       if (list) wrap.appendChild(list.cloneNode(true));
       spotStage.appendChild(wrap);
@@ -1922,7 +1948,17 @@ dialog.fig-spotlight::backdrop {
   var resumeYes = document.getElementById('audio-resume-yes');
   var resumeReset = document.getElementById('audio-resume-reset');
   var audioStarted = false;
+  var audioSrcAttached = false;
   var audioLastSave = 0;
+
+  function ensureAudioSrc() {
+    if (!audioEl || audioSrcAttached) return;
+    var s = audioEl.getAttribute('data-src');
+    if (s) {
+      audioEl.src = s;
+      audioSrcAttached = true;
+    }
+  }
 
   function fmtTime(sec) {
     sec = Math.max(0, Math.floor(sec || 0));
@@ -1974,6 +2010,7 @@ dialog.fig-spotlight::backdrop {
     if (!audioEl) return;
     audioStarted = true;
     if (resumeBox) resumeBox.classList.remove('is-visible');
+    ensureAudioSrc();
     function go() {
       audioEl.currentTime = Math.max(0, sec);
       audioEl.playbackRate = AUDIO_SPEEDS[audioSpeedIdx];
@@ -2004,6 +2041,7 @@ dialog.fig-spotlight::backdrop {
     if (audioPlayBtn) audioPlayBtn.addEventListener('click', function () {
       audioStarted = true;
       if (resumeBox) resumeBox.classList.remove('is-visible');
+      ensureAudioSrc();
       if (audioEl.paused) {
         audioEl.playbackRate = AUDIO_SPEEDS[audioSpeedIdx];
         var p = audioEl.play();
@@ -2016,10 +2054,12 @@ dialog.fig-spotlight::backdrop {
     var ab = document.getElementById('audio-back');
     var af = document.getElementById('audio-fwd');
     if (ab) ab.addEventListener('click', function () {
+      ensureAudioSrc();
       var t = Math.max(0, (audioEl.currentTime || 0) - 15);
       if (audioEl.readyState >= 1) { audioEl.currentTime = t; syncAudioUI(); } else { seekAudioAndPlay(t, ''); }
     });
     if (af) af.addEventListener('click', function () {
+      ensureAudioSrc();
       var d = (audioEl.duration && isFinite(audioEl.duration)) ? audioEl.duration : AUDIO_FALLBACK_DUR;
       var t = Math.min(d, (audioEl.currentTime || 0) + 30);
       if (audioEl.readyState >= 1) { audioEl.currentTime = t; syncAudioUI(); } else { seekAudioAndPlay(t, ''); }
@@ -2032,6 +2072,7 @@ dialog.fig-spotlight::backdrop {
       showToast('Speed ' + r + '\u00d7');
     });
     if (audioScrub) audioScrub.addEventListener('input', function () {
+      ensureAudioSrc();
       var target = Number(audioScrub.value);
       if (audioEl.readyState >= 1) { audioEl.currentTime = target; syncAudioUI(); } else { seekAudioAndPlay(target, ''); }
     });
