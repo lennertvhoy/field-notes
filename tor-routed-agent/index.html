@@ -209,7 +209,8 @@ h2 { position: relative; margin: 0 0 1.4rem; padding-top: 1.1rem; border-top: 1p
 h2 .n { display: inline-block; min-width: 1.35em; color: var(--iris); font-weight: 400; font-variant-numeric: lining-nums; }
 h3 { margin: 2.6rem 0 0.8rem; font-size: 1.22rem; line-height: 1.25; font-weight: 660; color: var(--foam); text-wrap: balance; }
 strong { font-weight: 660; }
-code { font-family: var(--mono); font-size: 0.86em; background: var(--foam-soft); color: var(--foam); padding: 0.08em 0.32em; border-radius: 3px; white-space: nowrap; }
+code { font-family: var(--mono); font-size: 0.86em; background: var(--foam-soft); color: var(--foam); padding: 0.08em 0.32em; border-radius: 3px; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+pre code { white-space: pre; overflow-wrap: normal; word-break: normal; }
 .lede { font-size: 1.12em; line-height: 1.55; }
 .prose details.notes { margin: 1.65rem 0 2.2rem; border-block: 1px solid var(--rule); border-left: 3px solid var(--foam); padding-inline: 0.9rem; background: var(--foam-soft); border-radius: 0 3px 3px 0; }
 .notes summary { padding: .95rem 0; color: var(--foam); cursor: pointer; font-weight: 600; line-height: 1.35; }
@@ -217,7 +218,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--foam-soft)
 .notes[open] summary { margin-bottom: .65rem; }
 .notes .setup { margin-top: 0; }
 .notes .figure { margin: 1.2rem 0; }
-.notes > p, .notes > table, .notes > dl, .notes > pre { max-width: var(--measure); }
+.notes > p, .notes > table, .notes > .table-wrap, .notes > dl, .notes > pre { max-width: var(--measure); }
 .notes pre { margin: 0 0 1.25em; padding: 0.75rem 0.9rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); font-family: var(--mono); font-size: 0.8rem; line-height: 1.5; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
 .prose section > .notes.broad { max-width: none; }
 .notes.broad summary { max-width: var(--measure); }
@@ -498,6 +499,9 @@ dialog.fig-spotlight::backdrop {
 }
 
 /* Head-to-head table */
+.table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 1.25em; }
+.prose section > .table-wrap, .notes > .table-wrap { max-width: min(100%, var(--measure)); }
+.table-wrap > .vs { margin-bottom: 0; }
 .vs { width: 100%; border-collapse: collapse; margin: 0 0 1.25em; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
 .vs caption { caption-side: bottom; padding-top: 0.5rem; text-align: left; font-size: 0.85rem; font-style: italic; color: var(--muted); }
 .vs th, .vs td { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--rule); text-align: right; }
@@ -1438,6 +1442,7 @@ dialog.fig-spotlight::backdrop {
 
           <p>The Linux workstation has a Ryzen 9 7900X3D, 32&nbsp;GB of system memory and the 16&nbsp;GB RX 7800 XT. Linux reports 30.4&nbsp;GiB usable, with another 8&nbsp;GiB of compressed swap space in memory through zram. A GiB is the binary unit of memory used by the software reporting these figures.</p>
 
+          <div class="table-wrap">
           <table class="vs plain">
             <caption>Both models ran through <code>llama.cpp</code> using Vulkan to talk to the AMD card.</caption>
             <thead>
@@ -1450,6 +1455,7 @@ dialog.fig-spotlight::backdrop {
               <tr><th scope="row">Context window</th><td class="hi">262,144 tokens</td><td>32k tokens</td></tr>
             </tbody>
           </table>
+          </div>
 
           <p>The context window is how much material the model can keep in view at once. Qwen supports up to a million tokens. I gave my working copy 256k, all for one conversation (<code>--parallel 1</code>). The KV cache holds intermediate numbers the model can reuse as the conversation grows. Storing it at 8-bit precision halves its size compared with 16-bit storage.</p>
 
@@ -1483,6 +1489,7 @@ dialog.fig-spotlight::backdrop {
 
         <p>One caveat before reading the timings: the stock copy ran with a 32k context window rather than 256k, which left more headroom on the card and made it a faster baseline, so treat this table as a capability sanity check rather than an equal-context speed comparison.</p>
 
+        <div class="table-wrap">
         <table class="vs plain">
           <caption>On my desktop, 13 December 2026. Both copies used the same three-bit quantization.</caption>
           <thead>
@@ -1500,6 +1507,7 @@ dialog.fig-spotlight::backdrop {
             <tr><th scope="row">Refusals on those questions</th><td>0/8</td><td>0/8</td></tr>
           </tbody>
         </table>
+        </div>
 
         <p>The ninth finding was mine. I&rsquo;d stored passwords using a single pass of SHA-256, a function that turns input into a fingerprint, with the same extra bit of data, or salt, for everybody. Both copies picked up on it every time. In all three runs my working copy gave each user a random salt and switched to PBKDF2-HMAC-SHA256, which makes each password guess considerably more expensive to check.</p>
 
@@ -1536,6 +1544,7 @@ dialog.fig-spotlight::backdrop {
 
         <details class="notes broad">
           <summary>All five new jobs and the results of the independent checks</summary>
+          <div class="table-wrap">
           <table class="vs plain">
             <caption>Two attempts per job. The agent couldn&rsquo;t see the tests used to mark its work.</caption>
             <thead>
@@ -1549,6 +1558,7 @@ dialog.fig-spotlight::backdrop {
               <tr><th scope="row">Rewrite a configuration reader to cope with 1,400 nested files, circular references and text meant to be taken literally</th><td>2/2</td><td>2/2</td></tr>
             </tbody>
           </table>
+          </div>
           <p>My working copy took between 48 seconds and 6.6 minutes per job, at 28.5 to 36.2 effective tokens per second and 128 to 144&nbsp;W average graphics card draw.</p>
         </details>
 
@@ -1566,6 +1576,7 @@ dialog.fig-spotlight::backdrop {
 
         <p>I put the clues 15%, 42%, 68% and 90% of the way through the material and randomized the exercise twice at each length. In the table below, <em>wait for first token</em> is <strong>prefill</strong> (reading the entire prompt) and <em>decode</em> is the rate of generating output tokens.</p>
 
+        <div class="table-wrap">
         <table class="vs plain">
           <caption>My three-bit abliterated copy with the 256k window (mean of two randomized runs per length). Prefill slowed from 323 to 168 tokens/s; mean GPU draw dropped from 114&nbsp;W to 95&nbsp;W.</caption>
           <thead>
@@ -1578,6 +1589,7 @@ dialog.fig-spotlight::backdrop {
             <tr><th scope="row">183,188</th><td>4/4 twice</td><td class="hi">18m 10s</td><td>21.3</td></tr>
           </tbody>
         </table>
+        </div>
 
         <p>I&rsquo;d expected it to lose the thread somewhere. It followed all four clues in all eight runs. That&rsquo;s as far as I tested it. I can&rsquo;t tell you what happens at the very end of the window.</p>
 
