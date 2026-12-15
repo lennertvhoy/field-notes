@@ -1,0 +1,27 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.100 line:8% align:center
+Can an autonomous coding agent run
+completely on one consumer graphics card,
+
+00:00:04.100 --> 00:00:08.033 line:8% align:center
+with zero cloud APIs behind it?
+
+00:00:08.033 --> 00:00:13.400 line:8% align:center
+I wired the local model across a single
+narrow host bridge into a hardened Whonix
+
+00:00:13.400 --> 00:00:18.633 line:8% align:center
+privacy virtual machine so the agent
+never touches the main system.
+
+00:00:18.633 --> 00:00:24.300 line:8% align:center
+Every outbound request routes through
+three Tor relay hops, peeling one
+
+00:00:24.300 --> 00:00:27.100 line:8% align:center
+encryption layer at each node.
+Read the full field note with real
+
+00:00:27.100 --> 00:00:29.967 line:8% align:center
+benchmarks in the link below.

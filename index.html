@@ -49,6 +49,7 @@ main { max-width: 44rem; margin-inline: auto; padding: clamp(2.5rem, 9vw, 6rem) 
 .label { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; }
 h1 { margin: 0.6rem 0 0; font-size: clamp(2.2rem, 1.5rem + 3vw, 3.4rem); line-height: 1.05; letter-spacing: -0.02em; font-weight: 600; }
 .intro { margin: 1rem 0 0; color: var(--muted); max-width: 34rem; }
+.intro a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.18em; }
 ol { list-style: none; margin: 3rem 0 0; padding: 0; border-top: 3px solid var(--ink); }
 li { padding: 1.4rem 0 1.5rem; border-bottom: 1px solid var(--rule); }
 li a { color: inherit; text-decoration: none; display: block; }
@@ -501,7 +502,7 @@ footer a { color: inherit; text-decoration-color: var(--accent); text-underline-
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <!-- lvh-ecosystem-bar:start -->
-<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="guides">
+<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="field-notes">
   <div class="lvh-eco-inner">
     <div class="lvh-eco-left">
       <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="lennertvhoy.github.io Home">
@@ -509,10 +510,11 @@ footer a { color: inherit; text-decoration-color: var(--accent); text-underline-
         <span class="lvh-eco-home-full">lennertvhoy</span>
         <span class="lvh-eco-home-short">Home</span>
       </a>
-      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page">Guides</a>
+      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/field-notes/" aria-current="page">Field Notes</a>
     </div>
     <ul class="lvh-eco-links">
-      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page">Guides</a></li>
+      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a></li>
+      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/field-notes/" aria-current="page">Field Notes</a></li>
       <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs</a></li>
       <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/#tools">Tools</a></li>
     </ul>
@@ -524,9 +526,10 @@ footer a { color: inherit; text-decoration-color: var(--accent); text-underline-
           <a class="lvh-eco-panel-home" href="https://lennertvhoy.github.io/">Directory Home -&gt;</a>
         </div>
         <div class="lvh-eco-grid">
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &middot; NL &middot; FR</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/field-notes/" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Field Notes</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Measured local AI &amp; security experiments</span></a>
           <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-meta">Open Source</span></span><span class="lvh-eco-card-desc">Open-source templates, utilities &amp; StatePort</span></a>
+          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-meta">Local Tools</span></span><span class="lvh-eco-card-desc">Open-source templates, Linux utilities &amp; local tools</span></a>
         </div>
         <div class="lvh-eco-shortcuts">
           <span class="lvh-eco-shortcuts-label">Quick links:</span>
@@ -540,7 +543,7 @@ footer a { color: inherit; text-decoration-color: var(--accent); text-underline-
 <main id="main">
   <div class="label accent">Lennert Van Hoyweghen</div>
   <h1>Field notes</h1>
-  <p class="intro">Things I built or broke, written down while they were still fresh.</p>
+  <p class="intro">Measured experiments on local AI, security isolation, and where autonomous agents hold up or break. The empirical companion to <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a> and <a href="https://lennertvhoy.github.io/Lenny_Guides/">Lenny Guides</a>.</p>
 
   <ol>
     <li>
@@ -555,7 +558,7 @@ footer a { color: inherit; text-decoration-color: var(--accent); text-underline-
   <footer class="label muted">Static HTML &middot; Zero trackers &middot; Zero cookies &middot; <a href="https://lennertvhoy.github.io/">lennertvhoy.github.io</a></footer>
 </main>
 <!-- lvh-ecosystem-footer:start -->
-<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="guides">
+<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="field-notes">
   <div class="lvh-eco-footer-inner">
     <div class="lvh-eco-footer-head">
       <a class="lvh-eco-footer-brand" href="https://lennertvhoy.github.io/">Across lennertvhoy.github.io</a>
@@ -567,9 +570,10 @@ footer a { color: inherit; text-decoration-color: var(--accent); text-underline-
       </div>
     </div>
     <div class="lvh-eco-footer-grid">
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/Lenny_Guides/" aria-current="page"><span class="lvh-eco-ftitle">Guides <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
+      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/field-notes/" aria-current="page"><span class="lvh-eco-ftitle">Field Notes <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Measured local AI &amp; security experiments</span></a>
       <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-ftitle">Tools</span><span class="lvh-eco-fdesc">Open-source templates, utilities &amp; StatePort</span></a>
+      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-ftitle">Tools</span><span class="lvh-eco-fdesc">Open-source templates, Linux utilities &amp; local tools</span></a>
     </div>
   </div>
 </section>
