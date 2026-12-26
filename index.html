@@ -63,29 +63,38 @@
   --ink: #1e202b;
   --muted: #52535d;
   --rule: #d8d5cc;
-  --accent: #982344;
+  --accent: #922f50;
+  --heading: var(--ink);
+  --foam: #17636c;
+  --iris: #694494;
   --accent-soft: rgba(152,35,68,.09);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #171e2e;
-    --panel: #1e273a;
-    --ink: #f1eae5;
-    --muted: #c1c6d3;
-    --rule: #41495b;
-    --accent: #f0a9ba;
+    --paper: #191724;
+    --panel: #211f32;
+    --ink: #e0def4;
+    --muted: #bbb7d1;
+    --rule: #403d52;
+    --accent: #eba0ac;
+    --heading: #f1edfc;
+    --foam: #9ccfd8;
+    --iris: #c4a7e7;
     --accent-soft: rgba(240,169,186,.12);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #171e2e;
-  --panel: #1e273a;
-  --ink: #f1eae5;
-  --muted: #c1c6d3;
-  --rule: #41495b;
-  --accent: #f0a9ba;
+  --paper: #191724;
+  --panel: #211f32;
+  --ink: #e0def4;
+  --muted: #bbb7d1;
+  --rule: #403d52;
+  --accent: #eba0ac;
+  --heading: #f1edfc;
+  --foam: #9ccfd8;
+  --iris: #c4a7e7;
   --accent-soft: rgba(240,169,186,.12);
   color-scheme: dark;
 }
@@ -139,6 +148,17 @@ li p { margin: .85rem 0 1rem; max-width: 34rem; color: var(--ink); line-height: 
   h1 { font-size: 3.15rem; }
   .spot { margin-top: -.5rem; }
   li h2 { clear: right; }
+}
+
+@media screen {
+  ::selection { background: #524f67; color: #f1edfc; }
+  h1, h2 { color: var(--heading); }
+  .skip-link:hover { color: var(--paper); }
+  .number { color: var(--iris); }
+  .note-links a:not(:hover) { color: var(--foam); text-decoration-color: currentColor; }
+  .spot use[href="#sheet"] + path { --accent: var(--foam); }
+  .spot use[href="#fan"] { --accent: var(--foam); }
+  .spot path[fill="var(--accent)"][stroke="none"] { --accent: var(--iris); }
 }
 
 /* lvh-ecosystem-nav:start */
