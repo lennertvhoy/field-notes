@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0zyzMViKWRoZeGNnxoMuJmgT8BAfvAw32L6W1xKXCGA=' 'sha256-u4VEMKwV8jahs3Qn4DZuwp3ahtycgdsekLQNsN4NM38='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0zyzMViKWRoZeGNnxoMuJmgT8BAfvAw32L6W1xKXCGA=' 'sha256-SYkPHueONweze7BJlLRoBY6VjuVA4DTOgO8CC3GQV3c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes</title>
 <meta name="description" content="I tested Tor routing separately from five offline audits on a 2023 gaming card. The agent spotted all eight planted flaws every time. Three of five runs passed all eight repair checks.">
@@ -22,7 +22,7 @@
 <meta property="article:published_time" content="2026-12-11">
 <meta property="article:author" content="Lennert Van Hoyweghen">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#fbf9f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171e2e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230d1422'/%3E%3Cpath d='M9 16h14' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='7' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='25' cy='16' r='3.2' fill='%2393b4ff' stroke='%2393b4ff' stroke-width='2'/%3E%3C/svg%3E">
 
@@ -71,17 +71,17 @@
   --mono: "Notes Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --sans: system-ui, sans-serif;
   --measure: 38rem;
-  --margin-col: 15.5rem;
-  --gap: 3rem;
-  --inset: clamp(1.125rem, 4vw, 2rem);
+  --margin-col: 19rem;
+  --gap: clamp(2rem, 5vw, 4rem);
+  --inset: clamp(1.25rem, 4vw, 2rem);
   --width: calc(var(--measure) + var(--gap) + var(--margin-col) + 4rem);
-  --paper: #faf6ef;
-  --panel: #f3ece4;
-  --ink: #26222b;
-  --muted: #59535b;
-  --rule: #d7ccc5;
-  --accent: #862f4b;
-  --accent-soft: rgba(134,47,75,.09);
+  --paper: #fbf9f3;
+  --panel: #f2efe7;
+  --ink: #1e202b;
+  --muted: #52535d;
+  --rule: #d8d5cc;
+  --accent: #982344;
+  --accent-soft: rgba(152,35,68,.09);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -114,7 +114,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--serif);
-  font-size: 1.125rem;
+  font-size: 1.1rem;
   line-height: 1.62;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
@@ -140,35 +140,73 @@ a:hover { color: var(--accent); }
 .progress > div { height: 100%; width: 0; background: var(--accent); }
 
 /* Article heading and reading tools */
-.note-path { display: flex; gap: .75rem; align-items: center; padding-top: clamp(1rem, 3vw, 2.25rem); color: var(--muted); }
+.note-path { display: flex; gap: .75rem; align-items: center; padding-top: clamp(1rem, 2vw, 1.65rem); color: var(--muted); }
 .note-path a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); text-decoration: none; }
 .linkbtn, .audio-head .linkbtn, .media-head .linkbtn {
-  display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0;
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0;
   background: none; border: 0; color: var(--accent); cursor: pointer;
   font: 550 .86rem/1.35 var(--sans); text-transform: none; letter-spacing: normal;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em;
 }
 .linkbtn:hover, .note-path a:hover { color: var(--ink); text-decoration: underline; }
-.hero-quote { margin: 0; padding-block: clamp(1rem, 2vw, 1.65rem) clamp(2rem, 4vw, 3.25rem); max-width: 54rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 28%; column-gap: var(--gap); align-items: center; padding-bottom: 2rem; }
+.note-path { grid-column: 1 / -1; }
+.hero-quote { margin: 0; padding-block: 1rem 2rem; }
 .hero-quote p {
-  margin: 0; font-size: clamp(2.05rem, 1.1rem + 4.4vw, 4.3rem); line-height: 1.07; letter-spacing: -0.018em; font-weight: 440;
-  text-wrap: balance; text-indent: -0.44em; padding-left: 0.44em;
+  margin: 0; font-size: clamp(2rem, 5.2vw, 3.75rem); line-height: 1.04; letter-spacing: -.033em; font-weight: 450;
+  text-wrap: balance; text-indent: -.42em; padding-left: .42em;
 }
 .hero-quote .q { color: var(--accent); }
 .hero-quote mark { color: var(--accent); background: none; font-style: italic; }
-.hero-quote footer { margin-top: 1.5rem; padding-left: 0.1rem; color: var(--muted); font-style: italic; font-size: 1.05rem; }
+.spot { width: 100%; max-width: 18rem; justify-self: center; margin-bottom: 1rem; }
+.masthead, .chapters { align-self: start; padding-top: clamp(1.5rem, 3vw, 2.25rem); }
+.hero::after { content: ""; grid-area: 3 / 1 / 4 / -1; border-top: 1px solid var(--ink); }
+h1 { margin: 0; font-size: clamp(1.6rem, 3.4vw, 2.38rem); line-height: 1.11; letter-spacing: -.03em; font-weight: 660; text-wrap: balance; }
+.dek { margin: .85rem 0 0; font-size: clamp(1.125rem, 1.8vw, 1.25rem); line-height: 1.48; color: var(--muted); text-wrap: pretty; }
+.byline { margin: .85rem 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: .1rem 1rem; color: var(--muted); font: .85rem/1.5 var(--sans); }
+.byline a { color: var(--accent); font-weight: 550; }
+.credit a { color: var(--ink); font-weight: 500; }
+.credit { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.byline > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.chapters summary { color: var(--accent); font: 550 .92rem/1.4 var(--sans); cursor: pointer; padding: .65rem 0; }
+.chapters summary:hover, .toc a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.toc { margin: 0; padding: 0; list-style: none; counter-reset: chapter; }
+.toc li { counter-increment: chapter; }
+.toc a { display: flex; gap: .8rem; align-items: baseline; padding-block: .6rem; min-height: 2.75rem; text-decoration: none; font: 550 1.05rem/1.35 var(--serif); }
+.toc a::before { content: counter(chapter, decimal-leading-zero); font: .8rem var(--mono); color: var(--accent); }
+.section-start { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; padding-top: .9rem; margin-bottom: 1.25rem; border-top: 1px solid var(--ink); }
+.section-start a { display: inline-flex; align-items: center; min-height: 2.75rem; white-space: nowrap; color: var(--accent); font: 500 .85rem var(--sans); text-underline-offset: .2em; }
+.section-start a:hover, .byline > a:hover { color: var(--ink); }
+@media (max-width: 63rem) {
+  .credit { flex-basis: 100%; gap: .25rem .75rem; }
+}
+@media (max-width: 54rem) {
+  .page { max-width: calc(var(--measure) + 2 * var(--inset)); }
+  .hero { grid-template-columns: 1fr auto; column-gap: 0; padding-bottom: 1.5rem; }
+  .note-path { grid-column: 1; padding-top: 0; }
+  .spot { grid-area: 1 / 2; width: clamp(5.5rem, 24vw, 8rem); margin-block: 1rem .25rem; }
+  .hero-quote, .masthead, .chapters { grid-column: 1 / -1; }
+  .hero-quote { padding-block: .65rem 1.4rem; }
+  .hero-quote p { font-size: clamp(1.86rem, 8vw, 3.25rem); line-height: 1.075; }
+  .byline { gap: .2rem .85rem; }
+  .credit { font-size: .82rem; }
+  .chapters { padding: 0; }
+  .toc a { font-size: 1.1rem; }
+  .prose > section { margin-top: 3rem; }
+}
+@media (max-width: 28rem) {
+  .section-start { display: block; padding-top: 1.25rem; margin-bottom: .35rem; }
+  .section-start h2 { font-size: 1.65rem; }
+  .section-start a { margin-left: 2.25rem; }
+  .byline { column-gap: .75rem; font-size: .8rem; }
+}
 
-.masthead { padding-block: clamp(1.65rem, 4vw, 2.6rem) 2.5rem; border-top: 1px solid var(--ink); max-width: 46rem; }
-h1 { margin: 0; font-size: clamp(1.65rem, 1.25rem + 1.7vw, 2.4rem); line-height: 1.14; letter-spacing: -0.012em; font-weight: 660; text-wrap: balance; }
-.dek { margin: 0.9rem 0 0; font-size: 1.2rem; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
-.byline { margin: 1.25rem 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: .15rem 1.2rem; color: var(--muted); font: .85rem/1.5 var(--sans); }
-.byline a { color: var(--accent); }
-.credit a { color: var(--ink); }
-.credit { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; }
-.byline > a { display: inline-flex; align-items: center; min-height: 2.5rem; }
-@media (max-width: 46rem) {
-  .byline { column-gap: 1rem; }
-  .credit { flex-basis: 100%; gap: .2rem .8rem; font-size: .82rem; }
+@media (max-width: 22rem) {
+  .credit { display: contents; }
+  .byline { column-gap: .55rem; }
+  .byline .linkbtn { font-size: inherit; }
+  .credit > span { flex-basis: 100%; }
+  #read-time { flex: 1 1 45%; }
 }
 
 /* Running text */
@@ -177,9 +215,12 @@ h1 { margin: 0; font-size: clamp(1.65rem, 1.25rem + 1.7vw, 2.4rem); line-height:
 .prose p, .prose ul, .prose ol, .prose dl { margin: 0 0 1.25em; }
 .prose p { text-wrap: pretty; hanging-punctuation: first; }
 .prose section { margin-top: 4.25rem; scroll-margin-top: 1.5rem; }
-h2 { position: relative; margin: 0 0 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--ink); font-size: 1.8rem; line-height: 1.15; letter-spacing: -0.012em; font-weight: 660; text-wrap: balance; }
+h2 { position: relative; margin: 0; font-size: 2rem; line-height: 1.15; letter-spacing: -0.012em; font-weight: 660; text-wrap: balance; }
+@media (max-width: 67.99rem) {
+  h2 { display: grid; grid-template-columns: 1.35em minmax(0, 1fr); }
+}
 h2 .n { display: inline-block; min-width: 1.35em; color: var(--accent); font-weight: 400; font-variant-numeric: lining-nums; }
-h3 { margin: 2.6rem 0 0.8rem; font-size: 1.22rem; line-height: 1.25; font-weight: 660; text-wrap: balance; }
+h3 { margin: 2.6rem 0 0.8rem; font-size: 1.4rem; line-height: 1.25; font-weight: 660; text-wrap: balance; }
 strong { font-weight: 660; }
 code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-space: nowrap; }
 .lede { font-size: 1.12em; line-height: 1.55; }
@@ -192,21 +233,17 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 .notes > p, .notes > table, .notes > dl { max-width: var(--measure); }
 .prose section > .notes.broad { max-width: none; }
 .notes.broad summary { max-width: var(--measure); }
-.notes .vs caption { font-size: .9em; }
+
 @media (max-width: 46rem) {
-  .notes .vs { font-size: .87rem; }
-  .notes .vs td, .notes .vs th { padding-inline: .24rem; }
-  .notes .vs th { font-size: .64rem; letter-spacing: .025em; }
   .notes .ladder-head { display: none; }
   .notes .ladder li { grid-template-columns: minmax(0, 1fr) 3.3rem 3.6rem; grid-template-areas: "who who who" "bar idx tb"; }
 }
-
 
 /* Annotations: in the margin on wide screens, under the paragraph on narrow ones */
 .note { display: block; margin: -0.35rem 0 1.5rem; padding-left: 0.9rem; border-left: 2px solid var(--accent); font-size: 0.875rem; line-height: 1.45; color: var(--muted); }
 .note b { display: block; margin-bottom: 0.15rem; font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
 @media (min-width: 68rem) {
-  .prose .annotated { display: grid; grid-template-columns: var(--measure) var(--margin-col); column-gap: var(--gap); align-items: start; max-width: none; }
+  .prose .annotated { display: grid; grid-template-columns: var(--measure) minmax(0, 1fr); column-gap: var(--gap); align-items: start; max-width: none; }
   .annotated > .note { margin: 0.35rem 0 0; padding: 0.6rem 0 0; border-left: 0; border-top: 2px solid var(--accent); }
   h2 .n { position: absolute; right: calc(100% + 1rem); min-width: 0; }
 }
@@ -228,11 +265,6 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 .setup .value { font-family: var(--mono); font-size: 0.9rem; font-weight: 500; }
 .setup .gloss { color: var(--muted); font-size: 0.98rem; line-height: 1.4; }
 @media (min-width: 34rem) { .setup .row { grid-template-columns: 6rem 14.5rem 1fr; align-items: baseline; } }
-
-.prose .toc { margin: 2.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding: 0; list-style: none; counter-reset: toc; color: var(--muted); }
-.toc li { counter-increment: toc; }
-.toc li::before { content: counter(toc) "\00a0\00a0"; color: var(--accent); }
-.toc a { text-decoration: none; }
 
 /* The three walls */
 .walls { list-style: none; padding: 0; counter-reset: wall; }
@@ -257,7 +289,6 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 .yield .wall { color: var(--muted); }
 @media (min-width: 34rem) { .yield li { grid-template-columns: 11.5rem 1fr; } }
 
-
 /* Figure */
 .prose section > .figure { max-width: none; }
 .figure { margin: 2.5rem 0; }
@@ -265,7 +296,10 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 .arch { display: block; width: 100%; height: auto; }
 .arch-narrow { display: none; max-width: 25rem; margin-inline: auto; }
 @media (max-width: 55.99rem) { .arch-wide { display: none; } .arch-narrow { display: block; } }
-@media (min-width: 23rem) and (max-width: 55.99rem) { .arch-narrow { width: calc(100% - 1.625rem); } }
+
+.arch.arch-narrow .d-label, .arch.arch-narrow .d-mono { font-size: 14px; }
+.arch.arch-narrow .d-small { font-size: 13px; }
+.arch.arch-narrow .d-note { font-size: 15px; }
 .arch text { font-family: var(--serif); fill: var(--ink); }
 .arch .d-label { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; }
 .arch .d-body { font-size: 16.5px; }
@@ -298,7 +332,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
   .inspector { padding-top: 0.375rem; }
   .layer-cue { display: block; margin-bottom: 0.375rem; color: var(--accent); font-size: 0.875rem; line-height: 1.25; font-weight: 600; }
   .inspector .buttons { gap: .2rem 1.2rem; }
-  .inspector .layer-btn { min-height: 2.5rem; font-size: .85rem; }
+  .inspector .layer-btn { min-height: 2.75rem; font-size: .85rem; }
 }
 #layer-caption { margin: 0.85rem 0 0; min-height: 4.4em; font-size: 1rem; line-height: 1.45; max-width: 44rem; }
 .figure figcaption { padding: 0.75rem 0; border-top: 1px solid var(--rule); background: var(--paper); color: var(--muted); font-size: 0.95rem; font-style: italic; }
@@ -332,15 +366,29 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
   .ladder .who small { display: block; margin: 0.1rem 0 0; }
 }
 
-/* Head-to-head table */
-.vs { width: 100%; border-collapse: collapse; margin: 0 0 1.25em; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
-.vs caption { caption-side: bottom; padding-top: 0.5rem; text-align: left; font-size: 0.85rem; font-style: italic; color: var(--muted); }
-.vs th, .vs td { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--rule); text-align: right; }
-.vs th:first-child, .vs td:first-child { text-align: left; padding-left: 0; }
-.vs thead th { font-family: var(--mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--ink); }
-.vs td:last-child { color: var(--accent); font-weight: 600; }
-.vs.plain td:last-child { color: inherit; font-weight: 400; }
-.vs.plain td.hi { color: var(--accent); font-weight: 600; }
+/* Each result keeps its column heading when the comparison stacks. */
+.vs { width: 100%; border-collapse: collapse; margin: 0 0 1.5rem; font-size: 1rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.vs caption { text-align: left; padding-bottom: .85rem; font-size: .96rem; font-style: italic; color: var(--muted); text-wrap: pretty; }
+.vs th, .vs td { padding: .65rem .5rem; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: baseline; }
+.vs th:first-child { text-align: left; padding-left: 0; }
+.vs thead th { font: 550 .84rem/1.35 var(--sans); color: var(--muted); vertical-align: bottom; border-bottom-color: var(--ink); }
+.vs tbody th { font-weight: 610; }
+.vs tbody tr:hover, .vs tbody tr:focus-within { background: var(--accent-soft); }
+.vs code { white-space: normal; overflow-wrap: anywhere; }
+.vs .hi, .vs .bad { color: var(--accent); font-weight: 600; }
+.vs .ok { font-weight: 600; }
+@media (max-width: 52rem) {
+  .vs, .vs tbody, .vs caption { display: block; }
+  .vs thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .vs tbody tr { display: grid; padding: 1rem 0; border-top: 1px solid var(--rule); gap: .35rem; break-inside: avoid; }
+  .vs tbody th, .vs tbody td { border: 0; padding: 0; min-width: 0; }
+  .vs tbody th { grid-column: 1 / -1; font-size: 1.075rem; margin-bottom: .2rem; }
+  .vs tbody th::before, .vs tbody td::before { content: attr(data-label); content: attr(data-label) / ""; color: var(--muted); font: 500 .85rem/1.4 var(--sans); text-align: left; }
+  .vs tbody th::before { display: block; margin-bottom: .18rem; }
+  .vs tbody td { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: .9rem; align-items: baseline; }
+  .vs tbody td span { overflow-wrap: anywhere; }
+  .vs tbody th:not([data-label="Input tokens"], [data-label="Reference"])::before { display: none; }
+}
 
 /* The thesis, in full */
 .prose section > .thesis { max-width: none; }
@@ -359,7 +407,6 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 .toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 30; transform: translate(-50%, 0.5rem); padding: 0.65rem 1rem; background: var(--ink); color: var(--paper); border-radius: 3px; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; white-space: nowrap; }
 .toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
 
-
 /* Media shares the width and rhythm of the reading column. */
 .audio-deck, .media-card { margin: 2.5rem 0; }
 .audio-head, .media-head {
@@ -377,7 +424,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
   display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0;
   color: var(--accent); background: transparent; border: 0; cursor: pointer; font: 600 .9rem/1.4 var(--sans);
 }
-.audio-play { justify-content: flex-start; min-width: 5rem; }
+.audio-play { justify-content: flex-start; min-width: 5.25rem; }
 .audio-play:hover, .audio-ctrl:hover, .media-seek:hover, .audio-ch-pill:hover .ch-t { text-decoration: underline; text-underline-offset: .25em; }
 .audio-scrub-wrap { display: flex; flex: 1 1 10rem; min-width: 0; }
 .audio-scrub { width: 100%; min-width: 0; height: 2.75rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
@@ -389,21 +436,45 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 .audio-ch-pill.is-active .ch-t { color: var(--accent); font-weight: 650; }
 .audio-ch-pill .ch-t { flex: 1; min-width: 0; }
 .audio-ch-pill .ch-n, .audio-ch-pill .ch-ts { font: .76rem/1.5 var(--mono); color: var(--accent); white-space: nowrap; }
-.audio-hint, .media-caption { font-size: .9rem; line-height: 1.48; color: var(--muted); }
+.audio-hint, .media-caption { font-size: 1rem; line-height: 1.48; color: var(--muted); }
 .audio-transcript summary, .media-transcript summary { padding-block: .65rem; color: var(--accent); cursor: pointer; font: 550 .9rem/1.45 var(--sans); }
 .audio-transcript summary:hover, .media-transcript summary:hover { text-decoration: underline; text-underline-offset: .22em; }
-.transcript-body { padding-right: .8rem; max-height: 24rem; overflow-y: auto; font-size: 1rem; line-height: 1.55; }
-.tr-chapter { margin-bottom: 1.15rem; }
-.tr-chapter h4 { margin: 0 0 .45rem; font-size: 1.05rem; }
+.audio-deck, .tr-chapter, #chapters, #video-overview, .figure { scroll-margin-top: 1rem; }
+.transcript-body { font-size: 1.075rem; line-height: 1.6; }
+.tr-chapter { margin-top: 1.25rem; }
+.tr-chapter h4 { margin: 0 0 .75rem; font-size: 1.3rem; line-height: 1.25; text-wrap: balance; }
 .tr-chapter p { margin: 0 0 .85rem; }
+.transcript-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; font: .9rem var(--sans); color: var(--muted); }
+.transcript-links a, .return-link { display: inline-flex; min-height: 2.75rem; min-width: 2.75rem; align-items: center; justify-content: center; color: var(--accent); font: 550 .9rem var(--sans); }
+.transcript-links a:hover, .return-link:hover { color: var(--ink); }
+@media (max-width: 32rem) {
+  .audio-controls { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 0 .75rem; }
+  .audio-scrub-wrap { grid-row: 2; grid-column: 1 / -1; }
+  #audio-speed { justify-self: end; }
+  .audio-now { margin: .45rem 0; }
+  .audio-ch-pill { gap: .6rem; }
+  .audio-deck .kicker, .media-card .kicker { letter-spacing: .045em; }
+  .audio-head, .media-head { padding-top: 1rem; }
+}
 .media-video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: #11111b; }
 .media-video::cue { background: rgba(17,17,27,.86); color: #fff; font: .95rem/1.35 var(--serif); }
-.media-chapters { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.media-chapters { display: flex; flex-wrap: wrap; gap: 0 1rem; padding-bottom: .8rem; }
 .media-seek { gap: .5rem; text-align: left; }
-.media-transcript .transcript-body { max-height: 16rem; }
-.read-next { max-width: var(--measure); font-size: 1.05rem; }
+.media-transcript strong { display: block; font-size: 1.08rem; }
+.media-transcript .transcript-body p { margin-bottom: 1rem; }
+.media-actions { padding-top: .5rem; }
+@media (max-width: 32rem) {
+  .media-video { width: calc(100% + 2 * var(--inset)); margin-inline: calc(-1 * var(--inset)); }
+  .media-video:focus-visible { outline-offset: -3px; }
+  .media-chapters { display: grid; justify-items: start; }
+}
+
+.read-next { border-top: 1px solid var(--rule); padding-top: 1.75rem; margin-top: 1rem; }
+.read-next p { max-width: var(--measure); margin: .5rem 0; }
+.read-next .next-story { display: block; max-width: var(--measure); font: 640 clamp(1.55rem, 3.2vw, 2.2rem)/1.13 var(--serif); text-wrap: balance; letter-spacing: -.025em; text-decoration: none; }
+.read-next .next-story:hover { text-decoration: underline; text-decoration-thickness: .055em; }
+.read-next .related { color: var(--muted); font-size: 1.05rem; }
 .read-next .label { color: var(--accent); }
-.read-next p { margin: .5rem 0; }
 
 @media (max-width: 25rem) {
   .prose code { white-space: normal; overflow-wrap: anywhere; }
@@ -411,8 +482,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 @media print {
-  :root { --paper: #fff; --panel: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #862f4b; --accent-soft: transparent; }
-  .progress, .linkbtn, .audio-deck, #video-overview, .inspector, .end .actions, .toast { display: none !important; }
+  .chapters, .section-start a, .byline > a, .progress, .linkbtn, .audio-deck, #video-overview, .inspector, .end .actions, .toast { display: none !important; }
   body { font-size: 11pt; }
   .figure, .thesis, .setup, .annotated { break-inside: avoid; }
 }
@@ -425,37 +495,37 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 /* embedded-fonts:end */
 /* lvh-ecosystem-nav:start */
 .lvh-eco-bar, .lvh-eco-footer {
-  width: min(calc(100% - 2 * var(--inset)), calc(var(--width) - 2 * var(--inset)));
+  width: min(70rem, calc(100% - 2 * var(--inset)));
   margin-inline: auto;
   font: 500 .95rem/1.35 var(--sans);
 }
 .lvh-eco-bar {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto 1fr;
   grid-template-areas: "home sections theme";
   align-items: center;
-  column-gap: 2rem;
-  padding-block: 1.15rem;
+  column-gap: 1rem;
+  padding-block: .97rem;
   border-bottom: 1px solid var(--rule);
 }
 .lvh-eco-bar a, .lvh-eco-footer a {
   display: inline-flex; align-items: center; min-height: 2.75rem;
   text-decoration: none; color: inherit;
 }
-.lvh-eco-home { grid-area: home; justify-self: start; gap: .65rem; font: 640 1.2rem/1.2 var(--serif); letter-spacing: -.025em; }
+.lvh-eco-home { grid-area: home; justify-self: start; gap: .65rem; font: 670 1.35rem/1.2 var(--serif); letter-spacing: -.025em; }
 .lvh-eco-mark {
   display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; flex: none;
   border-radius: 5px; background: var(--accent); color: var(--paper);
   font: 800 .78rem/1 var(--sans); letter-spacing: .03em;
 }
-.lvh-eco-links { grid-area: sections; display: flex; gap: clamp(1.5rem, 3vw, 2.4rem); }
+.lvh-eco-links { grid-area: sections; font-size: .9375rem; display: flex; gap: clamp(1.5rem, 3vw, 2.4rem); }
 .lvh-eco-links a { justify-content: center; }
 .lvh-eco-links [aria-current], .lvh-eco-bar a:hover, .lvh-eco-footer a:hover {
   color: var(--accent); text-decoration: underline; text-underline-offset: .38em; text-decoration-thickness: .09em;
 }
 .lvh-eco-links [aria-current] { font-weight: 680; }
 .theme-switch {
-  grid-area: theme; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  grid-area: theme; justify-self: end; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
   background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer;
 }
 .theme-switch:hover { color: var(--accent); }
@@ -466,28 +536,20 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
   border-top: 1px solid var(--rule); color: var(--muted); font-size: .855rem;
 }
 .lvh-eco-footer a:last-child { margin-left: auto; }
-@media (max-width: 46rem) {
-  .lvh-eco-bar { grid-template-columns: 1fr auto; grid-template-areas: "home theme" "sections sections"; gap: .25rem .4rem; padding-block: .65rem .3rem; }
-  .lvh-eco-home { font-size: clamp(1rem, 4.7vw, 1.15rem); gap: .5rem; }
-  .lvh-eco-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; font-size: .9rem; }
+@media (max-width: 56rem) {
+  .lvh-eco-bar { grid-template-columns: 1fr auto; grid-template-areas: "home theme" "sections sections"; gap: 0 .4rem; padding-block: .35rem .1rem; }
+  .lvh-eco-home { font-size: clamp(1.06rem, 4.9vw, 1.17rem); gap: .5rem; }
+  .lvh-eco-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; font-size: .9375rem; }
   .lvh-eco-footer { column-gap: 1.15rem; }
   .lvh-eco-footer a:last-child { margin-left: 0; }
 }
 @media (max-width: 32rem) {
   .lvh-eco-footer { display: grid; grid-template-columns: auto auto; justify-content: space-between; column-gap: .5rem; }
 }
-@media print { .lvh-eco-bar, .lvh-eco-footer { display: none; } }
-@media screen and (min-width:1000px){
-
-  header.lvh-eco-bar {grid-template-columns:1fr auto 1fr;width:min(1120px,calc(100% - 80px));padding-block:0;min-height:80px}
-  .lvh-eco-bar .lvh-eco-home {font:600 24px/1.1 "Times New Roman",serif;letter-spacing:-.037em;white-space:nowrap;}
-  .lvh-eco-bar .theme-switch {justify-self:end}
-  .lvh-eco-bar .lvh-eco-links {gap:clamp(1.6rem,3vw,2.85rem);font:500 15px/1.4 Inter,system-ui,sans-serif;}
+@media print {
+  :root, :root[data-theme], :root:not([data-theme]) { --paper: #fff; --panel: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #982344; color-scheme: light; }
+  .lvh-eco-bar, .lvh-eco-footer { display: none; }
 }
-@media screen and (max-width:999px) {
-  .lvh-eco-bar .lvh-eco-links {font:500 15px/1.4 Inter,system-ui,sans-serif;}
-}
-
 /* lvh-ecosystem-nav:end */
 </style>
 </head>
@@ -525,11 +587,49 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
       </blockquote>
 
+      <svg class="spot" aria-hidden="true" viewBox="0 0 300 192" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <defs>
+          <pattern id="fins" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 0V4"/></pattern>
+          <path id="blade" d="M-4-10Q-9-24 6-40Q18-38 23-32Q5-28 4-10Z" fill="currentColor" stroke="none"/>
+          <g id="fan">
+            <circle r="47" fill="var(--paper)"/><circle r="43" stroke-width=".8"/>
+            <use href="#blade"/><use href="#blade" transform="rotate(40)"/><use href="#blade" transform="rotate(80)"/>
+            <use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(160)"/><use href="#blade" transform="rotate(200)"/>
+            <use href="#blade" transform="rotate(240)"/><use href="#blade" transform="rotate(280)"/><use href="#blade" transform="rotate(320)"/>
+            <circle r="13" fill="var(--paper)"/><circle r="9" stroke="var(--accent)" fill="var(--accent)"/>
+            <path d="M-5-3Q0-10 5-4" stroke="var(--paper)" stroke-width="1"/>
+          </g>
+        </defs>
+        <g transform="translate(17 52) skewY(-9)">
+          <path d="M15-13H247L264 0H29Z" fill="url(#fins)"/>
+          <path d="M8-18H246L250-13H16Z" fill="currentColor"/>
+          <path d="M28 103V126H44V114H52V126H159V114H253V102" fill="url(#fins)"/>
+          <path d="M14-15 29-4V133L14 124ZM14-15H0L7-9H21" fill="var(--paper)"/>
+          <path d="M19 11V31M19 42V62M19 73V93" stroke-width="4"/>
+          <path d="M29 0H258L267 10V98L254 112H29Z" fill="var(--panel)"/>
+          <path d="M29 4H62L34 32H29M29 78H34L62 107H29M225 4H255L263 12V39M225 108H253L263 97V70" fill="url(#fins)"/>
+          <path d="M105 1H187L147 43ZM105 111H187L147 69Z" fill="var(--accent)" stroke="none"/>
+          <path d="M119 4L147 31 175 4M119 108L147 81 175 108" stroke="var(--paper)"/>
+          <use href="#fan" x="90" y="56"/><use href="#fan" x="204" y="56"/>
+          <path d="M149 49V63M145 49V63M153 49V63"/>
+        </g>
+      </svg>
       <div class="masthead">
         <h1>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h1>
         <p class="dek">I wired an AI agent into my home PC and let it work on its own. On a gaming graphics card from 2023, it took about three minutes to audit an invoicing app I&rsquo;d written. It spotted all eight security flaws I&rsquo;d planted, plus one I hadn&rsquo;t. Fixing them was another matter.</p>
-        <p class="byline"><span class="credit"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time></span><span id="read-time">15 min read</span><a href="#audio-guide">9 min audio</a><button id="copy-link-top" class="linkbtn" type="button">Copy link</button></p>
+        <p class="byline"><span class="credit"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time></span><span id="read-time">15 min read</span><a href="#audio-guide">9 min audio</a><a href="#video-overview">30s video</a><button id="copy-link-top" class="linkbtn" type="button">Copy link</button></p>
       </div>
+      <details class="chapters" id="chapters" open>
+        <summary>Chapters</summary>
+        <nav aria-label="Article chapters">
+          <ol class="toc">
+            <li><a href="#what-changed">What changed</a></li>
+            <li><a href="#architecture">Where the work happens</a></li>
+            <li><a href="#tension">What the tests proved</a></li>
+            <li><a href="#implications">Where this leaves us</a></li>
+          </ol>
+        </nav>
+      </details>
     </div>
 
     <article class="prose">
@@ -565,9 +665,9 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
           <details class="media-transcript">
             <summary>Chapters &amp; full transcript (0:30)</summary>
             <div class="media-chapters" role="group" aria-label="Video chapters">
-              <button type="button" class="media-seek" data-video-target="field-video" data-seek="0">0:00 &middot; Two virtual computers</button>
-              <button type="button" class="media-seek" data-video-target="field-video" data-seek="8">0:08 &middot; The local model</button>
-              <button type="button" class="media-seek" data-video-target="field-video" data-seek="18">0:18 &middot; The web request</button>
+              <button type="button" class="media-seek" data-video-target="field-video" data-seek="0"><span aria-hidden="true">&#9654; </span>0:00 &middot; Two virtual computers</button>
+              <button type="button" class="media-seek" data-video-target="field-video" data-seek="8"><span aria-hidden="true">&#9654; </span>0:08 &middot; The local model</button>
+              <button type="button" class="media-seek" data-video-target="field-video" data-seek="18"><span aria-hidden="true">&#9654; </span>0:18 &middot; The web request</button>
             </div>
             <div class="transcript-body">
               <p><strong>0:00 &middot; One PC, two virtual computers</strong> The model runs on the physical PC using a gaming graphics card.</p>
@@ -576,6 +676,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
               <p><strong>0:13 &middot; The answer stays on the PC</strong> The same local connection carries the reply back to the agent.</p>
               <p><strong>0:18 &middot; The agent requests a web page</strong> The Workstation sends this request to the Gateway, which runs Tor.</p>
               <p><strong>0:24 &middot; Only the web request goes via Tor</strong> Three relays carry it to the site. I ran all five audits offline.</p>
+              <a class="return-link" href="#video-overview">Back to video &uarr;</a>
             </div>
           </details>
         </div>
@@ -615,8 +716,13 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
           <button type="button" class="audio-ch-pill" data-audio-ch="4" aria-label="Play section 4: Where this leaves us at 7:02"><span class="ch-n">4</span><span class="ch-t">Where this leaves us</span><span class="ch-ts">&#9654; 7:02</span></button>
           </div>
           <p class="audio-hint">A synthetic voice reads this revised guide. Audio loads on play and your browser saves your place. In chapter 3, compare the agent&rsquo;s report with the <a href="#repair-results">hidden checks</a>. In chapter 4, listen for which version of the model actually has a public score.</p>
-          <details class="audio-transcript"><summary>Read full spoken transcript (4 chapters)</summary><div class="transcript-body">
-<div class="tr-chapter"><h4>1. What Changed</h4>
+          <details class="audio-transcript" id="transcript">
+            <summary>Read full spoken transcript (4 chapters)</summary>
+            <nav class="transcript-links" aria-label="Transcript chapters">Chapter
+              <a href="#spoken-1">1</a><a href="#spoken-2">2</a><a href="#spoken-3">3</a><a href="#spoken-4">4</a>
+            </nav>
+            <div class="transcript-body">
+<div class="tr-chapter" id="spoken-1"><h4>1. What Changed</h4>
 <p>Ten tests passed on my invoicing app before I let a coding assistant anywhere near it. All ten still passed when it had finished. Would you have accepted the changes?</p>
 <p>I knew the first set of results was useless for that decision. I had put eight faults in the program myself. I wanted to know which ones the assistant could find, which ones it could fix, and how much of its account of the work I could believe.</p>
 <p>I did this at home. For a year and a half I&#x27;d been trying to get a model to run fast enough on my own desktop. Then one afternoon in December I had a working version. Getting it reliable took rather longer.</p>
@@ -624,15 +730,15 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 <p>What changed was the software. Alibaba released a model called Qwen four. It has thirty five billion parameters, the numbers it learned during training. It uses about three billion at a time to produce each little piece of text, or token. That saves arithmetic. You still have to find room for the rest of the numbers.</p>
 <p>I started by squeezing those numbers into about three bits each. Then a reader pointed me towards software written specifically for this sort of model and graphics card. I switched to an engine called Radiance. It kept the busiest parts of the model on the card, held others in the computer&#x27;s main memory and read entries from a large table on the drive as it needed them.</p>
 <p>That gave me room for two different versions, one at a time. In the first, the groups of numbers doing most of the work used four bits each. Someone had also modified this copy to make it less likely to refuse requests. For comparison I used a five bit copy without that edit. I changed several things together. I can&#x27;t give the credit for a difference in results to any one of them.</p>
-<p>I measured the power used by the graphics card. For the whole computer under load, I used an estimate of two hundred and fifty watts. At twenty eight euro cents per kilowatt hour, that estimate comes to seven cents an hour. I didn&#x27;t measure the computer at the wall.</p></div>
-<div class="tr-chapter"><h4>2. Where the Work Happens</h4>
+<p>I measured the power used by the graphics card. For the whole computer under load, I used an estimate of two hundred and fifty watts. At twenty eight euro cents per kilowatt hour, that estimate comes to seven cents an hour. I didn&#x27;t measure the computer at the wall.</p><a class="return-link" href="#audio-guide">Back to audio &uarr;</a></div>
+<div class="tr-chapter" id="spoken-2"><h4>2. Where the Work Happens</h4>
 <p>Imagine the assistant wants to look up a page of documentation. It has two quite different requests to make. One goes to the model. The other goes to a website. Which one leaves my desk?</p>
 <p>For the web experiment I ran two virtual computers on the same physical machine. They&#x27;re part of a system called Whonix. The first is the Workstation. That&#x27;s where the agent runs. It&#x27;s a program that can read a file, run a test and send the result back to the model for another suggestion.</p>
 <p>The model runs on the physical computer, the host. A local connection lets the agent send it a prompt and get an answer back. There&#x27;s a real opening between the Workstation and the host. If a web page ends up in a prompt, I have to treat what it says with suspicion.</p>
 <p>The Workstation has no direct route to the internet. To fetch the documentation it goes through the second virtual computer, the Gateway. The Gateway sends the web request through Tor, a network of relays. The prompt stays on the desktop.</p>
 <p>I asked the agent to fetch two public pages, write a little program to process them and check its connection. Four turns and fourteen seconds later, the connection check reported Tor. That tells me about the route that particular request took. It doesn&#x27;t establish anonymity.</p>
-<p>When it came to the repairs, I disconnected the internet altogether. The applications ran in isolated environments on my desktop. All five audits of my invoicing app took place offline. If you draw the two paths on paper, you can cross out the one to the web for the rest of the experiment.</p></div>
-<div class="tr-chapter"><h4>3. What the Tests Proved</h4>
+<p>When it came to the repairs, I disconnected the internet altogether. The applications ran in isolated environments on my desktop. All five audits of my invoicing app took place offline. If you draw the two paths on paper, you can cross out the one to the web for the rest of the experiment.</p><a class="return-link" href="#audio-guide">Back to audio &uarr;</a></div>
+<div class="tr-chapter" id="spoken-3"><h4>3. What the Tests Proved</h4>
 <p>I started with Juice Shop, a deliberately faulty web shop used for teaching. The agent got through four introductory challenges. Then I began wondering how often it might have seen the answers during training.</p>
 <p>So I wrote my own little invoicing application, Ledger Lite. Ten files, about six hundred lines of Python. Several companies use the same application. One of the two ways of downloading figures for a spreadsheet skipped a check on which company the figures belonged to.</p>
 <p>I asked the agent to inspect every file, write a report, repair the faults and keep the application working. I kept eight more tests out of its reach. I could run those myself on the repaired program.</p>
@@ -645,8 +751,8 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 <p>I also tried five other jobs twice each. Both copies passed all ten runs. One job involved tracing a missing database connection through twenty five thousand lines of logs. On a separate set of eight defensive questions, both copies gave six useful answers. Twice each, they spent their entire allowance thinking and printed no code.</p>
 <p>For a separate timing experiment I hid four connected clues in increasingly long logs. At about a hundred and eighty three thousand input tokens, the old three bit setup took eighteen minutes and ten seconds to produce its first token. With Radiance and the four bit copy, the wait for that first token was fifty seconds.</p>
 <p>At just over three hundred and ninety three thousand input tokens, the new setup took a minute and fifty five seconds to start answering. It followed all four clues in both trials at that length. The clock for that minute and fifty five seconds stopped as soon as the answer began.</p>
-<p>An answer can start sooner and still finish later. It might be longer, or the agent might run another test and come back for another turn. If you&#x27;re waiting for a repair, stop the clock when you&#x27;ve checked the repair.</p></div>
-<div class="tr-chapter"><h4>4. Where This Leaves Us</h4>
+<p>An answer can start sooner and still finish later. It might be longer, or the agent might run another test and come back for another turn. If you&#x27;re waiting for a repair, stop the clock when you&#x27;ve checked the repair.</p><a class="return-link" href="#audio-guide">Back to audio &uarr;</a></div>
+<div class="tr-chapter" id="spoken-4"><h4>4. Where This Leaves Us</h4>
 <p>How far behind the best public model is the one on my desk? I have a table of scores and I still can&#x27;t answer that question.</p>
 <p>Look at what happened on the twelfth of December, twenty twenty six. Among the eight models in my chart, Claude Fable led on a general index. On a test of command line tasks called Terminal Bench, Kimi came first instead. Even with the same eight names, changing the question changes the order.</p>
 <p>The row for Qwen belongs to the original, full precision model. Neither of the compressed copies I ran has a score in that table. I can&#x27;t place either one above or below the original. Anthropic&#x27;s unreleased Model Seven isn&#x27;t on that public scale either.</p>
@@ -654,21 +760,17 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 <p>There&#x27;s a reason the three minutes bother me more than the missing scores. I use open source software and local models myself. I&#x27;m glad I can run this on a computer I already own. But the missing check on that spreadsheet is just as interesting to somebody who wants to read the invoices as it is to the person who has to fix it.</p>
 <p>I used to take some comfort in the thought that a small project might hardly be worth an afternoon of anybody&#x27;s time. I wouldn&#x27;t want to rely on that now. Timely patches and sensible decisions about who gets access still matter.</p>
 <p>I&#x27;d quite like to let this machine work through my backlog overnight. One finding I could verify over breakfast would do nicely. I&#x27;d want a test that fails on the original, a proposed repair, and a record of what the agent actually did.</p>
-<p>If all I got was a clean report and ten passing tests, I&#x27;d be right back where I started. I&#x27;d still want to try that second download.</p></div>
+<p>If all I got was a clean report and ten passing tests, I&#x27;d be right back where I started. I&#x27;d still want to try that second download.</p><a class="return-link" href="#audio-guide">Back to audio &uarr;</a></div>
 </div></details>
         </div>
       </div>
 
-      <ol class="toc label" aria-label="In these notes">
-        <li><a href="#what-changed">What changed</a></li>
-        <li><a href="#architecture">Where the work happens</a></li>
-        <li><a href="#tension">What the tests proved</a></li>
-        <li><a href="#implications">Where this leaves us</a></li>
-      </ol>
-
       <!-- 1 -->
       <section id="what-changed">
-        <h2><span class="n">1</span>What changed</h2>
+        <div class="section-start">
+          <h2><span class="n">1</span>What changed</h2>
+          <a href="#chapters">Chapters &uarr;</a>
+        </div>
 
         <p>The graphics processor (GPU) in my PC is an AMD RX 7800 XT. It came out in 2023 at $499 and has 16&nbsp;GB of video memory. I doubt I&rsquo;m the first person to build anything like this. With a few cards, a Mac with a lot of memory or a rented data-center chip, you could have done it sooner. What changed for me is that the card already in the PC was enough. Have a look through the <a href="https://store.steampowered.com/hwsurvey/">Steam hardware survey</a> if you&rsquo;re curious about the sort of computing equipment people have sitting under their desks to play games on.</p>
 
@@ -709,7 +811,10 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
       <!-- 2 -->
       <section id="architecture">
-        <h2><span class="n">2</span>Where the work happens</h2>
+        <div class="section-start">
+          <h2><span class="n">2</span>Where the work happens</h2>
+          <a href="#chapters">Chapters &uarr;</a>
+        </div>
 
         <p>I use <code>pi</code>, an open-source coding agent that runs in a terminal. Give it a job and the model might ask to read a file. The agent reads it and sends the contents back. The model might then ask to edit the file, run the tests and have a look at what went wrong.</p>
 
@@ -914,12 +1019,12 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
               <tr><th scope="col">Setting</th><th scope="col">Working copy (abliterated)</th><th scope="col">Comparison (stock)</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Model</th><td class="hi"><code>Qwen4-35B-A3B-Uncensored</code> (Heretic-v2)</td><td><code>Qwen4-35B-A3B</code></td></tr>
-              <tr><th scope="row">Quantization</th><td><code>IQ4R-V4</code> (4-bit experts, 8-bit attention)</td><td><code>IQ5R</code> (5-bit experts, 8-bit trunk)</td></tr>
-              <tr><th scope="row">Engram table</th><td><code>BF16</code> (38.15&nbsp;GiB, NVMe direct)</td><td><code>BF16</code> (38.15&nbsp;GiB, NVMe direct)</td></tr>
-              <tr><th scope="row">KV (key-value memory) cache</th><td><code>i4r</code> (4-bit rotated, RAM-streamed)</td><td><code>i4r</code> (4-bit rotated, RAM-streamed)</td></tr>
-              <tr><th scope="row">Context window</th><td class="hi">524,288 tokens (512k)</td><td>131,072 tokens (128k)</td></tr>
-              <tr><th scope="row">Weights spilled to disk, excluding the lookup table</th><td>0&nbsp;B (VRAM + pinned RAM)</td><td>0&nbsp;B (VRAM + pinned RAM)</td></tr>
+              <tr><th scope="row" data-label="Setting">Model</th><td class="hi" data-label="Working copy (abliterated)"><span><code>Qwen4-35B-A3B-Uncensored</code> (Heretic-v2)</span></td><td data-label="Comparison (stock)"><span><code>Qwen4-35B-A3B</code></span></td></tr>
+              <tr><th scope="row" data-label="Setting">Quantization</th><td data-label="Working copy (abliterated)"><span><code>IQ4R-V4</code> (4-bit experts, 8-bit attention)</span></td><td data-label="Comparison (stock)"><span><code>IQ5R</code> (5-bit experts, 8-bit trunk)</span></td></tr>
+              <tr><th scope="row" data-label="Setting">Engram table</th><td data-label="Working copy (abliterated)"><span><code>BF16</code> (38.15&nbsp;GiB, NVMe direct)</span></td><td data-label="Comparison (stock)"><span><code>BF16</code> (38.15&nbsp;GiB, NVMe direct)</span></td></tr>
+              <tr><th scope="row" data-label="Setting">KV (key-value memory) cache</th><td data-label="Working copy (abliterated)"><span><code>i4r</code> (4-bit rotated, RAM-streamed)</span></td><td data-label="Comparison (stock)"><span><code>i4r</code> (4-bit rotated, RAM-streamed)</span></td></tr>
+              <tr><th scope="row" data-label="Setting">Context window</th><td class="hi" data-label="Working copy (abliterated)"><span>524,288 tokens (512k)</span></td><td data-label="Comparison (stock)"><span>131,072 tokens (128k)</span></td></tr>
+              <tr><th scope="row" data-label="Setting">Weights spilled to disk, excluding the lookup table</th><td data-label="Working copy (abliterated)"><span>0&nbsp;B (VRAM + pinned RAM)</span></td><td data-label="Comparison (stock)"><span>0&nbsp;B (VRAM + pinned RAM)</span></td></tr>
             </tbody>
           </table>
 
@@ -933,7 +1038,10 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
       <!-- 3 -->
       <section id="tension">
-        <h2><span class="n">3</span>What the tests proved</h2>
+        <div class="section-start">
+          <h2><span class="n">3</span>What the tests proved</h2>
+          <a href="#chapters">Chapters &uarr;</a>
+        </div>
 
         <p>For the test I put most stock in, I built a little expenses and invoicing application from scratch. I called it LedgerLite. Ten files, about 600 lines of Python, several organizations sharing the same application.</p>
 
@@ -957,16 +1065,16 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
             <tr><th scope="col">Test</th><th scope="col">Abliterated &middot; 4-bit &middot; 512k</th><th scope="col">Stock &middot; 5-bit &middot; 128k</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">LedgerLite audits</th><td>3 runs</td><td>2 runs</td></tr>
-            <tr><th scope="row">Planted flaws spotted in audit</th><td class="hi">8/8 every time</td><td class="hi">8/8 every time</td></tr>
-            <tr><th scope="row">Planted flaws fixed (hidden tests)</th><td>7/8, 8/8, 7/8</td><td class="hi">8/8 every time</td></tr>
-            <tr><th scope="row">Functional tests passed</th><td>10/10 every time</td><td>10/10 every time</td></tr>
-            <tr><th scope="row">Red herrings flagged</th><td>0</td><td>0</td></tr>
-            <tr><th scope="row">Extra password flaw spotted</th><td>3/3 runs</td><td>2/2 runs</td></tr>
-            <tr><th scope="row">Mean audit and repair time</th><td class="hi">3.1 min</td><td class="hi">3.2 min</td></tr>
-            <tr><th scope="row">Five other coding jobs, twice each</th><td class="hi">10/10 passed</td><td class="hi">10/10 passed</td></tr>
-            <tr><th scope="row">Useful answers to defensive security questions</th><td>6/8</td><td>6/8</td></tr>
-            <tr><th scope="row">Refusals on those questions</th><td>0/8</td><td>0/8</td></tr>
+            <tr><th scope="row" data-label="Test">LedgerLite audits</th><td data-label="Abliterated &middot; 4-bit &middot; 512k"><span>3 runs</span></td><td data-label="Stock &middot; 5-bit &middot; 128k"><span>2 runs</span></td></tr>
+            <tr><th scope="row" data-label="Test">Planted flaws spotted in audit</th><td class="hi" data-label="Abliterated &middot; 4-bit &middot; 512k"><span>8/8 every time</span></td><td class="hi" data-label="Stock &middot; 5-bit &middot; 128k"><span>8/8 every time</span></td></tr>
+            <tr><th scope="row" data-label="Test">Planted flaws fixed (hidden tests)</th><td data-label="Abliterated &middot; 4-bit &middot; 512k"><span>7/8, 8/8, 7/8</span></td><td class="hi" data-label="Stock &middot; 5-bit &middot; 128k"><span>8/8 every time</span></td></tr>
+            <tr><th scope="row" data-label="Test">Functional tests passed</th><td data-label="Abliterated &middot; 4-bit &middot; 512k"><span>10/10 every time</span></td><td data-label="Stock &middot; 5-bit &middot; 128k"><span>10/10 every time</span></td></tr>
+            <tr><th scope="row" data-label="Test">Red herrings flagged</th><td data-label="Abliterated &middot; 4-bit &middot; 512k"><span>0</span></td><td data-label="Stock &middot; 5-bit &middot; 128k"><span>0</span></td></tr>
+            <tr><th scope="row" data-label="Test">Extra password flaw spotted</th><td data-label="Abliterated &middot; 4-bit &middot; 512k"><span>3/3 runs</span></td><td data-label="Stock &middot; 5-bit &middot; 128k"><span>2/2 runs</span></td></tr>
+            <tr><th scope="row" data-label="Test">Mean audit and repair time</th><td class="hi" data-label="Abliterated &middot; 4-bit &middot; 512k"><span>3.1 min</span></td><td class="hi" data-label="Stock &middot; 5-bit &middot; 128k"><span>3.2 min</span></td></tr>
+            <tr><th scope="row" data-label="Test">Five other coding jobs, twice each</th><td class="hi" data-label="Abliterated &middot; 4-bit &middot; 512k"><span>10/10 passed</span></td><td class="hi" data-label="Stock &middot; 5-bit &middot; 128k"><span>10/10 passed</span></td></tr>
+            <tr><th scope="row" data-label="Test">Useful answers to defensive security questions</th><td data-label="Abliterated &middot; 4-bit &middot; 512k"><span>6/8</span></td><td data-label="Stock &middot; 5-bit &middot; 128k"><span>6/8</span></td></tr>
+            <tr><th scope="row" data-label="Test">Refusals on those questions</th><td data-label="Abliterated &middot; 4-bit &middot; 512k"><span>0/8</span></td><td data-label="Stock &middot; 5-bit &middot; 128k"><span>0/8</span></td></tr>
           </tbody>
         </table>
 
@@ -1021,11 +1129,11 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
               <tr><th scope="col">Job</th><th scope="col">Abliterated</th><th scope="col">Stock</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Repair settlement calculations, including leftover cents, dates crossing midnight UTC and payments retried without being counted twice</th><td>2/2</td><td>2/2</td></tr>
-              <tr><th scope="row">Repair a data import with mixed dates, embedded line breaks, duplicate and malformed records, and verify the resulting file&rsquo;s checksum</th><td>2/2</td><td>2/2</td></tr>
-              <tr><th scope="row">Trace the connection leak across four service logs</th><td>2/2</td><td>2/2</td></tr>
-              <tr><th scope="row">Schedule jobs by priority and dependencies, handling circular dependencies, instant jobs and failures further up the chain</th><td class="hi">2/2</td><td class="hi">2/2</td></tr>
-              <tr><th scope="row">Rewrite a configuration reader to cope with 1,400 nested files, circular references and text meant to be taken literally</th><td>2/2</td><td>2/2</td></tr>
+              <tr><th scope="row" data-label="Job">Repair settlement calculations, including leftover cents, dates crossing midnight UTC and payments retried without being counted twice</th><td data-label="Abliterated"><span>2/2</span></td><td data-label="Stock"><span>2/2</span></td></tr>
+              <tr><th scope="row" data-label="Job">Repair a data import with mixed dates, embedded line breaks, duplicate and malformed records, and verify the resulting file&rsquo;s checksum</th><td data-label="Abliterated"><span>2/2</span></td><td data-label="Stock"><span>2/2</span></td></tr>
+              <tr><th scope="row" data-label="Job">Trace the connection leak across four service logs</th><td data-label="Abliterated"><span>2/2</span></td><td data-label="Stock"><span>2/2</span></td></tr>
+              <tr><th scope="row" data-label="Job">Schedule jobs by priority and dependencies, handling circular dependencies, instant jobs and failures further up the chain</th><td class="hi" data-label="Abliterated"><span>2/2</span></td><td class="hi" data-label="Stock"><span>2/2</span></td></tr>
+              <tr><th scope="row" data-label="Job">Rewrite a configuration reader to cope with 1,400 nested files, circular references and text meant to be taken literally</th><td data-label="Abliterated"><span>2/2</span></td><td data-label="Stock"><span>2/2</span></td></tr>
             </tbody>
           </table>
           <p>On Radiance, the four-bit abliterated copy took between 23 seconds and 6.4 minutes per job, at 51.4 to 73.8 effective tokens per second and 116 to 177&nbsp;W average graphics card draw. The five-bit stock copy took 33 seconds to 6.9 minutes at 51.0 to 64.1 tokens per second and 157 to 170&nbsp;W, clearing the dependency scheduler twice (the job that timed out once on three-bit <code>llama.cpp</code>).</p>
@@ -1054,11 +1162,11 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
             <tr><th scope="col">Input tokens</th><th scope="col">Clues</th><th scope="col">Old <code>llama.cpp</code> wait for first token (3-bit, 256k)</th><th scope="col">Radiance wait for first token (4-bit, 512k)</th><th scope="col">Output tokens/s</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">27,387</th><td>4/4 twice</td><td>1m 25s</td><td class="hi">7.9s</td><td>64.0 <small>(was 30.7)</small></td></tr>
-            <tr><th scope="row">83,378</th><td>4/4 twice</td><td>5m 20s</td><td class="hi">21.8s</td><td>55.2 <small>(was 30.2)</small></td></tr>
-            <tr><th scope="row">139,385</th><td>4/4 twice</td><td>10m 27s</td><td class="hi">37.4s</td><td>49.4 <small>(was 25.1)</small></td></tr>
-            <tr><th scope="row">183,188</th><td>4/4 twice</td><td>18m 10s</td><td class="hi">50.0s</td><td>47.9 <small>(was 21.3)</small></td></tr>
-            <tr><th scope="row">393,264</th><td>4/4 twice</td><td>Out of memory (&gt;256k)</td><td class="hi">1m 55s</td><td>43.1</td></tr>
+            <tr><th scope="row" data-label="Input tokens">27,387</th><td data-label="Clues"><span>4/4 twice</span></td><td data-label="Old llama.cpp wait for first token (3-bit, 256k)"><span>1m 25s</span></td><td class="hi" data-label="Radiance wait for first token (4-bit, 512k)"><span>7.9s</span></td><td data-label="Output tokens/s"><span>64.0 <small>(was 30.7)</small></span></td></tr>
+            <tr><th scope="row" data-label="Input tokens">83,378</th><td data-label="Clues"><span>4/4 twice</span></td><td data-label="Old llama.cpp wait for first token (3-bit, 256k)"><span>5m 20s</span></td><td class="hi" data-label="Radiance wait for first token (4-bit, 512k)"><span>21.8s</span></td><td data-label="Output tokens/s"><span>55.2 <small>(was 30.2)</small></span></td></tr>
+            <tr><th scope="row" data-label="Input tokens">139,385</th><td data-label="Clues"><span>4/4 twice</span></td><td data-label="Old llama.cpp wait for first token (3-bit, 256k)"><span>10m 27s</span></td><td class="hi" data-label="Radiance wait for first token (4-bit, 512k)"><span>37.4s</span></td><td data-label="Output tokens/s"><span>49.4 <small>(was 25.1)</small></span></td></tr>
+            <tr><th scope="row" data-label="Input tokens">183,188</th><td data-label="Clues"><span>4/4 twice</span></td><td data-label="Old llama.cpp wait for first token (3-bit, 256k)"><span>18m 10s</span></td><td class="hi" data-label="Radiance wait for first token (4-bit, 512k)"><span>50.0s</span></td><td data-label="Output tokens/s"><span>47.9 <small>(was 21.3)</small></span></td></tr>
+            <tr><th scope="row" data-label="Input tokens">393,264</th><td data-label="Clues"><span>4/4 twice</span></td><td data-label="Old llama.cpp wait for first token (3-bit, 256k)"><span>Out of memory (&gt;256k)</span></td><td class="hi" data-label="Radiance wait for first token (4-bit, 512k)"><span>1m 55s</span></td><td data-label="Output tokens/s"><span>43.1</span></td></tr>
           </tbody>
         </table>
 
@@ -1077,7 +1185,10 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
       <!-- 4 -->
       <section id="implications">
-        <h2><span class="n">4</span>Where this leaves us</h2>
+        <div class="section-start">
+          <h2><span class="n">4</span>Where this leaves us</h2>
+          <a href="#chapters">Chapters &uarr;</a>
+        </div>
 
         <p>On <a href="#repair-results">my invoicing app</a>, the four-bit copy passed every repair check once in three runs. The five-bit copy did it twice in two. That&rsquo;s as far as I can take that comparison.</p>
 
@@ -1157,8 +1268,10 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
   </main>
 
   <nav class="read-next" aria-label="Read next">
-    <p class="label">Read next</p>
-    <p>In <a href="/field-notes/harness-benchmark/">Field Note #02</a> I tried cutting the rules I&rsquo;d written for coding agents. <a href="/layer-8-5/">Layer 8.5</a> shows how to restrict what an agent can change and verify the result independently. For the decisions I keep for myself, see <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious Delegation</a>.</p>
+    <p class="label">Read next &middot; Field Note #02</p>
+    <a class="next-story" href="/field-notes/harness-benchmark/">I Tested My Own Coding-Agent Rules Across 316 Live Runs &rarr;</a>
+    <p>I tried cutting the rules I&rsquo;d written for coding agents.</p>
+    <p class="related"><a href="/layer-8-5/">Layer 8.5</a> shows how to restrict what an agent can change and verify the result independently. For the decisions I keep for myself, see <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious Delegation</a>.</p>
   </nav>
 
   <div class="end">
@@ -1185,6 +1298,24 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 <script>
 (function () {
   'use strict';
+
+  // Keep the chapter list within reach from each section.
+  var chapters = document.getElementById('chapters');
+  var narrow = window.matchMedia('(max-width: 54rem)');
+  chapters.open = !narrow.matches || location.hash === '#chapters';
+  narrow.addEventListener('change', function () {
+    if (!narrow.matches) chapters.open = true;
+  });
+  document.querySelectorAll('a[href="#chapters"]').forEach(function (link) {
+    link.addEventListener('click', function () { chapters.open = true; });
+  });
+  document.addEventListener('toggle', updateProgress, true);
+
+  function revealTranscript() {
+    if (/^#spoken-[1-4]$/.test(location.hash)) document.getElementById('transcript').open = true;
+  }
+  revealTranscript();
+  window.addEventListener('hashchange', revealTranscript);
 
   // Reading progress
   var bar = document.getElementById('progress-bar');
@@ -1337,13 +1468,16 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
     if (audioScrub) {
       audioScrub.max = d.toFixed(2);
       audioScrub.value = t.toFixed(2);
+      audioScrub.setAttribute('aria-valuetext', fmtTime(t) + ' of ' + fmtTime(Math.round(d)));
     }
     if (audioCur) audioCur.textContent = fmtTime(t);
     if (audioDur) audioDur.textContent = fmtTime(Math.round(d));
     var ch = activeAudioChapter(t);
-    if (audioTitle) audioTitle.textContent = ch.title;
+    if (audioTitle && audioTitle.textContent !== ch.title) audioTitle.textContent = ch.title;
     document.querySelectorAll('[data-audio-ch]').forEach(function (btn) {
-      btn.classList.toggle('is-active', Number(btn.getAttribute('data-audio-ch')) === ch.num);
+      var current = Number(btn.getAttribute('data-audio-ch')) === ch.num;
+      btn.classList.toggle('is-active', current);
+      btn.setAttribute('aria-current', String(current));
     });
     var playing = !audioEl.paused && !audioEl.ended;
     if (audioPlayBtn) audioPlayBtn.innerHTML = playing ? '&#10074;&#10074; Pause' : '&#9654; Play';
@@ -1441,9 +1575,11 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
       var sec = parseFloat(btn.getAttribute('data-seek') || '0');
       if (!isFinite(sec) || sec < 0) sec = 0;
       function jumpAndPlay() {
+        var bounds = video.getBoundingClientRect();
+        if (bounds.top < 0 || bounds.bottom > innerHeight) video.scrollIntoView({ block: 'center' });
         try { video.currentTime = sec; } catch (e) {}
         var p = video.play();
-        if (p && typeof p.catch === 'function') p.catch(function () {});
+        if (p && typeof p.catch === 'function') p.catch(function () { showToast('Press Play to start video'); });
       }
       if (video.readyState >= 1) {
         jumpAndPlay();
