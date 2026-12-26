@@ -107,20 +107,25 @@ h1 em { font-weight: 400; color: var(--accent); }
 .intro { max-width: 35rem; margin: 1.05rem 0 0; font-size: clamp(1.16rem, 2.4vw, 1.45rem); line-height: 1.42; text-wrap: pretty; }
 ol { list-style: none; margin: clamp(2.25rem, 5vw, 3.75rem) 0 0; padding: 0; border-top: 1px solid var(--ink); }
 li + li { border-top: 1px solid var(--rule); }
-li a { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 1.25rem; align-items: baseline; padding-block: 2rem 2.25rem; text-decoration: none; }
+li > a { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: 1.25rem; align-items: baseline; padding-block: 2rem 2.25rem; text-decoration: none; }
 .number { grid-row: 1 / span 3; color: var(--accent); font: italic 2.75rem/1 var(--serif); letter-spacing: -.05em; }
 h2 { margin: 0; max-width: 38rem; font-size: clamp(1.5rem, 3.6vw, 2.1rem); line-height: 1.14; letter-spacing: -.025em; font-weight: 640; text-wrap: balance; }
 li p { margin: .65rem 0 .95rem; max-width: 37rem; color: var(--muted); line-height: 1.5; text-wrap: pretty; }
 .meta { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; color: var(--muted); font: .8rem/1.5 var(--sans); }
 .meta span { white-space: nowrap; }
+li:first-child > a { padding-bottom: .35rem; }
+.note-links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin: 0 0 1.35rem 6.75rem; font: 550 .92rem/1.45 var(--sans); }
+.note-links a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); }
+@media (max-width: 38rem) { .note-links { margin-left: 2.85rem; } }
+@media (max-width: 23rem) { .note-links { margin-left: 0; } }
 .more { border-top: 1px solid var(--rule); padding-top: 1.5rem; margin: 0; max-width: 100%; color: var(--muted); font-size: 1rem; text-wrap: pretty; }
 @media (max-width: 38rem) {
-  li a { grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: .6rem; padding-block: 1.6rem; }
+  li > a { grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: .6rem; padding-block: 1.6rem; }
   .number { font-size: 1.8rem; }
   .meta { gap: .2rem .8rem; }
 }
 @media (max-width: 23rem) {
-  li a { display: block; }
+  li > a { display: block; }
   .number { display: block; margin-bottom: .45rem; font-size: 1.5rem; }
 }
 
@@ -222,16 +227,20 @@ li p { margin: .65rem 0 .95rem; max-width: 37rem; color: var(--muted); line-heig
       <a href="harness-benchmark/">
         <span class="number">02</span>
         <h2>I Tested My Own Coding-Agent Rules Across 316 Live Runs</h2>
-        <p>Fifteen runs failed the same hidden check on a quiz. When I went looking for the rule in my instructions, I couldn&rsquo;t find it either.</p>
-        <div class="meta"><time datetime="2026-12">December 2026</time><span>11 min read</span><span>9 min audio</span></div>
+        <p>Fifteen runs failed the same hidden check on a quiz. Was there a bug in the code or a rule missing from my instructions?</p>
+        <div class="meta"><time datetime="2026-12">December 2026</time><span>13 min read</span><span>9 min audio</span></div>
       </a>
+      <div class="note-links">
+        <a href="/harness-benchmark/" lang="nl" hreflang="nl">Nederlandse samenvatting</a>
+        <a href="harness-benchmark/#worktree-test">Try two sets of instructions on one bug</a>
+      </div>
     </li>
     <li>
       <a href="tor-routed-agent/">
         <span class="number">01</span>
         <h2>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h2>
         <p>On a gaming card from 2023, an agent spotted all eight flaws I&rsquo;d planted in an invoicing app. All ten of my usual tests passed before it touched a thing.</p>
-        <div class="meta"><time datetime="2026-12">December 2026</time><span>15 min read</span><span>16 min audio</span></div>
+        <div class="meta"><time datetime="2026-12">December 2026</time><span>15 min read</span><span>9 min audio</span></div>
       </a>
     </li>
   </ol>

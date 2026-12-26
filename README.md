@@ -13,7 +13,7 @@ without an account. Each includes a chaptered recording and a transcript.
   follows an agent running on a 2023 gaming graphics card. I tested web
   routing through Tor separately from five offline audits of my invoicing
   app. The agent spotted all eight planted flaws every time. Three repairs
-  passed all eight hidden checks. [Listen to the 16-minute companion](tor-routed-agent/tor-routed-agent-audio.mp3).
+  passed all eight hidden checks. [Listen to the 9-minute companion](tor-routed-agent/tor-routed-agent-audio-v2.mp3).
 
 Styles, scripts, figures and fonts are embedded in each page. Audio and video
 are separate files. The pages load no third-party resources and use no

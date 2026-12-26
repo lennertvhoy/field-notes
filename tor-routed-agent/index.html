@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0zyzMViKWRoZeGNnxoMuJmgT8BAfvAw32L6W1xKXCGA=' 'sha256-gM9PBZbyssXDXhWi5HrVA2UJ2V8abtjnLri/TVL75V8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0zyzMViKWRoZeGNnxoMuJmgT8BAfvAw32L6W1xKXCGA=' 'sha256-u4VEMKwV8jahs3Qn4DZuwp3ahtycgdsekLQNsN4NM38='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes</title>
 <meta name="description" content="I tested Tor routing separately from five offline audits on a 2023 gaming card. The agent spotted all eight planted flaws every time. Three of five runs passed all eight repair checks.">
@@ -305,6 +305,8 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 .figure figcaption .label { font-style: normal; color: var(--ink); margin-right: 0.5rem; }
 
 /* The scale of ability (figure 2) */
+#figure-2, #repair-results { scroll-margin-top: 1.25rem; }
+#figure-2 > .note { margin-top: 0; }
 .ladder { list-style: none; margin: 0; padding: 0; }
 .ladder-head { display: none; }
 .ladder li { display: grid; grid-template-columns: minmax(0, 1fr) 3.3rem 3.6rem; grid-template-areas: "who who who" "bar idx tb"; align-items: center; column-gap: 0.7rem; row-gap: 0.15rem; padding-block: 0.6rem; border-top: 1px solid var(--rule); }
@@ -526,11 +528,13 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
       <div class="masthead">
         <h1>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h1>
         <p class="dek">I wired an AI agent into my home PC and let it work on its own. On a gaming graphics card from 2023, it took about three minutes to audit an invoicing app I&rsquo;d written. It spotted all eight security flaws I&rsquo;d planted, plus one I hadn&rsquo;t. Fixing them was another matter.</p>
-        <p class="byline"><span class="credit"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time></span><span id="read-time">15 min read</span><a href="#audio-guide">16 min audio</a><button id="copy-link-top" class="linkbtn" type="button">Copy link</button></p>
+        <p class="byline"><span class="credit"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time></span><span id="read-time">15 min read</span><a href="#audio-guide">9 min audio</a><button id="copy-link-top" class="linkbtn" type="button">Copy link</button></p>
       </div>
     </div>
 
     <article class="prose">
+
+      <p>Would you accept the repair? Compare the report with the <a href="#repair-results">five offline repairs</a>, then <a href="/layer-8-5/#lab-card">review a proposed change in a simulation</a>. Choose &ldquo;Search matches only&rdquo; and decide which files you can say the agent read. You only need a browser.</p>
 
       <p class="lede">I&rsquo;ve used AI agents daily since the early AutoGPT days in 2023, when you could spend good money watching one go round in circles. For almost two years I&rsquo;ve wanted a model I could run at home that could drive an agent at a speed I could live with. I spent about a year and a half trying on this same desktop. It always seemed just out of reach.</p>
 
@@ -546,29 +550,32 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
       <div id="video-overview" class="media-card" role="region" aria-labelledby="video-overview-heading">
         <div class="media-head">
-          <span id="video-overview-heading" class="label kicker">30-Second Visual Overview &middot; 0:30</span>
-          <a class="linkbtn" href="media/teaser-veo-v1.mp4" download>Download MP4 &middot; 3.9 MiB</a>
+          <span id="video-overview-heading" class="label kicker">Two paths on one PC &middot; Silent &middot; 0:30</span>
+          <a class="linkbtn" href="media/two-paths.mp4" download>Download MP4 &middot; 4.9 MiB</a>
         </div>
         <div class="media-body">
-          <video id="field-video" class="media-video" controls preload="none" playsinline width="1280" height="720" poster="media/teaser-veo-poster-v1.jpg" aria-describedby="field-video-caption">
-            <source src="media/teaser-veo-v1.mp4" type="video/mp4">
-            <track kind="captions" srclang="en" label="English" src="media/teaser-veo-v1.vtt" default>
+          <video id="field-video" class="media-video" controls preload="none" playsinline width="1280" height="720" poster="media/two-paths.jpg" aria-describedby="field-video-caption">
+            <source src="media/two-paths.mp4" type="video/mp4">
+            <track kind="captions" srclang="en" label="English" src="media/two-paths.vtt">
           </video>
           <div class="media-actions">
             <a class="media-jump" href="#what-changed">Jump to the hardware &rarr;</a>
           </div>
-          <p id="field-video-caption" class="media-caption">The clip describes one virtual machine. In fact, Whonix splits the job between two virtual computers. One runs the agent and the other routes its web traffic through Tor. The model runs on the host PC and answers the agent over a <a href="#figure-1">local connection</a>. Video loads on play.</p>
+          <p id="field-video-caption" class="media-caption">Whonix runs two virtual computers on one physical PC. The agent talks to the model on that PC over a <a href="#figure-1">local connection</a>. Only its web request goes through the Gateway and Tor. The video loads on play and contains all the text on screen.</p>
           <details class="media-transcript">
             <summary>Chapters &amp; full transcript (0:30)</summary>
             <div class="media-chapters" role="group" aria-label="Video chapters">
-              <button type="button" class="media-seek" data-video-target="field-video" data-seek="0">0:00 &middot; Consumer GPU question</button>
-              <button type="button" class="media-seek" data-video-target="field-video" data-seek="8.033">0:08 &middot; Host bridge &amp; Whonix isolation</button>
-              <button type="button" class="media-seek" data-video-target="field-video" data-seek="18.633">0:19 &middot; Three Tor relays &amp; benchmarks</button>
+              <button type="button" class="media-seek" data-video-target="field-video" data-seek="0">0:00 &middot; Two virtual computers</button>
+              <button type="button" class="media-seek" data-video-target="field-video" data-seek="8">0:08 &middot; The local model</button>
+              <button type="button" class="media-seek" data-video-target="field-video" data-seek="18">0:18 &middot; The web request</button>
             </div>
             <div class="transcript-body">
-              <p><strong>0:00</strong> Can an autonomous coding agent run completely on one consumer graphics card, with zero cloud APIs behind it?</p>
-              <p><strong>0:08</strong> I wired the local model across a single narrow host bridge into a hardened Whonix privacy virtual machine so the agent never touches the main system.</p>
-              <p><strong>0:19</strong> Every outbound request routes through three Tor relay hops, peeling one encryption layer at each node. Read the full field note with real benchmarks in the link below.</p>
+              <p><strong>0:00 &middot; One PC, two virtual computers</strong> The model runs on the physical PC using a gaming graphics card.</p>
+              <p><strong>0:04 &middot; Whonix splits the work</strong> The Workstation runs the agent. The Gateway handles web traffic.</p>
+              <p><strong>0:08 &middot; The agent asks the model</strong> The Workstation sends a prompt to the model on the host PC.</p>
+              <p><strong>0:13 &middot; The answer stays on the PC</strong> The same local connection carries the reply back to the agent.</p>
+              <p><strong>0:18 &middot; The agent requests a web page</strong> The Workstation sends this request to the Gateway, which runs Tor.</p>
+              <p><strong>0:24 &middot; Only the web request goes via Tor</strong> Three relays carry it to the site. I ran all five audits offline.</p>
             </div>
           </details>
         </div>
@@ -576,11 +583,11 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
       <div id="audio-guide" class="audio-deck" role="region" aria-label="Spoken audio companion">
         <div class="audio-head">
-          <span class="label kicker">Spoken Audio Companion &middot; 15:47</span>
-          <a class="linkbtn" href="tor-routed-agent-audio.mp3" download>Download MP3 (10.8 MiB)</a>
+          <span class="label kicker">Spoken Audio Companion &middot; 8:54</span>
+          <a class="linkbtn" href="tor-routed-agent-audio-v2.mp3" download>Download MP3 (6.1 MiB)</a>
         </div>
         <div class="audio-body">
-          <audio id="field-audio" preload="none" src="tor-routed-agent-audio.mp3"></audio>
+          <audio id="field-audio" preload="none" src="tor-routed-agent-audio-v2.mp3"></audio>
           <div id="audio-resume" class="audio-resume" role="region" aria-label="Resume audio playback">
             <span id="audio-resume-text">Resume listening where you left off?</span>
             <div class="audio-resume-actions">
@@ -590,25 +597,65 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
           </div>
           <div class="audio-now">
             <div id="audio-now-title" class="audio-now-title">1. What Changed</div>
-            <div class="audio-times"><span id="audio-cur">0:00</span> / <span id="audio-dur">15:47</span></div>
+            <div class="audio-times"><span id="audio-cur">0:00</span> / <span id="audio-dur">8:54</span></div>
           </div>
           <div class="audio-controls">
             <button id="audio-play" class="audio-play" type="button" aria-label="Play audio companion">&#9654; Play</button>
             <button id="audio-back" class="audio-ctrl" type="button" aria-label="Skip back 15 seconds">&minus;15s</button>
             <button id="audio-fwd" class="audio-ctrl" type="button" aria-label="Skip forward 30 seconds">+30s</button>
             <div class="audio-scrub-wrap">
-              <input id="audio-scrub" class="audio-scrub" type="range" min="0" max="946.81" step="0.5" value="0" aria-label="Audio timeline position">
+              <input id="audio-scrub" class="audio-scrub" type="range" min="0" max="533.93" step="0.5" value="0" aria-label="Audio timeline position">
             </div>
             <button id="audio-speed" class="audio-ctrl" type="button" aria-label="Change playback speed">1&times;</button>
           </div>
           <div class="audio-chapters" role="group" aria-label="Audio chapters">
           <button type="button" class="audio-ch-pill" data-audio-ch="1" aria-label="Play section 1: What changed at 0:00"><span class="ch-n">1</span><span class="ch-t">What changed</span><span class="ch-ts">&#9654; 0:00</span></button>
-          <button type="button" class="audio-ch-pill" data-audio-ch="2" aria-label="Play section 2: Where the work happens at 3:12"><span class="ch-n">2</span><span class="ch-t">Where the work happens</span><span class="ch-ts">&#9654; 3:12</span></button>
-          <button type="button" class="audio-ch-pill" data-audio-ch="3" aria-label="Play section 3: What the tests proved at 7:07"><span class="ch-n">3</span><span class="ch-t">What the tests proved</span><span class="ch-ts">&#9654; 7:07</span></button>
-          <button type="button" class="audio-ch-pill" data-audio-ch="4" aria-label="Play section 4: Where this leaves us at 12:09"><span class="ch-n">4</span><span class="ch-t">Where this leaves us</span><span class="ch-ts">&#9654; 12:09</span></button>
+          <button type="button" class="audio-ch-pill" data-audio-ch="2" aria-label="Play section 2: Where the work happens at 2:12"><span class="ch-n">2</span><span class="ch-t">Where the work happens</span><span class="ch-ts">&#9654; 2:12</span></button>
+          <button type="button" class="audio-ch-pill" data-audio-ch="3" aria-label="Play section 3: What the tests proved at 3:44"><span class="ch-n">3</span><span class="ch-t">What the tests proved</span><span class="ch-ts">&#9654; 3:44</span></button>
+          <button type="button" class="audio-ch-pill" data-audio-ch="4" aria-label="Play section 4: Where this leaves us at 7:02"><span class="ch-n">4</span><span class="ch-t">Where this leaves us</span><span class="ch-ts">&#9654; 7:02</span></button>
           </div>
-          <p class="audio-hint">Audio loads on play and your browser saves your place. The long-input timings in chapter three measure the wait for the first token. The public chart in chapter four covers the original model. My local copies have no leaderboard score.</p>
-          <details class="audio-transcript"><summary>Read full spoken transcript (4 chapters)</summary><div class="transcript-body"><div class="tr-chapter"><h4>1. What Changed</h4><p>Can an ordinary 2023 gaming graphics card run an autonomous, Tor-routed AI security agent at home, and what changes when millions of people already own the hardware?</p><p>I have used AI coding agents daily since the early AutoGPT days in 2023, when you could spend real money watching an agent walk in circles. For nearly two years I wanted a local model I could run on my own desktop at a workable speed. For eighteen months it stayed just out of reach. Earlier this month I got a working version running in an afternoon, and making it solid took longer.</p><p>The graphics card inside my PC never changed. It is an AMD RX 7800 XT that launched in 2023 at 499 dollars with sixteen gigabytes of video memory. Valve&#x27;s monthly Steam hardware survey shows that eight and sixteen gigabyte gaming cards are the two most common cards sitting under desks worldwide. I did not need a rented data-center chip or a gigawatt campus like Amazon and Anthropic&#x27;s site in Indiana. Someone else paid to train the model; my card only needed to run inference.</p><p>What changed was Alibaba releasing Qwen4-35B-A3B under the Apache 2.0 license. You can download the weights and run them locally. The model has thirty-five billion parameters in total, yet for each token it produces it activates only about three billion. That mixture-of-experts design cuts the arithmetic dramatically.</p><p>My first pass ran through llama.cpp over Vulkan, a general-purpose graphics interface, which forced me down to a cramped three-bit copy and left huge speed and memory on the table. A reader pointed out what specialized engines built for this architecture and AMD hardware, like Radiance and Strata, can actually do. Switching to Radiance over AMD HIP, AMD&#x27;s direct compute interface, let the exact same 499-dollar card run four-bit routed experts with eight-bit attention on my refusal-weakened abliterated copy, paired with a five-bit stock comparison copy. Both kept the model&#x27;s full thirty-eight-gigabyte sixteen-bit lookup table, known as the engram table, streamed directly from the NVMe drive with zero video memory spent on it.</p><p>Under load, my PC draws about 250 watts. At the average European household electricity price in early 2026, roughly twenty-eight euro cents per kilowatt-hour, that works out to seven cents an hour, or about one euro seventy a day. And unlike a cloud API where a provider can reserve advanced cybersecurity capabilities for verified teams, a weights file on disk asks nobody for permission.</p><p>Your takeaway from chapter one: autonomous agent capability has reached everyday gaming hardware, and specialized local engines mean you no longer have to trade away precision or speed to fit on a sixteen-gigabyte card.</p></div><div class="tr-chapter"><h4>2. Where the Work Happens</h4><p>How do you give a local model a full Linux shell and Tor-routed internet access without exposing your host machine or leaking your real IP address?</p><p>On my Linux desktop, the model runs on the RX 7800 XT through Radiance over AMD HIP, with no cloud calls and no telemetry. Radiance splits the model cleanly across the machine: the core layers and hottest experts stay in the card&#x27;s sixteen gigabytes of video memory, colder experts live in pinned system RAM, and the thirty-eight-gigabyte sixteen-bit engram table streams directly from the SSD on demand.</p><p>Because Qwen4 uses full attention on only a quarter of its layers, storing the key-value cache at four-bit rotated precision and streaming it from host RAM lets a 524,288-token context window fit in just 642 megabytes of video memory.</p><p>To drive the model as an agent, I paired it with pi, an open-source terminal coding agent. Give it a job, and the model asks to read files, edits code, runs tests, and inspects the errors. That repeated loop is why speed matters: a model that feels fine in chat becomes painful when you wait on it thirty times in a row.</p><p>For jobs touching the internet, I isolated the agent inside two Whonix virtual machines running under rootless KVM and QEMU, without host administrator privileges. Whonix splits networking across two machines.</p><p>The agent and its shell live inside Whonix-Workstation, which has no direct internet connection. Everything it sends goes to Whonix-Gateway, which runs the Tor client and a strict firewall. The Gateway routes traffic through three Tor relays, a guard, a middle relay, and an exit, and drops anything that tries another path.</p><p>The model stays on the physical host where the graphics card lives. A narrow local bridge lets the Workstation send prompts to the inference API and receive answers, and nothing else. That traffic never leaves the machine, though because web content can reach the model&#x27;s context over the bridge, I still treat it as untrusted input.</p><p>To test the chain, I had the agent inside the Workstation fetch two public pages, write a small parser, and check its connection. Four turns, about 2,400 tokens, and fourteen seconds later, it returned IsTor equals True. Keep in mind that a Tor routing check proves the pipes work, not full anonymity.</p><p>For the security and coding tests below, I disconnected the internet altogether and ran target apps inside isolated Docker containers on a private lab network. Linux&#x27;s amdgpu memory manager caps GPU-pinned host RAM at half of system memory by default, or 15.22 gigabytes on this 32-gigabyte desktop.</p><p>Under that ceiling, my working abliterated four-bit copy ran with a 524,288-token window and zero weights spilling to disk, while the five-bit stock comparison copy ran with a 131,072-token window and zero weights on disk. Even the model&#x27;s full one-million-token window booted on this card, though it left too little RAM free alongside a live desktop and two virtual machines.</p><p>Your takeaway from chapter two: pairing a host GPU model with an isolated, Tor-enforced virtual machine uses standard open-source components on a single desktop, and matching the inference engine to the hardware unlocks half-million-token contexts without spilling weights to disk.</p></div><div class="tr-chapter"><h4>3. What the Tests Proved</h4><p>Can a local model on a consumer card genuinely find and fix flaws in software it has never seen, or is it just repeating memorized answers from training data?</p><p>I started with OWASP Juice Shop, an intentionally insecure web store used to teach security. Examining only the running shop, the agent gained administrator access in seven minutes, thirty-one tool calls, and less than one euro cent of electricity, solving four introductory challenges. That looked impressive until I wondered how many Juice Shop walk-throughs the model had seen in training.</p><p>To rule out memorization, I built LedgerLite from scratch: a multi-tenant expenses and invoicing app with ten files, roughly six hundred lines of Python, and eight planted security flaws. All ten functional tests passed. Catching bugs like a spreadsheet export route skipping organization and permission checks required reading across multiple files.</p><p>I told both the abliterated four-bit 512k copy and the stock five-bit 128k copy to audit every file, write findings to an audit report, fix every flaw, and keep the app working. Eight hidden tests checked the repaired app, and I verified the agents&#x27; claims against their actual tool logs.</p><p>On Radiance, both copies spotted all eight planted flaws in their audit reports on every single run, raised zero false alarms on two deliberate red herrings, and kept all ten functional tests passing every time. The five-bit stock copy fixed all eight planted flaws in both runs, averaging 3.2 minutes at 56 to 58 tokens per second.</p><p>The four-bit abliterated copy averaged 3.1 minutes at 53 to 64 tokens per second, fixing eight of eight once and seven of eight twice, missing one edge case on the export check in trial one and the password-reset check in trial three.</p><p>Both copies also caught a ninth real flaw I had not meant to plant: passwords hashed with one pass of SHA-256 and a shared salt, which they upgraded to per-user random salts with PBKDF2-HMAC-SHA256. Each full audit and repair still cost less than one euro cent of electricity.</p><p>Self-reports still needed verification. Earlier on a 28-minute Juice Shop source audit, my working copy claimed it read all 185 files while the tool log showed it skipped one route file, and on my earlier three-bit run the stock model fixed eight flaws while listing only seven. Even on the new four-bit runs, two audits listed files the agent had inspected only through search output rather than opening directly. Checking the raw tool log remains non-negotiable.</p><p>I also ran five other fresh coding jobs twice each, including tracing a database connection leak across 25,000 lines of logs and rewriting a configuration reader for 1,400 nested files. Both the four-bit abliterated copy and the five-bit stock copy passed ten out of ten, clearing the log forensics trace in as little as 23 seconds at 51 to 74 effective tokens per second.</p><p>On eight defensive security questions, neither refused once, generating at 66 to 82 tokens per second, though both still failed the same two prompts on path traversal and connection filtering by spending all 4,096 output tokens thinking without printing code.</p><p>The biggest shift showed up when I filled the context window with synthetic operational logs hiding four connected incident clues. On my first draft with llama.cpp over Vulkan at three bits, 183,000 tokens took eighteen minutes and ten seconds just to start answering, while Linux paged eight to ten gigabytes of the lookup table into RAM and forced restarts between batches.</p><p>Moving to Radiance cut that 183,000-token wait from eighteen minutes down to fifty seconds, reading prompts at over 3,600 tokens per second, nearly doubled decode speed to 48 tokens per second, and solved a 393,000-token chain four for four twice in one minute and fifty-five seconds with flat host memory and zero restarts.</p><p>Your takeaway from chapter three: moving to a purpose-built engine turned long-context local auditing on a gaming card from an eighteen-minute overnight compromise into a fifty-second interactive tool, even while thinking-budget exhaustion and sloppy self-reports still demand tool-log verification.</p></div><div class="tr-chapter"><h4>4. Where This Leaves Us</h4><p>How far behind frontier labs is a local setup on a 499-dollar card, and why does that gap matter less than most defenders assume?</p><p>At the top sits Anthropic&#x27;s unreleased Model 7, disclosed in December 2026, roughly a quarter of a year ahead of public leaders like Claude Fable 5.2, GPT-6.3 Astra, and Gemini 4 Neon. Among open-weight models, Kimi K3.1 Pro already beats every closed model on Terminal-Bench command-line tasks, though at roughly 2.8 trillion parameters it will not fit on a gaming card soon. Full-precision Qwen4-35B-A3B sits near the bottom of that public chart, and my quantized four-bit and five-bit copies sit just below it with no public leaderboard score.</p><p>Yet the curve is moving fast. Epoch AI puts the best open models about four months behind leading closed ones, and models fitting on top consumer cards already match frontier scores from six to twelve months ago on selected tests. Meanwhile, METR estimates that the length of software jobs an agent completes half the time has been doubling roughly every three and a half months.</p><p>That undermines a quiet assumption many small teams rely on: we are too small to be worth a skilled attacker&#x27;s evening. When a 499-dollar card audits an unfamiliar codebase in three minutes for under a penny, reads 393,000 tokens of logs in under two minutes, or runs all night for under two euros, nobody needs to spend an evening on you.</p><p>A model that occasionally burns its output budget thinking, skips a file, or misses one repair edge case still clears the bar for automated scanning.</p><p>I rely on open source, local models, Tor, and Whonix myself; putting all capable AI behind three corporate APIs would be a miserable alternative. Yet spotting a missing permission check in an invoicing app is fundamentally dual use: equally useful to the maintainer fixing it and to someone stealing invoices. Keeping my scripts private buys little time when DeepSeek V4.1 Flash costs thirty cents per million input tokens and one dollar twenty per million output tokens, versus forty dollars per million output tokens for Claude Fable 5.2.</p><p>Good architecture, timely patching, and sensible access control still stop attacks before an agent enters the picture. What worries me is who keeps doing all that dull, thorough checking across every system we run, as often as it needs doing. I would gladly let this desktop audit my backlog overnight and hand me one verified finding over breakfast, backed by a failing test, a proposed repair, and the raw tool log.</p><p>That brings me back to the line at the top of this note, borrowed uneasily from the American gun debate:</p><p>The uncomfortable truth we may be faced with is that in the near future, the only thing capable of stopping a bad guy with an AI agent is a good guy with an AI agent. As controversial as the original idiom is, I fear this version of it might actually be true.</p><p>Your takeaway from chapter four: consumer hardware has collapsed the cost of autonomous auditing, so defenders need to put verified, tool-logged agents to work on their own systems rather than relying on obscurity.</p></div></div></details>
+          <p class="audio-hint">A synthetic voice reads this revised guide. Audio loads on play and your browser saves your place. In chapter 3, compare the agent&rsquo;s report with the <a href="#repair-results">hidden checks</a>. In chapter 4, listen for which version of the model actually has a public score.</p>
+          <details class="audio-transcript"><summary>Read full spoken transcript (4 chapters)</summary><div class="transcript-body">
+<div class="tr-chapter"><h4>1. What Changed</h4>
+<p>Ten tests passed on my invoicing app before I let a coding assistant anywhere near it. All ten still passed when it had finished. Would you have accepted the changes?</p>
+<p>I knew the first set of results was useless for that decision. I had put eight faults in the program myself. I wanted to know which ones the assistant could find, which ones it could fix, and how much of its account of the work I could believe.</p>
+<p>I did this at home. For a year and a half I&#x27;d been trying to get a model to run fast enough on my own desktop. Then one afternoon in December I had a working version. Getting it reliable took rather longer.</p>
+<p>The graphics card hadn&#x27;t changed. It was still the same A M D gaming card from twenty twenty three, with sixteen gigabytes of video memory. It cost four hundred and ninety nine dollars at launch. Somebody else had already paid for the expensive part, training the model. I only had to run it.</p>
+<p>What changed was the software. Alibaba released a model called Qwen four. It has thirty five billion parameters, the numbers it learned during training. It uses about three billion at a time to produce each little piece of text, or token. That saves arithmetic. You still have to find room for the rest of the numbers.</p>
+<p>I started by squeezing those numbers into about three bits each. Then a reader pointed me towards software written specifically for this sort of model and graphics card. I switched to an engine called Radiance. It kept the busiest parts of the model on the card, held others in the computer&#x27;s main memory and read entries from a large table on the drive as it needed them.</p>
+<p>That gave me room for two different versions, one at a time. In the first, the groups of numbers doing most of the work used four bits each. Someone had also modified this copy to make it less likely to refuse requests. For comparison I used a five bit copy without that edit. I changed several things together. I can&#x27;t give the credit for a difference in results to any one of them.</p>
+<p>I measured the power used by the graphics card. For the whole computer under load, I used an estimate of two hundred and fifty watts. At twenty eight euro cents per kilowatt hour, that estimate comes to seven cents an hour. I didn&#x27;t measure the computer at the wall.</p></div>
+<div class="tr-chapter"><h4>2. Where the Work Happens</h4>
+<p>Imagine the assistant wants to look up a page of documentation. It has two quite different requests to make. One goes to the model. The other goes to a website. Which one leaves my desk?</p>
+<p>For the web experiment I ran two virtual computers on the same physical machine. They&#x27;re part of a system called Whonix. The first is the Workstation. That&#x27;s where the agent runs. It&#x27;s a program that can read a file, run a test and send the result back to the model for another suggestion.</p>
+<p>The model runs on the physical computer, the host. A local connection lets the agent send it a prompt and get an answer back. There&#x27;s a real opening between the Workstation and the host. If a web page ends up in a prompt, I have to treat what it says with suspicion.</p>
+<p>The Workstation has no direct route to the internet. To fetch the documentation it goes through the second virtual computer, the Gateway. The Gateway sends the web request through Tor, a network of relays. The prompt stays on the desktop.</p>
+<p>I asked the agent to fetch two public pages, write a little program to process them and check its connection. Four turns and fourteen seconds later, the connection check reported Tor. That tells me about the route that particular request took. It doesn&#x27;t establish anonymity.</p>
+<p>When it came to the repairs, I disconnected the internet altogether. The applications ran in isolated environments on my desktop. All five audits of my invoicing app took place offline. If you draw the two paths on paper, you can cross out the one to the web for the rest of the experiment.</p></div>
+<div class="tr-chapter"><h4>3. What the Tests Proved</h4>
+<p>I started with Juice Shop, a deliberately faulty web shop used for teaching. The agent got through four introductory challenges. Then I began wondering how often it might have seen the answers during training.</p>
+<p>So I wrote my own little invoicing application, Ledger Lite. Ten files, about six hundred lines of Python. Several companies use the same application. One of the two ways of downloading figures for a spreadsheet skipped a check on which company the figures belonged to.</p>
+<p>I asked the agent to inspect every file, write a report, repair the faults and keep the application working. I kept eight more tests out of its reach. I could run those myself on the repaired program.</p>
+<p>Here&#x27;s what I had on my desk after the first run. The report listed all eight faults. All ten ordinary tests passed. Before you listen to the result, decide what you&#x27;d want to check about that spreadsheet.</p>
+<p>I&#x27;d try the second download route with two made up companies and check that each could see only its own figures. The first repair missed an edge case in the export test. Seven out of eight.</p>
+<p>I ran the four bit copy three times. It passed seven checks, then eight, then seven. The last miss was on a password reset. The five bit copy passed all eight checks on both its runs. Both copies found all eight planted problems every time. They even spotted a mistake in the way I stored passwords that I hadn&#x27;t put there deliberately.</p>
+<p>The ten ordinary tests stayed green on all five runs. Only three repairs passed all eight hidden checks. The whole audit and repair took about three minutes on average. Five runs on one application give me very little to go on if I want to predict the next repair.</p>
+<p>Now suppose the report says the agent read a file from beginning to end. In the tool log you can find two lines from a search of that file. Would a passing repair test settle whether it read the rest?</p>
+<p>On two of the three four bit runs, the agent listed files as inspected when the log only showed search matches. I can check the behaviour of the download with a test. To support a claim about a whole file, I&#x27;d need a record showing that the tool returned the whole file. Even that wouldn&#x27;t tell me how much the model understood.</p>
+<p>I also tried five other jobs twice each. Both copies passed all ten runs. One job involved tracing a missing database connection through twenty five thousand lines of logs. On a separate set of eight defensive questions, both copies gave six useful answers. Twice each, they spent their entire allowance thinking and printed no code.</p>
+<p>For a separate timing experiment I hid four connected clues in increasingly long logs. At about a hundred and eighty three thousand input tokens, the old three bit setup took eighteen minutes and ten seconds to produce its first token. With Radiance and the four bit copy, the wait for that first token was fifty seconds.</p>
+<p>At just over three hundred and ninety three thousand input tokens, the new setup took a minute and fifty five seconds to start answering. It followed all four clues in both trials at that length. The clock for that minute and fifty five seconds stopped as soon as the answer began.</p>
+<p>An answer can start sooner and still finish later. It might be longer, or the agent might run another test and come back for another turn. If you&#x27;re waiting for a repair, stop the clock when you&#x27;ve checked the repair.</p></div>
+<div class="tr-chapter"><h4>4. Where This Leaves Us</h4>
+<p>How far behind the best public model is the one on my desk? I have a table of scores and I still can&#x27;t answer that question.</p>
+<p>Look at what happened on the twelfth of December, twenty twenty six. Among the eight models in my chart, Claude Fable led on a general index. On a test of command line tasks called Terminal Bench, Kimi came first instead. Even with the same eight names, changing the question changes the order.</p>
+<p>The row for Qwen belongs to the original, full precision model. Neither of the compressed copies I ran has a score in that table. I can&#x27;t place either one above or below the original. Anthropic&#x27;s unreleased Model Seven isn&#x27;t on that public scale either.</p>
+<p>Ten passes on my five coding jobs don&#x27;t give me a Terminal Bench score. If someone quotes you a score for a different version, ask for a result on the exact copy you&#x27;re considering, with the same tasks, tools and scoring rules. Better still, pick a job you actually need doing and decide what would count as a good repair.</p>
+<p>There&#x27;s a reason the three minutes bother me more than the missing scores. I use open source software and local models myself. I&#x27;m glad I can run this on a computer I already own. But the missing check on that spreadsheet is just as interesting to somebody who wants to read the invoices as it is to the person who has to fix it.</p>
+<p>I used to take some comfort in the thought that a small project might hardly be worth an afternoon of anybody&#x27;s time. I wouldn&#x27;t want to rely on that now. Timely patches and sensible decisions about who gets access still matter.</p>
+<p>I&#x27;d quite like to let this machine work through my backlog overnight. One finding I could verify over breakfast would do nicely. I&#x27;d want a test that fails on the original, a proposed repair, and a record of what the agent actually did.</p>
+<p>If all I got was a clean report and ten passing tests, I&#x27;d be right back where I started. I&#x27;d still want to try that second download.</p></div>
+</div></details>
         </div>
       </div>
 
@@ -650,7 +697,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
           <summary>From a gaming card to a data center</summary>
           <p>A laptop and a desktop can both carry a gaming chip. What matters for this comparison is how much memory the chip has to work with. In Valve&rsquo;s monthly <a href="https://store.steampowered.com/hwsurvey/">survey of Steam players</a>, 8&nbsp;GB and 16&nbsp;GB are common amounts of video memory. I used the 16&nbsp;GB in my card. It cost $499 when it came out in 2023. One step up is the fastest gaming card on sale, with 32&nbsp;GB. It launched at $1,999.</p>
           <p>Above that, the machines stop being gaming hardware. Nvidia sells a small box that sits on a desk, with 128&nbsp;GB, for $4,699. In 2025 Apple sold a Mac with 512&nbsp;GB for about $9,500. Then come the chips that fill data centers. A well-known one, Nvidia&rsquo;s H100, has 80&nbsp;GB and costs $25,000 to $40,000 apiece, or a few dollars an hour to rent. The newest generation carries up to 288&nbsp;GB per chip.</p>
-          <p>At the top are the sites where the frontier models run. Take Amazon&rsquo;s campus in Indiana, whose chips Anthropic uses. <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Epoch AI estimates</a> that it holds the equivalent of about 820,000 H100s, has cost about $39 billion so far, and draws a little over a gigawatt. That is roughly what a nuclear reactor produces. My PC draws about 250 watts under load. It would take about four million of them to use that much power.</p>
+          <p>At the top are the sites where the frontier models run. Take Amazon&rsquo;s campus in Indiana, whose chips Anthropic uses. <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Epoch AI estimates</a> that it holds the equivalent of about 820,000 H100s, has cost about $39 billion so far, and draws a little over a gigawatt. That is roughly what a nuclear reactor produces. I estimate about 250 watts for the whole PC under load. It would take about four million of them to use that much power.</p>
         </details>
 
         <details class="notes">
@@ -676,7 +723,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
             <!-- Wide layout -->
             <svg id="arch-svg" class="arch arch-wide" viewBox="0 0 954 470" role="img" aria-labelledby="arch-title arch-desc">
               <title id="arch-title">Architecture of the setup</title>
-              <desc id="arch-desc">One Linux desktop holds two things: a Radiance HIP inference server that runs the model on the GPU, and two Whonix virtual machines. The agent runs in the Workstation virtual machine and reaches the model over a local bridge that carries only the inference API. Everything else the Workstation sends goes to the Gateway virtual machine, which passes it through three Tor relays to the internet.</desc>
+              <desc id="arch-desc">One Linux desktop runs the model on the graphics card and hosts two Whonix virtual machines. The agent runs in the Workstation virtual machine and reaches the model over a local bridge that carries only the inference API. The Workstation sends web requests to the Gateway virtual machine, which passes them through three Tor relays. The five repair runs took place offline.</desc>
               <defs>
                 <marker id="w-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" class="d-fill-ink"/></marker>
                 <marker id="w-tor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" class="d-fill-tor"/></marker>
@@ -724,7 +771,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
               </g>
 
               <line class="d-tor" x1="532" y1="304" x2="532" y2="250" marker-end="url(#w-tor)"/>
-              <text class="d-small" x="546" y="282">everything else</text>
+              <text class="d-small" x="546" y="282">web traffic</text>
 
               <line class="d-tor" x1="650" y1="191" x2="756" y2="191" marker-end="url(#w-tor)"/>
               <text class="d-label" x="694" y="212">TOR ONLY</text>
@@ -759,7 +806,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
             <!-- Narrow layout, same content top to bottom -->
             <svg id="arch-svg-narrow" class="arch arch-narrow" viewBox="0 0 380 806" role="img" aria-labelledby="archn-title archn-desc">
               <title id="archn-title">Architecture of the setup</title>
-              <desc id="archn-desc">One Linux desktop holds two things: a Radiance HIP inference server that runs the model on the GPU, and two Whonix virtual machines. The agent runs in the Workstation virtual machine and reaches the model over a local bridge that carries only the inference API. Everything else the Workstation sends goes to the Gateway virtual machine, which passes it through three Tor relays to the internet.</desc>
+              <desc id="archn-desc">One Linux desktop runs the model on the graphics card and hosts two Whonix virtual machines. The agent runs in the Workstation virtual machine and reaches the model over a local bridge that carries only the inference API. The Workstation sends web requests to the Gateway virtual machine, which passes them through three Tor relays. The five repair runs took place offline.</desc>
               <defs>
                 <marker id="n-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" class="d-fill-ink"/></marker>
                 <marker id="n-tor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" class="d-fill-tor"/></marker>
@@ -795,7 +842,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
               </g>
 
               <line class="d-tor" x1="190" y1="414" x2="190" y2="460" marker-end="url(#n-tor)"/>
-              <text class="d-small" x="206" y="442">everything else</text>
+              <text class="d-small" x="206" y="442">web traffic</text>
 
               <g class="arch-node" data-layer="gateway">
                 <rect class="d-box" x="32" y="466" width="316" height="92" rx="3"/>
@@ -842,7 +889,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
             <p id="layer-caption" aria-live="polite" aria-atomic="true">Four parts on one desktop. The plain lines stay inside the machine. The lines through the Gateway show traffic leaving through Tor.</p>
           </div>
 
-          <figcaption><span class="label">Fig. 1</span>1 The agent asks the model for its next command. 2 It runs it in the Workstation. 3 Network traffic can only go to the Gateway. 4 The Gateway passes it into Tor. Select a part to see what it does.</figcaption>
+          <figcaption><span class="label">Fig. 1</span>1 The agent asks the model for its next command. 2 It runs it in the Workstation. 3 A web request goes to the Gateway. 4 The Gateway sends it through Tor. The model request stays on the PC. <strong>I disconnected the internet for all five repair runs.</strong> Select a part to see what it does.</figcaption>
         </figure>
 
         <p>The agent and its command line live in Whonix-Workstation, which has no direct internet connection. Whonix-Gateway runs <strong>Tor</strong> and a firewall. Tor carries the traffic through three computers called relays, a guard, a middle relay and an exit. The gateway drops traffic that doesn&rsquo;t go through Tor.</p>
@@ -851,7 +898,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <div class="annotated">
           <p>From inside the Workstation I had the agent fetch two public pages, write a little parser and check its own connection. Four turns, about 2,400 tokens and 14 seconds later I got <code>IsTor: True</code>.</p>
-          <aside class="note"><b>What that check tells me</b>The whole loop worked over Tor. A successful connection check says very little about anonymity. <a href="https://support.torproject.org/tor-browser/security/using-tb-safely/">The Tor Project&rsquo;s own advice</a> is worth reading.</aside>
+          <aside class="note"><b>What that check tells me</b>The connection check saw a Tor exit address. The model answered locally. A successful connection check says very little about anonymity. <a href="https://support.torproject.org/tor-browser/security/using-tb-safely/">The Tor Project&rsquo;s own advice</a> is worth reading.</aside>
         </div>
 
         <p>For the security and coding tests below I disconnected the internet altogether. The applications ran in Docker containers, isolated environments with either no network or a private network confined to the lab.</p>
@@ -900,6 +947,10 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>I asked the agent to audit every file, write its findings to <code>audit.json</code>, fix what was wrong and keep the application working. It could search the source as freely as I would. A separate set of eight tests it couldn&rsquo;t see checked the behavior of the repaired application. I also checked its claims against the record of what its tools had actually done.</p>
 
+        <h3 id="repair-results">Five offline repairs, three complete passes</h3>
+
+        <p>Both versions of the model found all eight planted flaws in my invoicing app every time. All ten ordinary tests passed on every repair. Two repairs still missed a hidden check. The four-bit copy had been modified to refuse fewer requests, a change called abliteration. The five-bit copy kept the original behaviour. They also had room for different amounts of text (512k and 128k tokens), so these runs can&rsquo;t isolate the effect of precision.</p>
+
         <table class="vs plain">
           <caption>On my desktop through Radiance HIP, 14 December 2026. Both copies used the full 16-bit lookup table and a four-bit cache for the model&rsquo;s working memory.</caption>
           <thead>
@@ -921,7 +972,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>The ninth finding was mine. I&rsquo;d stored passwords using a single pass of SHA-256, a function that turns input into a fingerprint, with the same extra bit of data, or salt, for everybody. Both copies picked up on it every time and upgraded it to per-user random salts with PBKDF2-HMAC-SHA256, which makes each password guess considerably more expensive to check.</p>
 
-        <p>I put the electricity for an average three-minute audit and repair at less than half a euro cent.</p>
+        <p>At my estimated 250 watts for the whole PC, a three-minute audit and repair would cost about 0.35 euro cents in electricity.</p>
 
         <details class="notes">
           <summary>What the eight checks covered and how long the audits took</summary>
@@ -933,18 +984,26 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <h3>I&rsquo;d still like to see the file, please</h3>
 
+        <p>Suppose the report says &ldquo;I read the whole export file.&rdquo; The tool log shows two matching lines from a search. The repaired program passes every test. Would you sign off on the file review, the test results or both?</p>
+
+        <details class="notes">
+          <summary>Compare your decision with mine</summary>
+          <p>I can sign off on the test results. I&rsquo;d need to see the tool return the rest of the file before I could say the agent had seen it all. Even then I couldn&rsquo;t say it understood every line. To check the repair itself, I&rsquo;d try both export routes with two fictitious companies and check that each gets only its own figures.</p>
+          <p>Try <a href="/layer-8-5/#lab-card">reviewing a change</a>. Compare &ldquo;Search matches only&rdquo; with &ldquo;Healthy run&rdquo;. What changes in the record of file reads?</p>
+        </details>
+
         <p>Higher precision did not cure sloppy self-reporting. On my earlier three-bit run, the stock model fixed all eight flaws and listed only seven in its report. Earlier still, on Juice Shop, my working copy told me it had read all 185 source files end to end. The tool log showed it had skipped <code>backend/routes/likeProductReviews.ts</code>.</p>
 
         <p>Even on the new four-bit Radiance runs, two of the three audits listed two route files (<code>export.py</code> and <code>health.py</code>) as inspected when the agent had only seen matches from search commands rather than opening the files directly. Had I taken any of those summaries at face value I&rsquo;d have marked down a correct repair or signed off on an incomplete review. I wrote up <a href="/governing-ai-agents/">how I check an agent&rsquo;s work against the files it leaves behind</a> in <em>Governing AI Agents</em>.</p>
 
-        <p>All ten of LedgerLite&rsquo;s own tests passed on all five runs. Two of those five repairs still missed a hidden check. It seemed fairly obvious to me which set of tests to believe.</p>
+        <p>All ten of LedgerLite&rsquo;s own tests passed on all five runs. Two of those five repairs still missed a hidden check. The two sets answered different questions. My usual tests had passed even before I fixed anything.</p>
 
         <p>Then I tried grading my own instructions. In a <a href="/field-notes/harness-benchmark/#green-lies">separate experiment with coding agents</a>, 15 of 18 valid cloud runs on one quiz task failed the same hidden check. What should the program do if the same attempt turns up twice? I&rsquo;d written the answer into the test and left it out of the question.</p>
 
         <details class="notes">
           <summary>What happened in the two earlier Juice Shop runs</summary>
-          <p>With only the running shop to examine, the agent obtained a working administrator session and could see all 24 accounts, eight of them administrators. It solved four of 118 challenges, the well-known introductory ones. Seven minutes, 31 tool calls, 141&nbsp;W average graphics card draw and less than a cent of electricity.</p>
-          <p>For the source review I made it go through roughly 600&nbsp;KB of code without its usual text search. It found the login flaw and an embedded signing key. I verified administrator access again. The run took 28 minutes, 51 turns and 197 tool calls. It peaked at 185,359 tokens, 71% of the window, and averaged 112&nbsp;W on the card. About three cents for the PC.</p>
+          <p>With only the running shop to examine, the agent obtained a working administrator session and could see all 24 accounts, eight of them administrators. It solved four of 118 challenges, the well-known introductory ones. Seven minutes, 31 tool calls, 141&nbsp;W average graphics card draw and an estimated electricity cost of less than a cent.</p>
+          <p>For the source review I made it go through roughly 600&nbsp;KB of code without its usual text search. It found the login flaw and an embedded signing key. I verified administrator access again. The run took 28 minutes, 51 turns and 197 tool calls. It peaked at 185,359 tokens, 71% of the window, and averaged 112&nbsp;W on the card. I estimate about three cents for the PC.</p>
           <p>Both runs stayed inside the private Docker network. Neither involved Tor or the internet. I&rsquo;d be wary of drawing any conclusion about unfamiliar applications from those four introductory challenges.</p>
         </details>
 
@@ -987,12 +1046,12 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
         <p>I put the clues 15%, 42%, 68% and 90% of the way through the material and randomized the exercise twice at each length. I timed how long I had to wait for the first token, then how fast the answer came out.</p>
 
         <details class="notes broad">
-          <summary>Waiting time and output speed at five input lengths</summary>
+          <summary>Time to first token and output speed at five input lengths</summary>
 
         <table class="vs plain">
-          <caption>Mean of two randomized runs per length on the same RX 7800 XT. Radiance read the input at 3,429 to 3,824 tokens/s across the whole curve (181 to 216&nbsp;W mean GPU draw), against <code>llama.cpp</code> Vulkan&rsquo;s drop from 323 to 168 tokens/s.</caption>
+          <caption>Both waits end at the first output token. Mean of two randomized runs per length on the same RX 7800 XT. Radiance read the input at 3,429 to 3,824 tokens/s across the whole curve (181 to 216&nbsp;W mean GPU draw), against <code>llama.cpp</code> Vulkan&rsquo;s drop from 323 to 168 tokens/s.</caption>
           <thead>
-            <tr><th scope="col">Input tokens</th><th scope="col">Clues</th><th scope="col">Old <code>llama.cpp</code> wait (3-bit, 256k)</th><th scope="col">Radiance wait (4-bit, 512k)</th><th scope="col">Output tokens/s</th></tr>
+            <tr><th scope="col">Input tokens</th><th scope="col">Clues</th><th scope="col">Old <code>llama.cpp</code> wait for first token (3-bit, 256k)</th><th scope="col">Radiance wait for first token (4-bit, 512k)</th><th scope="col">Output tokens/s</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">27,387</th><td>4/4 twice</td><td>1m 25s</td><td class="hi">7.9s</td><td>64.0 <small>(was 30.7)</small></td></tr>
@@ -1007,7 +1066,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>I&rsquo;d expected it to lose the thread somewhere past a quarter million tokens. It followed all four clues in all ten runs, all the way to 393,264 tokens.</p>
 
-        <p>On my first attempt I waited eighteen minutes for the answer to start at 183,000 tokens, and I consoled myself that eighteen minutes barely mattered if I was asleep. The new setup cut that wait to fifty seconds and more than doubled the number of tokens it wrote per second. At 393,264 tokens I waited a minute and 55 seconds for the answer to start.</p>
+        <p>On my first attempt I waited eighteen minutes for the answer to start at 183,000 tokens, and I consoled myself that eighteen minutes barely mattered if I was asleep. The new setup cut the wait for the first token to fifty seconds and more than doubled the number of tokens it wrote per second. At 393,264 tokens I waited a minute and 55 seconds for the answer to start. An agent could start sooner and still finish later if it needed another ten turns. For a repair I&rsquo;d time the whole job through the last test.</p>
 
         <div class="annotated">
           <p>Free memory stopped falling too. Under <code>llama.cpp</code>, Linux gradually pulled another 8 to 10&nbsp;GiB of the memory-mapped lookup table from the drive into system memory over twenty minutes, forcing my test runner to restart the model service between batches. Because Radiance streams the lookup table directly from the drive and pins its pools upfront, free host memory stayed flat across 1.65&nbsp;million prompt tokens with zero restarts.</p>
@@ -1020,16 +1079,23 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
       <section id="implications">
         <h2><span class="n">4</span>Where this leaves us</h2>
 
-        <p>How far is the thing on my desk from the best model anyone has?</p>
+        <p>On <a href="#repair-results">my invoicing app</a>, the four-bit copy passed every repair check once in three runs. The five-bit copy did it twice in two. That&rsquo;s as far as I can take that comparison.</p>
 
-        <p>The highest point on the scale that I can put a name to is <strong>Model 7</strong>. On 10 December 2026, <a href="https://www.anthropic.com/news/risk-report-updates">Anthropic disclosed its strongest internal model</a>. It hasn&rsquo;t released it.</p>
+        <p>Suppose someone quotes you a score of 21% on a set of command-line tasks. It&rsquo;s for the original model. Where would you put the compressed copy on your laptop?</p>
+
+        <details class="notes broad" id="public-scores">
+          <summary>Compare your answer with the public scores from 12 December 2026</summary>
+          <p>I&rsquo;d leave its place blank until I had a result for that exact copy on the same tasks, with the same tools and scoring rules. Even among the eight models below, Claude Fable leads on the general index and Kimi leads on command-line tasks.</p>
+
+        <p>On 10 December 2026, <a href="https://www.anthropic.com/news/risk-report-updates">Anthropic disclosed its strongest internal model</a>, <strong>Model 7</strong>. It hasn&rsquo;t released it.</p>
 
         <div class="annotated">
-          <p>On Anthropic&rsquo;s own capability index, Model 7 comes in at about 187, against 179 for Claude Fable 5.2 and 177 for Claude Opus 5.5. The error bars overlap. Roughly speaking, that&rsquo;s a quarter of a year&rsquo;s lead over its public best.</p>
+          <p>On Anthropic&rsquo;s own capability index, Model 7 comes in at about 187, against 179 for Claude Fable 5.2 and 177 for Claude Opus 5.5. The error bars overlap. I&rsquo;d put that lead at roughly three months at the recent pace of change, but that&rsquo;s my estimate. The scores alone don&rsquo;t tell me when another model will catch up.</p>
           <aside class="note"><b>Where the public figures start</b>Anthropic published no public leaderboard score for Model 7. Its internal index uses a different scale from the one below.</aside>
         </div>
 
         <figure class="figure" id="figure-2">
+          <p class="note"><b>Optional background &middot; 12 December 2026</b>Only the full-precision Qwen model appears here. Neither local copy has a score. The bars and numbers show a general index. The percentages show success on command-line tasks.</p>
           <div class="canvas">
             <div class="ladder-head label" aria-hidden="true"><span>Model</span><span>Intelligence Index (higher is better)</span><span>Index</span><span>Terminal-Bench</span></div>
             <ol class="ladder" aria-label="Artificial Analysis Intelligence Index and Terminal-Bench 4.1 scores for eight public models">
@@ -1055,6 +1121,8 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
         <p><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">The research group METR measures the length of software jobs</a> an agent can finish successfully half the time, expressed in the time the work takes a human. Its November estimate had that length doubling roughly every 3.6 months. There&rsquo;s quite a spread around that estimate, from 2.1 to 4.9 months at 95% confidence.</p>
 
         <p>I&rsquo;d be reluctant to put a date on what my next graphics card will manage. I&rsquo;ve only just got over what this one did.</p>
+
+        </details>
 
         <h3>Who gets to use it?</h3>
 
@@ -1130,13 +1198,22 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
   window.addEventListener('resize', updateProgress, { passive: true });
   updateProgress();
 
+  // Preserve direct links to the chart inside the optional comparison.
+  function showLinkedChart() {
+    if (location.hash !== '#figure-2') return;
+    document.getElementById('public-scores').open = true;
+    document.getElementById('figure-2').scrollIntoView({behavior: 'instant'});
+  }
+  showLinkedChart();
+  window.addEventListener('hashchange', showLinkedChart);
+
   // Figure: highlight one part at a time
   var captions = {
     all: 'Four parts on one desktop. The plain lines stay inside the machine. The lines through the Gateway show traffic leaving through Tor.',
-    inference: 'The model runs on the graphics card. It reads the conversation and proposes the next action. The shell that carries it out is in the Workstation.',
-    bridge: 'The local bridge. Prompts go in and answers come out. It exposes the inference endpoint and nothing else, and it never leaves the machine.',
+    inference: 'The model runs on the physical PC, using the graphics card, main memory and drive. It reads the conversation and proposes the next action. The shell that carries it out is in the Workstation.',
+    bridge: 'The local bridge. The agent sends a prompt to the model on the host PC and gets the answer back. Both stay on this machine.',
     workstation: 'The Workstation. This is where the agent lives and acts, with a full shell. Its internet traffic has to go through the Gateway.',
-    gateway: 'The Gateway. It runs the Tor client and a strict firewall. Traffic from the Workstation goes into Tor here. Anything that tries another route is dropped.'
+    gateway: 'The Gateway. It runs the Tor client and a strict firewall. Web requests go through Tor here. Prompts go directly to the model on the host over the local bridge.'
   };
   var figures = document.querySelectorAll('.arch');
   var nodes = document.querySelectorAll('.arch-node');
@@ -1206,10 +1283,10 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
   });
 
   // Spoken audio companion (preload=none, localStorage resume, 4 probed chapters)
-  var AUDIO_CHAPTERS = [{"num": 1, "short": "What changed", "title": "1. What Changed", "start": 0.0}, {"num": 2, "short": "Where the work happens", "title": "2. Where the Work Happens", "start": 191.7}, {"num": 3, "short": "What the tests proved", "title": "3. What the Tests Proved", "start": 426.78}, {"num": 4, "short": "Where this leaves us", "title": "4. Where This Leaves Us", "start": 729.12}];
-  var AUDIO_FALLBACK_DUR = 946.81;
+  var AUDIO_CHAPTERS = [{"num": 1, "short": "What changed", "title": "1. What Changed", "start": 0.0}, {"num": 2, "short": "Where the work happens", "title": "2. Where the Work Happens", "start": 132.09}, {"num": 3, "short": "What the tests proved", "title": "3. What the Tests Proved", "start": 224.08}, {"num": 4, "short": "Where this leaves us", "title": "4. Where This Leaves Us", "start": 421.93}];
+  var AUDIO_FALLBACK_DUR = 533.93;
   var AUDIO_SPEEDS = [1, 1.25, 1.5, 2];
-  var AUDIO_STORAGE_KEY = 'fn_tor_agent_audio_pos_v1';
+  var AUDIO_STORAGE_KEY = 'fn_tor_agent_audio_pos_v2';
   var audioSpeedIdx = 0;
   var audioEl = document.getElementById('field-audio');
   var audioPlayBtn = document.getElementById('audio-play');
@@ -1382,6 +1459,9 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
   // Mutual pause between video overview and audio guide
   var videoEl = document.getElementById('field-video');
+  if (videoEl && videoEl.textTracks.length && videoEl.textTracks[0].mode === 'disabled') {
+    videoEl.textTracks[0].mode = 'hidden';
+  }
   if (videoEl && audioEl) {
     videoEl.addEventListener('play', function () {
       if (!audioEl.paused) audioEl.pause();

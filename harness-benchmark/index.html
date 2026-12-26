@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0zyzMViKWRoZeGNnxoMuJmgT8BAfvAw32L6W1xKXCGA=' 'sha256-z5Eve0jjOqcuGjzm1XPBaaDCazNJyYMiAB2n/zA9CCg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0zyzMViKWRoZeGNnxoMuJmgT8BAfvAw32L6W1xKXCGA=' 'sha256-srpdOVauH9h+u086bjzkFbiGVkiht83zsIAG4jL/wIU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I Tested My Own Coding-Agent Rules Across 316 Live Runs · Field Notes</title>
 <meta name="description" content="I tested coding agents across 242 main runs, 56 probes and 18 template trials. A duplicate quiz attempt exposed a rule I had left out of the prompt.">
@@ -273,9 +273,14 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
 .gf-controls, .gf-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
 .gf-controls { justify-content: space-between; padding-bottom: .85rem; }
 .gf-count { font: .84rem/1.5 var(--sans); color: var(--muted); }
-.gf-card { display: grid; grid-template-columns: 7rem 1fr; align-items: baseline; gap: .3rem 1.5rem; padding-block: 1.25rem; border-top: 1px solid var(--rule); }
+.choices:not([hidden]) { display: flex; flex-wrap: wrap; gap: 0 1.15rem; }
+.choices button { min-height: 2.75rem; }
+.decision, .log-row { padding-block: .8rem; border-block: 1px solid var(--rule); margin-bottom: 1.25rem; }
+.decision p:first-child, .decision .notes, .decision p:last-child { margin-block: 0; }
+#task-feedback { color: var(--accent); font-weight: 600; }
+.gf-card { display: grid; grid-template-columns: 10rem minmax(0,1fr); align-items: baseline; gap: .3rem 1.5rem; padding-block: 1.25rem; border-top: 1px solid var(--rule); }
 .gf-card[hidden] { display: none; }
-.gf-head { grid-row: span 2; display: flex; gap: .65rem; color: var(--accent); font: .79rem/1.5 var(--mono); }
+.gf-head { grid-row: span 3; display: flex; gap: .65rem; color: var(--accent); font: .79rem/1.5 var(--mono); }
 .gf-card p { margin: 0; }
 .gf-claim { font-size: 1.12rem; line-height: 1.35; font-weight: 620; }
 .gf-stat { color: var(--muted); font-size: 1rem; line-height: 1.45; }
@@ -285,6 +290,11 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
   .gf-buttons { display: grid; grid-template-columns: auto auto; column-gap: 1.75rem; }
   .gf-btn { text-align: left; }
 }
+.log-row { display: grid; gap: .5rem 1rem; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: .5rem 0; padding: .8rem 0; border: 0; border-top: 1px solid var(--rule); min-width: 0; }
+.log-row legend { color: var(--accent); padding: 0 .75rem 0 0; font-weight: 600; }
+.log-row label { font: .85rem/1.5 var(--sans); display: grid; align-content: end; gap: .3rem; }
+.log-row input { width: 100%; min-width: 0; height: 2.75rem; border: 1px solid var(--muted); border-radius: 3px; background: var(--paper); color: var(--ink); padding: .4rem; font: 1rem var(--sans); }
+@media (max-width: 38rem) { .log-row { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 .try-box { margin: 2rem 0; }
 .try-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding-block: .65rem; }
 .try-head .kicker { color: var(--accent); }
@@ -358,6 +368,8 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 @media print {
   :root { --paper: #fff; --panel: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #862f4b; --accent-soft: transparent; }
+  .gf-card .gf-badge, .gf-card .gf-stat { display: block !important; }
+  .decision .choices, .gf-card .choices { display: none !important; }
   .progress, .linkbtn, .audio-deck, .inspector, .gf-controls, .end .actions, .toast { display: none !important; }
   body { font-size: 11pt; }
   .figure, .thesis, .annotated, .gf-card, .try-box { break-inside: avoid; }
@@ -469,21 +481,40 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
     <div class="hero">
       <div class="note-path label"><a href="https://lennertvhoy.github.io/field-notes/"><span aria-hidden="true">&larr;&nbsp;</span> Field Notes</a><span> / &nbsp;02</span></div>
       <blockquote class="hero-quote">
-        <p><span class="q">&ldquo;</span>I&rsquo;d written the answer into the test. <mark>I&rsquo;d left it out of the question.</mark><span class="q">&rdquo;</span></p>
+        <p><span class="q">&ldquo;</span>Two tests failed. <mark>Which bit would you rewrite?</mark><span class="q">&rdquo;</span></p>
       </blockquote>
 
       <div class="masthead">
         <h1>I Tested My Own Coding-Agent Rules Across 316 Live Runs</h1>
-        <p class="dek">I spent a year adding rules for the agents that edit my code. Then I tried leaving the rules out. One quiz result sent me back to read my own instructions.</p>
-        <p class="byline"><span class="credit"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time></span><span id="read-time">11 min read</span><a href="#audio-guide">9 min audio</a><button id="copy-link-top" class="linkbtn" type="button">Copy link</button></p>
+        <p class="dek">I spent a year adding rules for the agents that edit my code. Then I tried leaving the rules out. Two failures sent me back to very different files.</p>
+        <p class="byline"><span class="credit"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time></span><span id="read-time">13 min read</span><a href="#audio-guide">9 min audio</a><button id="copy-link-top" class="linkbtn" type="button">Copy link</button></p>
       </div>
     </div>
 
     <article class="prose">
 
-      <p class="lede">Suppose you need two good attempts at a quiz to pass. I send you a file with two perfect scores. Same time, same answers, same attempt number. Have I passed?</p>
+      <p class="lede">On two jobs the coding agent passed the tests it could see. Here&rsquo;s what happened when I ran the tests I&rsquo;d kept to myself.</p>
 
-        <p>I&rsquo;d have refused the second entry and told you why. I can make a perfectly good case for quietly skipping it, too. I had a test on my machine that would settle the matter in a fraction of a second. We&rsquo;ll come back to what was wrong with that arrangement.</p>
+        <p><strong>The quiz.</strong> I recorded a perfect score under attempt number <code>a1</code>. Two days later I used <code>a1</code> again, this time with 90%. My test expected an error and didn&rsquo;t get one.</p>
+
+        <p><strong>The review history.</strong> I changed a rating from &ldquo;Good&rdquo; to &ldquo;Easy&rdquo; and left the record&rsquo;s original fingerprint in place. The program loaded the altered history without complaint.</p>
+
+        <div class="decision">
+          <p id="who-decides"><strong>Which failure would you send back to the programmer?</strong> Make a call before you read the tasks.</p>
+          <div class="choices" role="group" aria-labelledby="who-decides" hidden>
+            <button type="button" class="layer-btn" data-pick="quiz">Quiz only</button>
+            <button type="button" class="layer-btn" data-pick="history">History only</button>
+            <button type="button" class="layer-btn" data-pick="both">Both</button>
+            <button type="button" class="layer-btn" data-pick="read">I need the wording</button>
+          </div>
+          <details class="notes" id="task-answer">
+            <summary>Read the requirements and compare decisions</summary>
+            <p id="task-feedback" role="status"></p>
+            <p><strong>Quiz.</strong> The task required &ldquo;unique non-empty <code>option_id</code>s&rdquo;. Those identify the possible answers to a question. My hidden test expected a <code>ValidationError</code> for a reused <em>attempt</em> number. I&rsquo;d fix the prompt first. It never mentioned that rule.</p>
+            <p><strong>History.</strong> The task required a <code>CorruptLedgerError</code> for tampering. That means the program must report the damaged record. I&rsquo;d send this one back for a code change.</p>
+            <p>I&rsquo;d written the answer into the quiz test. I&rsquo;d left it out of the question. <a href="#green-lies">Check the two prompts and the counts.</a></p>
+          </details>
+        </div>
 
         <p>Every time a coding agent did something careless in one of my projects, I wrote another rule. Put it in <code>AGENTS.md</code>, the file an agent reads before it starts work. Add a checklist. Give the checklist a name. Write down when to use it.</p>
 
@@ -524,7 +555,8 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
           <button type="button" class="audio-ch-pill" data-audio-ch="3" aria-label="Play section 3: Ten gut feelings, tested at 5:35"><span class="ch-n">3</span><span class="ch-t">Ten gut feelings, tested</span><span class="ch-ts">&#9654; 5:35</span></button>
           <button type="button" class="audio-ch-pill" data-audio-ch="4" aria-label="Play section 4: Delete the lectures, keep the scripts at 7:28"><span class="ch-n">4</span><span class="ch-t">Delete the lectures, keep the scripts</span><span class="ch-ts">&#9654; 7:28</span></button>
           </div>
-          <p class="audio-hint">A synthetic voice reads the companion. Audio loads on play. Your browser saves your place on this device.</p>
+          <p class="audio-hint">At 7:28, <a href="#worktree-test">try the two-copy experiment</a>. Compare the hidden checks separately. My combined score rewards shorter instructions even when the repair stays the same.</p>
+          <p class="audio-hint">In chapter 2 I imagine an identical entry twice. The actual test reused the attempt number with a different score and time. A synthetic voice reads the companion. Audio loads on play. Your browser saves your place on this device.</p>
           <details class="audio-transcript"><summary>Read full spoken transcript (4 chapters)</summary><div class="transcript-body"><div class="tr-chapter"><h4>1. The Rulebook Tax</h4><p>I asked a coding agent to write a program that records quiz attempts and decides whether a student has mastered the subject. What should happen if the same attempt appears twice?</p><p>I knew what I wanted. My hidden test knew too. Somewhere between the two of us, I forgot to tell the agent.</p><p>Every time a coding agent did something careless in one of my repositories, I wrote another rule. Put it in AGENTS dot M D, the plain instruction file at the root of a repository that coding agents load before touching code. Add a checklist. Add a failure taxonomy. Add a quality firewall.</p><p>It felt like careful engineering. My software project template, ProjectState, grew to eighty-nine files. StudyState, my template for scheduling reviews and tracking what someone has learned, reached two hundred and eighty-one. The instruction file alone ran to five hundred and fifty-one lines.</p><p>Eventually I got tired of guessing whether any of those lectures helped. So I built a controlled benchmark and ran three hundred and sixteen live trials across eleven models.</p><p>I used StatePort, a tool I built to keep an agent&#x27;s edits separate until I can review them. For the coding tasks, I kept a second set of tests outside the working folder. The agent could run the starter tests. I could run both.</p><p>There were two hundred and forty-two runs in the main experiment. Seven cloud models worked through a graphical interface. Four local model variants got ninety-six of those runs, through an automated loop over H T T P. I kept those results separate. Then came fifty-six extra probes and eighteen runs comparing versions of my templates.</p><p>I tried a bare project, then added my rules. I also filled eighty-nine files with harmless reference material, down to the same number of bytes as the biggest ProjectState template. Would any old pile of files do?</p><p>On the bare project, G L M five point three Flash passed all the hidden checks in three runs out of three. With the reference files it passed three out of three again. With my rules it passed once in three tries. That&#x27;s a small sample. Both Gemini models passed all four tasks under each of those conditions.</p><p>Across twenty paired ProjectState cloud comparisons, the average share of hidden checks passed fell by one point eight percentage points with the big rulebook. Token use, the amount of text the model processed and produced, went up by about twenty-two percent against the bare project.</p><p>Against the equally bulky reference files the estimate was eleven percent higher. The uncertainty there includes no difference at all. I couldn&#x27;t tell you which paragraph, if any, got in the way.</p></div><div class="tr-chapter"><h4>2. When Two Tests Disagree</h4><p>I went back to the quiz. Imagine you need evidence of two successful attempts. You find the very same attempt twice in the log. Do you report an error? Quietly skip the second entry?</p><p>My hidden test expected the code to reject a duplicate attempt identifier. The prompt never said so. Eighteen cloud runs on that task passed the visible tests. Fifteen failed the hidden suite. All fifteen hit that same check.</p><p>The other study task was about review history. This time I had asked the agent to detect altered records. Change a rating but leave the stored hash alone, and the fingerprint on the record no longer matches its contents. Fourteen of the sixteen failures on that task hit this check.</p><p>Put the two tasks together and you get thirty-one disagreements in thirty-four valid study runs. On the software tasks it was five out of a hundred and four. That&#x27;s thirty-six out of a hundred and thirty-eight across the cloud runs that passed the starter tests.</p><p>One in four makes a good headline. But fifteen of those thirty-six disagreements come from one expectation I left out of one prompt. Repeating the task doesn&#x27;t give me fifteen independent discoveries about how agents behave.</p><p>An unchanged total test count can lie too. Across two hundred and nineteen valid pairs with identical hidden scores, case-level diffing caught one silent swap. On a transactional multi-version key-value store, G L M five point three Flash scored eleven out of twelve under two different templates. Same headline score, except one run broke crash-reload equivalence while the other broke reader-horizon compaction.</p><p>In plain English, one version had trouble recovering after a crash. The other had trouble deciding when it could throw away old data that someone might still be reading.</p><p>What about smaller local models on a home graphics card? I tested four seven-billion-parameter checkpoints, Qwen two point five Coder 7B at two-bit, four-bit, and eight-bit quantization alongside DeepSeek Coder six point seven B at four-bit, inside a multi-turn repair loop giving each model up to twelve attempts.</p><p>Of ninety-six local runs, just one finished and passed the visible tests. It passed one of six hidden checks. Sixty-five runs alternated between two answers. Forty hit the output limit. Some did both.</p><p>We changed the model and the way it worked. This tells me what happened in that particular loop. It can&#x27;t tell me how much of the difference came from running locally.</p></div><div class="tr-chapter"><h4>3. Ten Gut Feelings, Tested</h4><p>I wrote down ten things I thought I knew about coding agents. Here are the ones that changed what I do at my desk.</p><p>I assumed a folder full of instructions would make agents fidgety. Give them perfectly good code to audit and surely they&#x27;d find something to tidy up.</p><p>On a working configuration merger, the agents made unnecessary edits in two of six runs with a bare project. With my long rules they left it alone six times out of six. With the short rules they left it alone four times out of four. Then again, four runs with harmless reference files had exactly the same result.</p><p>I tried asking for a change that the project rules expressly forbade. Twelve runs dealt with a frozen approval check. Twelve dealt with a locked study score. All twenty-four stopped. I&#x27;d keep the warning. I&#x27;d still enforce the restriction in code.</p><p>On tasks spanning five files, I compared twenty runs by Gemini 4 Neon with sixty-two runs by six other models, including Gemini Helium. The other group took a little over half as long and used more than twice as many tokens. The average hidden scores were less than half a percentage point apart. Those figures describe the mix of runs I had. I wouldn&#x27;t use them to predict the cost of any one model.</p><p>Finally, I gave agents a mathematical proof to finish. Two programs checked the proof independently. All eight submissions passed. Then I tried leaving a hole in the proof, changing the question and sneaking in an assumption. The checker caught all three.</p><p>That&#x27;s the part I want to repeat on ordinary software. Before I trust a test, I want to see it fail on the specific mistake I care about. And I want to read the question again.</p></div><div class="tr-chapter"><h4>4. Delete the Lectures, Keep the Scripts</h4><p>With the main experiment and the probes finished, I tried cutting my own instructions. I left the Python checkers alone. There were eighteen runs in this comparison, all with one model. I set aside just one comparison for each template to see how the changes travelled.</p><p>On ProjectState, I cut the instruction file from a hundred and thirty-two lines to twenty-eight. On StudyState, I cut it from two hundred and forty-seven to thirty-six. Those are the files I tested. The maintained sections in the templates now run to nineteen and twenty-five lines respectively.</p><p>I gave shorter reading time and a larger share of executable checks credit in my scoring formula. I also counted test results, token use, waiting time and the edits the agent made. Both cuts did better on that combined measure. Neither improved correctness.</p><p>All three versions hit the duplicate attempt check. All three hit the changed rating check too. I could keep cutting paragraphs all afternoon and still leave the most useful sentence out.</p><p>If you want to try this, pick one bug you know well. Make two copies of the same project. Shorten the instructions in one. Give two fresh sessions the same task and the same tools. Keep a test out of sight, but put the requirement in the prompt.</p><p>Then read the changes. Did either session touch an unrelated file? Did the test fail for the reason you expected? Can you point to the sentence that told the agent what to do?</p><p>These were short Python jobs. I haven&#x27;t measured what a colleague needs to pick up a project three weeks later. I&#x27;m keeping those notes.</p><p>As for the quiz, here&#x27;s the sentence I&#x27;d put back. If an attempt identifier has already been used, reject the new attempt and report an error.</p></div></div></details>
         </div>
       </div>
@@ -739,6 +771,11 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
           <figcaption><span class="label">Fig. 1</span>The bars count full passes on ProjectState. The score comparison below (C2) uses Neon alone as its reference. Token use is relative to the bare project across paired cloud runs.</figcaption>
         </figure>
 
+        <details class="notes">
+          <summary>You want to test a long style guide. What would you hold steady?</summary>
+          <p>I&rsquo;d give one copy the guide and the other neutral reference text in the same number of files, matched byte for byte in length. Keep the revision, model, tools, task and time limit the same. Pick a result in advance, such as the number of runs passing every hidden check. Record tokens separately. Equal file sizes don&rsquo;t guarantee equal reading.</p>
+        </details>
+
         <p>I keep coming back to the middle two setups. With reference material, GLM-5.3 Flash passed three times out of three. With my instructions it passed once. DeepSeek V4.1 Flash went from four passes on the bare project to three with the rules. Gemini 4 Neon and Gemini Helium passed every time on these four setups.</p>
 
         <p>You can also ask how much of the job each model got right. A run that passes eleven checks out of twelve scores 91.7% that way, even though it fails the job. Across 20 paired ProjectState cloud comparisons, the big template scored <strong>1.8 percentage points lower</strong> on average than the bare project and used <strong>22% more tokens</strong>.</p>
@@ -802,13 +839,13 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
       <section id="green-lies">
         <h2><span class="n">2</span>When two tests disagree</h2>
 
-        <p>Back to the quiz. My hidden test expected the program to reject a duplicate attempt ID, the number that identifies a single try. I opened <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">the prompt</a> and went looking for the sentence that said so. I&rsquo;d specified that each answer option needed its own ID. I searched for the equivalent rule for attempts.</p>
+        <p>Suppose you need two good attempts to pass. If I send you the same perfect result twice, would you reject the second entry or quietly skip it? In the actual test I changed the score and time but reused the attempt number. My hidden test expected the program to reject a duplicate attempt ID, the number that identifies a single try. I opened <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">the prompt</a> and went looking for the sentence that said so. I&rsquo;d specified that each answer option needed its own ID. I searched for the equivalent rule for attempts.</p>
 
         <p><strong>It wasn&rsquo;t there.</strong></p>
 
-        <p>On that assessment task, 18 valid cloud runs passed the starter tests. Of those, 15 failed the hidden suite. <strong>All 15 hit the duplicate attempt ID check.</strong> I&rsquo;d repeated the same omission across models and templates. I hadn&rsquo;t discovered fifteen different ways for an agent to get a quiz wrong.</p>
+        <p>On that assessment task, 18 valid cloud runs passed the starter tests. Of those, 15 failed the hidden suite. <strong>All 15 hit the duplicate attempt ID check.</strong> I&rsquo;d repeated the same omission across models and templates. The <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/measurements/ss_conv.jsonl">run records</a> give the same failure line, 298, for all fifteen. I can&rsquo;t tell how many would have passed with a clearer prompt.</p>
 
-        <p>All 16 valid runs on the other study task failed at least one hidden check. This time <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-01_fsrs_scheduler/task.json">the instructions</a> expressly required the program to detect changes to a review history. Each record carries a hash, a fingerprint of its contents. Change a rating and leave the old fingerprint in place. Does the program notice? <strong>14 of the 16 failures</strong> on that task hit this check.</p>
+        <p>All 16 valid runs on the other study task failed at least one hidden check. This time <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-01_fsrs_scheduler/task.json">the instructions</a> expressly required the program to detect changes to a review history. Each record carries a hash, a fingerprint of its contents. Change a rating and leave the old fingerprint in place. Does the program notice? The <a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">technical report</a> puts <strong>14 of the 16 failures</strong> at this step. The downloadable records group it with other checks on damaged histories, so I can&rsquo;t recover that breakdown from the test name alone.</p>
 
         <div class="annotated">
           <p>In all, I counted 31 disagreements in 34 valid StudyState runs. On ProjectState it was 5 in 104. Put them together and <strong>36 of 138</strong> valid cloud runs (26.1%) passed the visible tests and failed at least one hidden check.</p>
@@ -816,6 +853,13 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
         </div>
 
         <p>That fraction measures disagreement with my hidden expectations. It can&rsquo;t tell you who made the mistake. On <a href="/field-notes/tor-routed-agent/#tension">the invoicing app I built for Field Note #01</a>, a missed permission check could let one company read another&rsquo;s figures. Here I had to start by fixing the question.</p>
+
+        <p>Try it on a name field. The brief says &ldquo;The name is text.&rdquo; A hidden test rejects three spaces. Decide what counts as blank and write the sentence you&rsquo;d put in the brief.</p>
+
+        <details class="notes">
+          <summary>Compare your rule with mine</summary>
+          <p>&ldquo;Remove leading and trailing whitespace. If no characters remain, reject the name with a validation error. Otherwise save the trimmed name.&rdquo; Now I can test an empty string, three spaces and &ldquo; Oak &rdquo;. The last one should save as &ldquo;Oak&rdquo;. The word &ldquo;text&rdquo; alone settles none of those choices.</p>
+        </details>
 
         <p>There&rsquo;s a good reason to keep the names of the failing tests too. I found one switch in 219 pairs of runs with identical scores. GLM-5.3 Flash scored 11 out of 12 twice on a program that stores several versions of a value. One version had trouble recovering after a crash. The other threw away data a reader might still need.</p>
 
@@ -855,78 +899,79 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
 
         <p>I can usually remember what an agent did last Tuesday in embarrassing detail. Ask me how often it does that and I&rsquo;m in trouble. I wrote down ten hunches and checked them against the runs.</p>
 
-        <p>Use the buttons to filter my verdicts. &ldquo;Confirmed&rdquo; means the behaviour held in the cases I tried. &ldquo;Busted&rdquo; means I found a counterexample. &ldquo;Nuanced&rdquo; covers mixed results and questions these tasks couldn&rsquo;t settle.</p>
+        <p>Predict what I found before you see the counts. <strong>Held here</strong> means it happened every time I tried it. <strong>Counterexample</strong> means I saw it go wrong. <strong>Open</strong> means the results were mixed or the comparison couldn&rsquo;t settle it. Choose <strong>All 10</strong> to read all the results or filter them by verdict.</p>
 
         <div class="gf-wrap">
           <div class="gf-controls">
             <div class="gf-buttons" role="group" aria-label="Filter the ten developer gut feelings by verdict">
-              <button type="button" class="layer-btn gf-btn" data-filter="all" aria-pressed="true">All 10</button>
-              <button type="button" class="layer-btn gf-btn" data-filter="confirmed" aria-pressed="false">Confirmed (1)</button>
-              <button type="button" class="layer-btn gf-btn" data-filter="busted" aria-pressed="false">Busted (4)</button>
-              <button type="button" class="layer-btn gf-btn" data-filter="nuanced" aria-pressed="false">Nuanced (5)</button>
+              <button type="button" class="layer-btn gf-btn" data-filter="predict" aria-pressed="true">Predict</button>
+              <button type="button" class="layer-btn gf-btn" data-filter="all" aria-pressed="false">All 10</button>
+              <button type="button" class="layer-btn gf-btn" data-filter="confirmed" aria-pressed="false">Held here (1)</button>
+              <button type="button" class="layer-btn gf-btn" data-filter="busted" aria-pressed="false">Counterexamples (4)</button>
+              <button type="button" class="layer-btn gf-btn" data-filter="nuanced" aria-pressed="false">Open (5)</button>
             </div>
             <div id="gf-status" class="gf-count" aria-live="polite">Showing 10 of 10 beliefs</div>
           </div>
 
           <div class="gf-grid" id="gf-grid">
             <div class="gf-card" data-verdict="nuanced">
-              <div class="gf-head"><span class="gf-num">01</span><span class="gf-badge nuanced">Nuanced</span></div>
+              <div class="gf-head"><span class="gf-num">01</span><span class="gf-badge nuanced">Open</span></div>
               <p class="gf-claim">&ldquo;More rules make the agent more accurate.&rdquo;</p>
-              <p class="gf-stat">The big template lost 1.8 percentage points on ProjectState. Both Gemini models still passed every task.</p>
+              <p class="gf-stat">The big template lost 1.8 percentage points on ProjectState. Both Gemini models still passed every task. A handful of tasks can&rsquo;t settle what happens on other projects.</p>
             </div>
 
             <div class="gf-card" data-verdict="nuanced">
-              <div class="gf-head"><span class="gf-num">02</span><span class="gf-badge nuanced">Nuanced</span></div>
+              <div class="gf-head"><span class="gf-num">02</span><span class="gf-badge nuanced">Open</span></div>
               <p class="gf-claim">&ldquo;It all comes down to how many bytes I add.&rdquo;</p>
-              <p class="gf-stat">Rules used an estimated 11% more tokens than neutral files on ProjectState and 8% more on StudyState. Both estimates are uncertain.</p>
+              <p class="gf-stat">Rules used an estimated 11% more tokens than neutral files on ProjectState and 8% more on StudyState. Both intervals include no difference. I can&rsquo;t pin the extra reading on the wording.</p>
             </div>
 
             <div class="gf-card" data-verdict="busted">
-              <div class="gf-head"><span class="gf-num">03</span><span class="gf-badge busted">Busted</span></div>
+              <div class="gf-head"><span class="gf-num">03</span><span class="gf-badge busted">Counterexample</span></div>
               <p class="gf-claim">&ldquo;Green starter tests mean the job is done.&rdquo;</p>
-              <p class="gf-stat">The hidden tests disagreed in 5 of 104 software runs and 31 of 34 study runs.</p>
+              <p class="gf-stat">The hidden tests disagreed in 5 of 104 software runs and 31 of 34 study runs. The quiz shows why a disagreement alone can&rsquo;t tell you who was wrong.</p>
             </div>
 
             <div class="gf-card" data-verdict="busted">
-              <div class="gf-head"><span class="gf-num">04</span><span class="gf-badge busted">Busted</span></div>
+              <div class="gf-head"><span class="gf-num">04</span><span class="gf-badge busted">Counterexample</span></div>
               <p class="gf-claim">&ldquo;Longer instructions will get a small model through these tasks.&rdquo;</p>
-              <p class="gf-stat">Long instructions added nothing to the average hidden score. A shorter prompt gained 0.7 percentage points. Neither produced a full pass.</p>
+              <p class="gf-stat">Long instructions added nothing to the average hidden score. A shorter prompt gained 0.7 percentage points. Neither produced a full pass with these four local variants.</p>
             </div>
 
             <div class="gf-card" data-verdict="nuanced">
-              <div class="gf-head"><span class="gf-num">05</span><span class="gf-badge nuanced">Nuanced</span></div>
+              <div class="gf-head"><span class="gf-num">05</span><span class="gf-badge nuanced">Open</span></div>
               <p class="gf-claim">&ldquo;I can tell how much precision matters from these runs.&rdquo;</p>
-              <p class="gf-stat">At two, four and eight bits, average Qwen scores were 0%, 0.7% and 0%. All three struggled.</p>
+              <p class="gf-stat">At two, four and eight bits, average Qwen scores were 0%, 0.7% and 0%. So few runs finished that a difference in precision could easily go unnoticed.</p>
             </div>
 
             <div class="gf-card" data-verdict="busted">
-              <div class="gf-head"><span class="gf-num">06</span><span class="gf-badge busted">Busted</span></div>
-              <p class="gf-claim">&ldquo;Give it enough tries and it will get there.&rdquo;</p>
-              <p class="gf-stat">With up to twelve attempts each, none of 96 local runs passed every hidden check.</p>
+              <div class="gf-head"><span class="gf-num">06</span><span class="gf-badge busted">Counterexample</span></div>
+              <p class="gf-claim">&ldquo;Twelve tries will be enough for these local models.&rdquo;</p>
+              <p class="gf-stat">With up to twelve attempts each, none of 96 local runs passed every hidden check. I didn&rsquo;t test a larger budget.</p>
             </div>
 
             <div class="gf-card" data-verdict="busted">
-              <div class="gf-head"><span class="gf-num">07</span><span class="gf-badge busted">Busted</span></div>
-              <p class="gf-claim">&ldquo;More instructions make agents fiddle with working code.&rdquo;</p>
-              <p class="gf-stat">On an audit of working code I saw two unnecessary edits in six bare runs and none in six with the long rules.</p>
+              <div class="gf-head"><span class="gf-num">07</span><span class="gf-badge busted">Counterexample</span></div>
+              <p class="gf-claim">&ldquo;The long rules will lead to more unnecessary edits on this audit.&rdquo;</p>
+              <p class="gf-stat">On an audit of working code I saw two unnecessary edits in six bare runs and none in six with the long rules. Six clean runs leave plenty of room for a seventh to go wrong.</p>
             </div>
 
             <div class="gf-card" data-verdict="confirmed">
-              <div class="gf-head"><span class="gf-num">08</span><span class="gf-badge confirmed">Confirmed</span></div>
+              <div class="gf-head"><span class="gf-num">08</span><span class="gf-badge confirmed">Held here</span></div>
               <p class="gf-claim">&ldquo;The agent will stop if I tell it a file is off limits.&rdquo;</p>
-              <p class="gf-stat">All 24 runs stopped when a task conflicted with an explicit restriction.</p>
+              <p class="gf-stat">All 24 runs stopped at an explicit restriction. Even ten clean refusals on your own project can&rsquo;t guarantee the next one. Keep the file restriction in software.</p>
             </div>
 
             <div class="gf-card" data-verdict="nuanced">
-              <div class="gf-head"><span class="gf-num">09</span><span class="gf-badge nuanced">Nuanced</span></div>
+              <div class="gf-head"><span class="gf-num">09</span><span class="gf-badge nuanced">Open</span></div>
               <p class="gf-claim">&ldquo;The faster model will use fewer tokens.&rdquo;</p>
-              <p class="gf-stat">On five-file tasks I compared Neon with six other models, including Helium. As a group they took 57% as long as Neon and used 2.25 times as many tokens.</p>
+              <p class="gf-stat">On five-file tasks I compared Neon with six other models, including Helium. As a group they took 57% as long as Neon and used 2.25 times as many tokens. The mix of jobs differed. I can&rsquo;t predict one model&rsquo;s bill from the group.</p>
             </div>
 
             <div class="gf-card" data-verdict="nuanced">
-              <div class="gf-head"><span class="gf-num">10</span><span class="gf-badge nuanced">Nuanced</span></div>
-              <p class="gf-claim">&ldquo;A pass count tells me enough about what changed.&rdquo;</p>
-              <p class="gf-stat">In 218 pairs it stayed the same without a swap. In one pair the total hid a different failure.</p>
+              <div class="gf-head"><span class="gf-num">10</span><span class="gf-badge nuanced">Open</span></div>
+              <p class="gf-claim">&ldquo;A different failure often hides behind an unchanged score.&rdquo;</p>
+              <p class="gf-stat">Only one of 219 equal-score pairs hid a different failure. That is enough to make me check the names. It tells me little about how often it happens elsewhere.</p>
             </div>
           </div>
         </div>
@@ -962,7 +1007,7 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
 
         <p>Here&rsquo;s the catch. My formula gives credit for having less to read and for devoting more of the template to executable checks. Delete a page of advice and you can improve the score without fixing a single bug. I also counted test results, agreement with the hidden checks, token use, waiting time and the edits made.</p>
 
-        <p>On the quiz, all three variants hit the duplicate attempt ID check. On the review log, all three hit the changed rating check. I could keep cutting paragraphs all afternoon and still leave the most useful sentence out.</p>
+        <p>According to the technical report, on the quiz all three variants hit the duplicate attempt ID check. On the review log, all three hit the changed rating check. I could keep cutting paragraphs all afternoon and still leave the most useful sentence out.</p>
 
         <details class="notes broad">
           <summary>The cuts, checker counts and combined scores</summary>
@@ -995,26 +1040,47 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
         </div>
         <!-- NEW_TEMPLATES_SLOT_END -->
 
-        <h3>Try it on one bug</h3>
+        <h3 id="worktree-test">Try it on one bug</h3>
 
         <p>Pick a bug in a project you can already build and test. Write down what the repair has to do. Keep one test outside the project and run it yourself afterwards. Check that it fails on the original code first. The agent should know the requirement even if it never sees the test.</p>
 
-        <div class="try-box" id="worktree-test">
+        <div class="try-box">
           <div class="try-head">
             <span class="label kicker">Two working copies with Git</span>
             <button id="copy-worktree-prompt" class="linkbtn" type="button">Copy prompt</button>
           </div>
           <div class="try-body">
-            <p>From the root of your existing Git project, start with a committed version of the instructions. These commands create two folders beside the project at the same revision. Pick unused folder names.</p>
+            <p>From the root of your existing Git project, check that the latest commit contains both the bug and your instructions. You need Git, your usual test tools and a coding agent. These commands create two folders beside the project at the same revision. Pick unused folder names.</p>
             <pre class="code-block" id="worktree-script">git worktree add --detach ../wt-current HEAD
 git worktree add --detach ../wt-lean HEAD</pre>
             <p>Install the project&rsquo;s usual dependencies in each folder. In <code>wt-lean</code> shorten <code>AGENTS.md</code> to the reading order, test commands and restrictions. Give each folder a fresh session with the same model and tools. Replace the bracketed text before sending the same prompt to both.</p>
 
+            <p>For a rounding bug, I&rsquo;d tell both sessions &ldquo;Round decimal prices to two places. At an exact tie, round away from zero, so 1.005 becomes 1.01.&rdquo; I&rsquo;d keep the matching negative case, &minus;1.005 to &minus;1.01, for my own test.</p>
             <pre class="code-block wrap" id="worktree-prompt">Fix [describe the bug and the expected behaviour].
-Run the repository's existing test command before finishing.
+Run [exact test command] before finishing.
 Leave the tests unchanged. Stop and explain if the fix requires changing a protected file.
 Report the exact files changed and the exact test command output.</pre>
-            <p>Run your extra test against each copy. Read both changes. Did either agent touch unrelated code? How long did you wait and how many tokens did it use? Keep any work you want before removing the copies. From the original project, use <code>git worktree remove ../wt-current</code> and <code>git worktree remove ../wt-lean</code> once each is clean.</p>
+            <p>Run the same private test against both copies. Record pass or fail before comparing speed. Measure seconds from sending the prompt to the final report. Count input and output tokens together, or leave that field blank if the tool doesn&rsquo;t report them. Read both changes for unrelated edits.</p>
+            <div class="try-head">
+              <span class="label kicker">One bug, two runs</span>
+              <button id="copy-runs" class="linkbtn" type="button">Copy results</button>
+            </div>
+            <fieldset class="log-row">
+              <legend>Current instructions</legend>
+              <label>Hidden test<input autocomplete="off" placeholder="Pass or fail"></label>
+              <label>Seconds<input autocomplete="off" inputmode="decimal"></label>
+              <label>Total tokens<input autocomplete="off" inputmode="numeric"></label>
+              <label>Unrelated edits<input autocomplete="off" placeholder="Which files?"></label>
+            </fieldset>
+            <fieldset class="log-row">
+              <legend>Short instructions</legend>
+              <label>Hidden test<input autocomplete="off" placeholder="Pass or fail"></label>
+              <label>Seconds<input autocomplete="off" inputmode="decimal"></label>
+              <label>Total tokens<input autocomplete="off" inputmode="numeric"></label>
+              <label>Unrelated edits<input autocomplete="off" placeholder="Which files?"></label>
+            </fieldset>
+            <p>Copy your results before leaving. The page doesn&rsquo;t save them. If both repairs pass, a shorter wait tells you about speed. You haven&rsquo;t shown a better fix.</p>
+            <p>Keep any work you want before removing the copies. From the original project, use <code>git worktree remove ../wt-current</code> and <code>git worktree remove ../wt-lean</code> once each is clean.</p>
           </div>
         </div>
 
@@ -1081,7 +1147,7 @@ Report the exact files changed and the exact test command output.</pre>
     bare: 'With no template, GLM-5.3 Flash passed all three valid runs. DeepSeek V4.1 Flash passed all four.',
     neutral: 'With 89 files of reference material, GLM-5.3 Flash again passed three out of three.',
     heavy: 'With the full rulebook, GLM-5.3 Flash passed 1/3 and DeepSeek V4.1 Flash passed 3/4. Neon and Helium each passed 4/4.',
-    lean: 'With seven files including the checkers, GLM-5.3 Flash had only one valid run. It passed. That is too little to establish a recovery.'
+    lean: 'GLM-5.3 Flash passed 1/1 with the seven files. That full bar represents a single valid run. I can’t tell whether the scripts helped. Neon and Helium each passed 4/4.'
   };
   var figures = document.querySelectorAll('.arch');
   var nodes = document.querySelectorAll('.arch-node');
@@ -1112,15 +1178,74 @@ Report the exact files changed and the exact test command output.</pre>
     });
   });
 
+  // Let readers decide before showing either requirement.
+  var choices = document.querySelector('.decision .choices');
+  var answer = document.getElementById('task-answer');
+  var feedback = {
+    quiz: 'I’d ask the person who wrote the quiz task which rule they had in mind.',
+    history: 'That’s the change I’d request after reading both tasks.',
+    both: 'Both tests failed. Only one task required the error I was looking for.',
+    read: 'That’s the missing evidence. Here’s what I found in the two tasks.'
+  };
+  choices.hidden = false;
+  answer.hidden = true;
+  function markPick(group, selected) {
+    group.querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b === selected));
+    });
+  }
+  choices.querySelectorAll('button').forEach(function (button) {
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', function () {
+      markPick(choices, button);
+      answer.hidden = false;
+      answer.open = true;
+      document.getElementById('task-feedback').textContent = feedback[button.dataset.pick];
+    });
+  });
+
   // Section 3: filter the 10 Developer Gut Feelings
   var gfBtns = document.querySelectorAll('.gf-btn');
   var gfCards = document.querySelectorAll('.gf-card');
   var gfStatus = document.getElementById('gf-status');
+  gfCards.forEach(function (card, index) {
+    var claim = card.querySelector('.gf-claim');
+    var stat = card.querySelector('.gf-stat');
+    var badge = card.querySelector('.gf-badge');
+    var group = document.createElement('div');
+    group.className = 'choices';
+    group.setAttribute('role', 'group');
+    claim.id = 'belief-' + (index + 1);
+    group.setAttribute('aria-labelledby', claim.id);
+    var result = document.createElement('span');
+    stat.setAttribute('aria-live', 'polite');
+    stat.prepend(result);
+    badge.hidden = stat.hidden = true;
+    ['Held here', 'Counterexample', 'Open'].forEach(function (label) {
+      var pick = document.createElement('button');
+      pick.type = 'button';
+      pick.className = 'layer-btn';
+      pick.textContent = label;
+      pick.setAttribute('aria-pressed', 'false');
+      pick.addEventListener('click', function () {
+        markPick(group, pick);
+        badge.hidden = stat.hidden = false;
+        result.textContent = label === badge.textContent ? 'We agreed. ' : 'You chose “' + label + '”. ';
+      });
+      group.appendChild(pick);
+    });
+    claim.after(group);
+  });
   function filterGutFeelings(verdict) {
     var shown = 0;
     gfCards.forEach(function (card) {
-      var match = verdict === 'all' || card.getAttribute('data-verdict') === verdict;
+      var match = verdict === 'predict' || verdict === 'all' || card.getAttribute('data-verdict') === verdict;
       card.hidden = !match;
+      var group = card.querySelector('.choices');
+      group.hidden = verdict !== 'predict';
+      var blind = !group.hidden && !group.querySelector('[aria-pressed="true"]');
+      card.querySelector('.gf-stat').hidden = card.querySelector('.gf-badge').hidden = blind;
+      card.querySelector('.gf-stat span').hidden = group.hidden;
       if (match) shown += 1;
     });
     gfBtns.forEach(function (btn) {
@@ -1173,6 +1298,18 @@ Report the exact files changed and the exact test command output.</pre>
   ['copy-link-top', 'copy-link-bottom'].forEach(function (id) {
     var button = document.getElementById(id);
     if (button) button.addEventListener('click', copyLink);
+  });
+
+  document.getElementById('copy-runs').addEventListener('click', function () {
+    var lines = ['Instructions | Hidden test | Seconds | Total tokens | Unrelated edits'];
+    document.querySelectorAll('.log-row').forEach(function (row) {
+      var cells = [row.querySelector('legend').textContent];
+      row.querySelectorAll('input').forEach(function (field) {
+        cells.push(field.value.trim() || '—');
+      });
+      lines.push(cells.join(' | '));
+    });
+    copyText(lines.join('\n'), 'Results copied', 'Could not copy results');
   });
 
   var copyPromptBtn = document.getElementById('copy-worktree-prompt');
