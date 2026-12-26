@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0zyzMViKWRoZeGNnxoMuJmgT8BAfvAw32L6W1xKXCGA=' 'sha256-oc7wcoUueGr75dbVsA+ImESHKht0DZPejoHD5o6RsHM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>I Tested My Own Coding-Agent Rules Across 316 Live Runs · Field Notes</title>
-<meta name="description" content="I tested coding agents across 242 main runs, 56 probes and 18 template trials. A duplicate quiz attempt exposed a rule I had left out of the prompt.">
+<title>Why Passing Tests Can Miss a Bug · Field Notes</title>
+<meta name="description" content="When a hidden test fails, should you rewrite the code or the assignment? Compare two tasks where a coding agent passed every visible test.">
 <meta name="author" content="Lennert Van Hoyweghen">
 <link rel="canonical" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">
 
 <!-- Link previews (LinkedIn and others) -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Field notes · Lennert Van Hoyweghen">
-<meta property="og:title" content="I Tested My Own Coding-Agent Rules Across 316 Live Runs · Field Notes">
-<meta property="og:description" content="I tested coding agents across 242 main runs, 56 probes and 18 template trials. A duplicate quiz attempt exposed a rule I had left out of the prompt.">
+<meta property="og:title" content="Why Passing Tests Can Miss a Bug · Field Notes">
+<meta property="og:description" content="When a hidden test fails, should you rewrite the code or the assignment? Compare two tasks where a coding agent passed every visible test.">
 <meta property="og:url" content="https://lennertvhoy.github.io/field-notes/harness-benchmark/">
 <meta property="og:image" content="https://lennertvhoy.github.io/field-notes/harness-benchmark/card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="I’d written the answer into the test. I’d left it out of the question.">
+<meta property="og:image:alt" content="“Hide the test case. Spell out the rule.” Why Passing Tests Can Miss a Bug">
 <meta property="article:published_time" content="2026-12-26">
 <meta property="article:author" content="Lennert Van Hoyweghen">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230d1422'/%3E%3Cpath d='M9 16h14' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='7' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='25' cy='16' r='3.2' fill='%2393b4ff' stroke='%2393b4ff' stroke-width='2'/%3E%3C/svg%3E">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"I Tested My Own Coding-Agent Rules Across 316 Live Runs · Field Notes","author":{"@type":"Person","name":"Lennert Van Hoyweghen","url":"https://lennertvhoy.github.io/"},"datePublished":"2026-12-26","url":"https://lennertvhoy.github.io/field-notes/harness-benchmark/","image":"https://lennertvhoy.github.io/field-notes/harness-benchmark/card.png"}
+{"@context":"https://schema.org","@type":"Article","headline":"Why Passing Tests Can Miss a Bug","description":"When a hidden test fails, should you rewrite the code or the assignment? Compare two tasks where a coding agent passed every visible test.","author":{"@type":"Person","name":"Lennert Van Hoyweghen","url":"https://lennertvhoy.github.io/"},"datePublished":"2026-12-26","url":"https://lennertvhoy.github.io/field-notes/harness-benchmark/","image":"https://lennertvhoy.github.io/field-notes/harness-benchmark/card.png"}
 </script>
 
 <script>
@@ -563,7 +563,7 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
     <div class="hero">
       <div class="note-path label"><a href="https://lennertvhoy.github.io/field-notes/"><span aria-hidden="true">&larr;&nbsp;</span> Field Notes</a><span> / &nbsp;02</span></div>
       <blockquote class="hero-quote">
-        <p><span class="q">&ldquo;</span>Two tests failed. <mark>Which bit would you rewrite?</mark><span class="q">&rdquo;</span></p>
+        <p><span class="q">&ldquo;</span>Hide the test case. <mark>Spell out the rule.</mark><span class="q">&rdquo;</span></p>
       </blockquote>
 
       <svg class="spot" aria-hidden="true" viewBox="0 0 300 192" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
@@ -598,8 +598,8 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
         <path stroke="var(--accent)" d="M190 170q-32 8-83 9t-49 5q22-3 84-3" stroke-width="2.6"/>
       </svg>
       <div class="masthead">
-        <h1>I Tested My Own Coding-Agent Rules Across 316 Live Runs</h1>
-        <p class="dek">I spent a year adding rules for the agents that edit my code. Then I tried leaving the rules out. Two failures sent me back to very different files.</p>
+        <h1>Why Passing Tests Can Miss a Bug</h1>
+        <p class="dek">Suppose you test a form by saving the name &ldquo;Oak&rdquo;. It works. Try three spaces and it saves those too. Your first test only covered a valid name.</p>
         <p class="byline"><span class="credit"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time></span><span id="read-time">13 min read</span><a href="#audio-guide">9 min audio</a><button id="copy-link-top" class="linkbtn" type="button">Copy link</button></p>
       </div>
       <details class="chapters" id="chapters" open>
@@ -617,7 +617,9 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
 
     <article class="prose">
 
-      <p class="lede">On two jobs the coding agent passed the tests it could see. Here&rsquo;s what happened when I ran the tests I&rsquo;d kept to myself.</p>
+      <p class="lede">Tell the programmer to reject names made up entirely of spaces. You can keep the exact example to yourself and run it later as a hidden test. If the assignment never mentioned blank names, you may need to fix the instructions first.</p>
+
+        <p>I gave a coding agent two jobs. It passed every test it could see. When I ran my hidden checks, <strong>both jobs failed.</strong></p>
 
         <p><strong>The quiz.</strong> I recorded a perfect score under attempt number <code>a1</code>. Two days later I used <code>a1</code> again, this time with 90%. My test expected an error and didn&rsquo;t get one.</p>
 
@@ -640,11 +642,13 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
           </details>
         </div>
 
+        <p>I spent a year adding rules for the agents that edit my code. Then I tried leaving the rules out. Two failures sent me back to very different files.</p>
+
         <p>Every time a coding agent did something careless in one of my projects, I wrote another rule. Put it in <code>AGENTS.md</code>, the file an agent reads before it starts work. Add a checklist. Give the checklist a name. Write down when to use it.</p>
 
         <p>It felt like careful engineering. My template for software projects, <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a>, grew to 89 files. <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a>, my template for scheduling reviews and tracking what someone has learnt, reached 281. The instruction file alone ran to 551 lines.</p>
 
-        <p>I wanted to know what I was getting for all that typing. I tried 11 model variants on short tasks, mostly involving Python. The templates and the tests are public. You can read the results here without installing anything. If you write instructions for a coding agent, there&rsquo;s a <a href="#worktree-test">small version you can try on your own project</a>.</p>
+        <p>I wanted to know what I was getting for all that typing. Across 316 runs I tried 11 model variants on short tasks, mostly involving Python. The templates and the tests are public. You can read the results here without installing anything. If you write instructions for a coding agent, there&rsquo;s a <a href="#worktree-test">small version you can try on your own project</a>.</p>
 
       <div id="audio-guide" class="audio-deck" role="region" aria-label="Spoken audio companion">
         <div class="audio-head">
@@ -696,6 +700,8 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
           <h2><span class="n">1</span>The rulebook tax</h2>
           <a href="#chapters">Chapters &uarr;</a>
         </div>
+
+        <p>If an agent takes longer to fix a bug with a thick rulebook, how much time did it spend just wading through the files? Try giving it the same amount of reading without the rules.</p>
 
         <p>I used <a href="/StatePort-Site/">StatePort</a>, a tool I built to keep an agent&rsquo;s changes separate on Linux until I can look them over. For each repair the agent could run the starter tests in the project. I kept a second set of tests outside its working folder and ran those on the result.</p>
 
@@ -982,7 +988,7 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
 
         <p>That fraction measures disagreement with my hidden expectations. It can&rsquo;t tell you who made the mistake. On <a href="/field-notes/tor-routed-agent/#tension">the invoicing app I built for Field Note #01</a>, a missed permission check could let one company read another&rsquo;s figures. Here I had to start by fixing the question.</p>
 
-        <p>Try it on a name field. The brief says &ldquo;The name is text.&rdquo; A hidden test rejects three spaces. Decide what counts as blank and write the sentence you&rsquo;d put in the brief.</p>
+        <p>Back to the name field. The brief says &ldquo;The name is text.&rdquo; A hidden test rejects three spaces. Decide what counts as blank and write the sentence you&rsquo;d put in the brief.</p>
 
         <details class="notes">
           <summary>Compare your rule with mine</summary>
@@ -1135,11 +1141,13 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
           <a href="#chapters">Chapters &uarr;</a>
         </div>
 
+        <p>If a score rewards shorter instructions, you can raise it without fixing a single bug. Check the repairs separately.</p>
+
         <p>I cut the instructions and kept every Python checker. In the 18 runs of the A/B test, I compared template versions using <strong>one model</strong> and set aside <strong>one held-out comparison per template</strong>. That gave me one look at each cut on a case I hadn&rsquo;t used to choose it.</p>
 
         <p>ProjectState went from 132 lines in <code>AGENTS.md</code> to 28. StudyState went from 247 to 36. Both cuts improved my combined score. <strong>Neither improved correctness.</strong></p>
 
-        <p>Here&rsquo;s the catch. My formula gives credit for having less to read and for devoting more of the template to executable checks. Delete a page of advice and you can improve the score without fixing a single bug. I also counted test results, agreement with the hidden checks, token use, waiting time and the edits made.</p>
+        <p>My formula gives credit for having less to read and for devoting more of the template to executable checks. I also counted test results, agreement with the hidden checks, token use, waiting time and the edits made.</p>
 
         <p>According to the technical report, on the quiz all three variants hit the duplicate attempt ID check. On the review log, all three hit the changed rating check. I could keep cutting paragraphs all afternoon and still leave the most useful sentence out.</p>
 
@@ -1235,8 +1243,8 @@ Report the exact files changed and the exact test command output.</pre>
 
   <nav class="read-next" aria-label="Read next">
     <p class="label">Read next &middot; Field Note #01</p>
-    <a class="next-story" href="/field-notes/tor-routed-agent/">An Autonomous, Tor-Routed AI Agent on a Consumer GPU &rarr;</a>
-    <p>I gave an agent an invoicing app with eight flaws and ten passing tests.</p>
+    <a class="next-story" href="/field-notes/tor-routed-agent/">What Can a Local AI Agent See and Send? &rarr;</a>
+    <p>I gave an agent an invoicing app with eight flaws and ten passing tests. It worked offline. I tested web routing separately.</p>
   </nav>
 
   <div class="end">

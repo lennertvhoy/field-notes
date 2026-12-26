@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0zyzMViKWRoZeGNnxoMuJmgT8BAfvAw32L6W1xKXCGA=' 'sha256-SYkPHueONweze7BJlLRoBY6VjuVA4DTOgO8CC3GQV3c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes</title>
-<meta name="description" content="I tested Tor routing separately from five offline audits on a 2023 gaming card. The agent spotted all eight planted flaws every time. Three of five runs passed all eight repair checks.">
+<title>What Can a Local AI Agent See and Send? · Field Notes</title>
+<meta name="description" content="Trace what reaches a local model and what goes through Tor. Then check which of five offline repairs passed all eight security checks in an invoicing app.">
 <meta name="author" content="Lennert Van Hoyweghen">
 <link rel="canonical" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">
 
 <!-- Link previews (LinkedIn and others) -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Field notes · Lennert Van Hoyweghen">
-<meta property="og:title" content="An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes">
-<meta property="og:description" content="I tested Tor routing separately from five offline audits on a 2023 gaming card. The agent spotted all eight planted flaws every time. Three of five runs passed all eight repair checks.">
+<meta property="og:title" content="What Can a Local AI Agent See and Send? · Field Notes">
+<meta property="og:description" content="Trace what reaches a local model and what goes through Tor. Then check which of five offline repairs passed all eight security checks in an invoicing app.">
 <meta property="og:url" content="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">
 <meta property="og:image" content="https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Quote: The only thing capable of stopping a bad guy with an AI agent is a good guy with an AI agent?">
+<meta property="og:image:alt" content="“The model can run locally while the agent goes online.” What Can a Local AI Agent See and Send?">
 <meta property="article:published_time" content="2026-12-11">
 <meta property="article:author" content="Lennert Van Hoyweghen">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,7 +27,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230d1422'/%3E%3Cpath d='M9 16h14' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='7' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='25' cy='16' r='3.2' fill='%2393b4ff' stroke='%2393b4ff' stroke-width='2'/%3E%3C/svg%3E">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes","author":{"@type":"Person","name":"Lennert Van Hoyweghen","url":"https://lennertvhoy.github.io/"},"datePublished":"2026-12-11","dateModified":"2026-12-26","url":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/","image":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png"}
+{"@context":"https://schema.org","@type":"Article","headline":"What Can a Local AI Agent See and Send?","description":"Trace what reaches a local model and what goes through Tor. Then check which of five offline repairs passed all eight security checks in an invoicing app.","author":{"@type":"Person","name":"Lennert Van Hoyweghen","url":"https://lennertvhoy.github.io/"},"datePublished":"2026-12-11","dateModified":"2026-12-26","url":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/","image":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png"}
 </script>
 
 <script>
@@ -609,7 +609,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
     <div class="hero">
       <div class="note-path label"><a href="https://lennertvhoy.github.io/field-notes/"><span aria-hidden="true">&larr;&nbsp;</span> Field Notes</a><span> / &nbsp;01</span></div>
       <blockquote class="hero-quote">
-        <p><span class="q">&ldquo;</span>The only thing capable of stopping a bad guy with an AI agent is <mark>a good guy with an AI agent?</mark><span class="q">&rdquo;</span></p>
+        <p><span class="q">&ldquo;</span>The model can run locally while <mark>the agent goes online.</mark><span class="q">&rdquo;</span></p>
 
       </blockquote>
 
@@ -641,8 +641,8 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
         </g>
       </svg>
       <div class="masthead">
-        <h1>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h1>
-        <p class="dek">I wired an AI agent into my home PC and let it work on its own. On a gaming graphics card from 2023, it took about three minutes to audit an invoicing app I&rsquo;d written. It spotted all eight security flaws I&rsquo;d planted, plus one I hadn&rsquo;t. Fixing them was another matter.</p>
+        <h1>What Can a Local AI Agent See and Send?</h1>
+        <p class="dek">Say I ask a coding agent to check a manual. My question goes to the model on my desktop. The agent requests the page from the website through Tor, a network of relays.</p>
         <p class="byline"><span class="credit"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time></span><span id="read-time">15 min read</span><a href="#audio-guide">9 min audio</a><a href="#video-overview">30s video</a><button id="copy-link-top" class="linkbtn" type="button">Copy link</button></p>
       </div>
       <details class="chapters" id="chapters" open>
@@ -660,9 +660,15 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
     <article class="prose">
 
-      <p>Would you accept the repair? Compare the report with the <a href="#repair-results">five offline repairs</a>, then <a href="/layer-8-5/#lab-card">review a proposed change in a simulation</a>. Choose &ldquo;Search matches only&rdquo; and decide which files you can say the agent read. You only need a browser.</p>
+      <p class="lede">A paragraph from that page can end up in the model&rsquo;s next prompt. The same goes for a file on disk. Even if the agent can read the whole thing, the model might see just two lines.</p>
 
-      <p class="lede">I&rsquo;ve used AI agents daily since the early AutoGPT days in 2023, when you could spend good money watching one go round in circles. For almost two years I&rsquo;ve wanted a model I could run at home that could drive an agent at a speed I could live with. I spent about a year and a half trying on this same desktop. It always seemed just out of reach.</p>
+        <p>Isolation limits which files and network connections the agent can use. On my Linux desktop I checked whether a web request actually went through Tor. For the security tests I pulled the plug on the internet. I wanted to see what the thing could do to my own software.</p>
+
+        <p>I wired an AI agent into my home PC and let it work on its own. On a gaming graphics card from 2023, it took about three minutes to audit an invoicing app I&rsquo;d written. It spotted all eight security flaws I&rsquo;d planted, plus one I hadn&rsquo;t. Fixing them was another matter.</p>
+
+        <p>All ten of my usual tests passed before it touched a thing. They still passed afterwards. Would you accept the repair? Compare the report with the <a href="#repair-results">five offline repairs</a>, then <a href="/layer-8-5/#lab-card">review a proposed change in a simulation</a>. Choose &ldquo;Search matches only&rdquo; and decide which files you can say the agent read. You only need a browser.</p>
+
+      <p>I&rsquo;ve used AI agents daily since 2023, back in the early days of a program called AutoGPT, when you could spend good money watching one go round in circles. For almost two years I&rsquo;ve wanted a model I could run at home that could drive an agent at a speed I could live with. I spent about a year and a half trying on this same desktop. It always seemed just out of reach.</p>
 
         <p>Earlier this month I got a first working version going in an afternoon. Making it solid took longer.</p>
 
@@ -672,7 +678,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>That took some of the fun out of it. It&rsquo;s why I&rsquo;m writing this now.</p>
 
-        <p>I ran two quite different tests on my Linux desktop. I used Tor, a network that passes traffic through a series of relays, to check where the agent&rsquo;s web requests went. For the security tests I pulled the plug on the internet. I wanted to see what the thing could do to my own software.</p>
+        <p>&ldquo;The only thing capable of stopping a bad guy with an AI agent is <em>a good guy with an AI agent?</em>&rdquo;</p>
 
       <div id="video-overview" class="media-card" role="region" aria-labelledby="video-overview-heading">
         <div class="media-head">
@@ -798,9 +804,11 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
           <a href="#chapters">Chapters &uarr;</a>
         </div>
 
+        <p>Training a model is the expensive part. Running a trained model on new material is called <em>inference</em>. That&rsquo;s the part I need my card to do.</p>
+
         <p>The graphics processor (GPU) in my PC is an AMD RX 7800 XT. It came out in 2023 at $499 and has 16&nbsp;GB of video memory. I doubt I&rsquo;m the first person to build anything like this. With a few cards, a Mac with a lot of memory or a rented data-center chip, you could have done it sooner. What changed for me is that the card already in the PC was enough. Have a look through the <a href="https://store.steampowered.com/hwsurvey/">Steam hardware survey</a> if you&rsquo;re curious about the sort of computing equipment people have sitting under their desks to play games on.</p>
 
-        <p>There&rsquo;s a considerable distance between my desk and the likes of <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Amazon and Anthropic&rsquo;s data-center project in Indiana</a>. Fortunately, somebody else has already done the expensive business of training the model. Running the trained model on new material is called <em>inference</em>. That&rsquo;s the part I need my card to do.</p>
+        <p>There&rsquo;s a considerable distance between my desk and the likes of <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Amazon and Anthropic&rsquo;s data-center project in Indiana</a>. Fortunately, somebody else has already paid for the training.</p>
 
         <p>In December, Alibaba released <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> under the Apache 2.0 license. You can download the weights, the numbers the model learned during training, and run it yourself.</p>
 
@@ -842,11 +850,13 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
           <a href="#chapters">Chapters &uarr;</a>
         </div>
 
-        <p>I use <code>pi</code>, an open-source coding agent that runs in a terminal. Give it a job and the model might ask to read a file. The agent reads it and sends the contents back. The model might then ask to edit the file, run the tests and have a look at what went wrong.</p>
+        <p>Give a coding agent a job and the model might ask to read a file. I use <code>pi</code>, an open-source coding agent that runs in a terminal. It reads the file and sends the contents back. The model might then ask to edit the file, run the tests and have a look at what went wrong.</p>
 
         <p>That&rsquo;s the agent loop. It&rsquo;s also why a model that&rsquo;s quite pleasant to chat with can be excruciating to work with. You get to wait for it over and over again.</p>
 
         <p>For jobs that need the internet, I split the work across two <strong>Whonix</strong> virtual machines. A virtual machine is a computer made in software. I can give it its own operating system, files and network connections.</p>
+
+        <p>Trace the two paths in the diagram. Which request leaves the computer, the question for the model or the request for a web page?</p>
 
         <figure class="figure" id="figure-1">
           <div class="canvas">
@@ -1069,6 +1079,8 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
           <a href="#chapters">Chapters &uarr;</a>
         </div>
 
+        <p>A test can tell you that the spreadsheet downloaded and still miss the most important question. Whose figures are in it?</p>
+
         <p>For the test I put most stock in, I built a little expenses and invoicing application from scratch. I called it LedgerLite. Ten files, about 600 lines of Python, several organizations sharing the same application.</p>
 
         <p>I&rsquo;d put eight security flaws in it. All ten of its functional tests passed.</p>
@@ -1173,6 +1185,8 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <h3>What happens when you fill the window?</h3>
 
+        <p>A model&rsquo;s context window tells you how much text it can take in at once. Can it still piece together clues hundreds of pages apart?</p>
+
         <p>The LedgerLite audits never got past 24,000 tokens. I&rsquo;d gone to considerable trouble to make room for half a million.</p>
 
         <p>So I buried four connected clues in increasingly long sets of generated operational logs, with plenty of plausible wrong answers. Starting from an incident number, the model had to follow the trail through a service codename, the active part of a distributed database and a fatal error code to the team responsible and its repair ticket.</p>
@@ -1215,6 +1229,8 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
           <h2><span class="n">4</span>Where this leaves us</h2>
           <a href="#chapters">Chapters &uarr;</a>
         </div>
+
+        <p>Before you use a score to pick a model, check which version took the test and what tools it had.</p>
 
         <p>On <a href="#repair-results">my invoicing app</a>, the four-bit copy passed every repair check once in three runs. The five-bit copy did it twice in two. That&rsquo;s as far as I can take that comparison.</p>
 
@@ -1281,7 +1297,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>What&rsquo;s been bothering me since the weekend is how little any of its shortcomings mattered to that prospect. A model that can spend its entire answer thinking, miss a file and miscount its own repairs already clears that bar.</p>
 
-        <p>The line at the top of this page borrows from the American gun debate. As a claim about guns it&rsquo;s disputed, to put it mildly. I&rsquo;m uneasy about the word <em>only</em> in my version too. A well-built system, a patch applied on time or a sensible decision about who gets access can stop an attack before an agent ever gets involved.</p>
+        <p>That line about a good guy with an AI agent borrows from the American gun debate. As a claim about guns it&rsquo;s disputed, to put it mildly. I&rsquo;m uneasy about the word <em>only</em> in my version too. A well-built system, a patch applied on time or a sensible decision about who gets access can stop an attack before an agent ever gets involved.</p>
 
         <p>But who&rsquo;s going to keep doing all that dull, necessary work, across every system we run, as often as it needs doing? That&rsquo;s the part of the argument I can&rsquo;t quite shake. I&rsquo;m afraid the day is coming when a defender who can&rsquo;t put an agent to work will be outmatched by an attacker who can.</p>
 
@@ -1295,8 +1311,8 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
   <nav class="read-next" aria-label="Read next">
     <p class="label">Read next &middot; Field Note #02</p>
-    <a class="next-story" href="/field-notes/harness-benchmark/">I Tested My Own Coding-Agent Rules Across 316 Live Runs &rarr;</a>
-    <p>I tried cutting the rules I&rsquo;d written for coding agents.</p>
+    <a class="next-story" href="/field-notes/harness-benchmark/">Why Passing Tests Can Miss a Bug &rarr;</a>
+    <p>I tried cutting the rules I&rsquo;d written for coding agents. Two failures sent me back to very different files.</p>
     <p class="related"><a href="/layer-8-5/">Layer 8.5</a> shows how to restrict what an agent can change and verify the result independently. For the decisions I keep for myself, see <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious Delegation</a>.</p>
   </nav>
 

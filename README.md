@@ -5,11 +5,11 @@ files, test results and tool logs they leave behind. You can read both
 [Field notes](https://lennertvhoy.github.io/field-notes/) in a browser
 without an account. Each includes a chaptered recording and a transcript.
 
-- [#02 · I Tested My Own Coding-Agent Rules Across 316 Live Runs](harness-benchmark/index.html)
+- [#02 · Why Passing Tests Can Miss a Bug](harness-benchmark/index.html)
   covers 242 main runs, 56 probes and 18 template comparisons. Fifteen runs
   failed the same hidden check for a duplicate quiz attempt. I had left the
   rule out of the prompt. [Listen to the 9-minute companion](harness-benchmark/harness-benchmark-audio.mp3).
-- [#01 · An Autonomous, Tor-Routed AI Agent on a Consumer GPU](tor-routed-agent/index.html)
+- [#01 · What Can a Local AI Agent See and Send?](tor-routed-agent/index.html)
   follows an agent running on a 2023 gaming graphics card. I tested web
   routing through Tor separately from five offline audits of my invoicing
   app. The agent spotted all eight planted flaws every time. Three repairs

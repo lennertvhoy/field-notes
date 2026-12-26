@@ -5,12 +5,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0zyzMViKWRoZeGNnxoMuJmgT8BAfvAw32L6W1xKXCGA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Field notes · Lennert Van Hoyweghen</title>
-<meta name="description" content="Lennert Van Hoyweghen tests coding agents on a home graphics card and checks what happens when he shortens their instructions.">
+<meta name="description" content="How do you check a coding agent’s work? Compare passing tests with the requirements, trace what the model saw and verify the repairs yourself.">
 <meta name="author" content="Lennert Van Hoyweghen">
 <link rel="canonical" href="https://lennertvhoy.github.io/field-notes/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Field notes · Lennert Van Hoyweghen">
-<meta property="og:description" content="Five offline security audits on a home graphics card and a separate experiment with coding instructions across 316 runs.">
+<meta property="og:description" content="How do you check a coding agent’s work? Compare passing tests with the requirements, trace what the model saw and verify the repairs yourself.">
 <meta property="og:url" content="https://lennertvhoy.github.io/field-notes/">
 <meta property="og:image" content="https://lennertvhoy.github.io/field-notes/harness-benchmark/card.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230d1422'/%3E%3Cpath d='M9 16h14' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='7' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='25' cy='16' r='3.2' fill='%2393b4ff' stroke='%2393b4ff' stroke-width='2'/%3E%3C/svg%3E">
@@ -244,7 +244,7 @@ li p { margin: .85rem 0 1rem; max-width: 34rem; color: var(--ink); line-height: 
 <main id="main">
   <div class="opening">
   <h1>Field <em>Notes</em></h1>
-  <p class="intro">I let software agents work on my own code, then check what they did.</p>
+  <p class="intro">Before you accept a coding agent&rsquo;s repair, check what the tests covered and what the agent actually saw.</p>
 
   </div>
 
@@ -283,8 +283,8 @@ li p { margin: .85rem 0 1rem; max-width: 34rem; color: var(--ink); line-height: 
           <path stroke="var(--accent)" d="M190 170q-32 8-83 9t-49 5q22-3 84-3" stroke-width="2.6"/>
         </svg>
         <span class="number">02</span>
-        <h2>I Tested My Own Coding-Agent Rules Across 316 Live Runs</h2>
-        <p>Fifteen runs failed the same hidden check on a quiz. Was there a bug in the code or a rule missing from my instructions?</p>
+        <h2>Why Passing Tests Can Miss a Bug</h2>
+        <p>A hidden test can catch a bug or enforce a rule you never wrote down. Which happened when 15 runs failed the same quiz check?</p>
         <div class="meta"><time datetime="2026-12">December 2026</time><span>13 min read</span><span>9 min audio</span></div>
       </a>
       <div class="note-links">
@@ -322,8 +322,8 @@ li p { margin: .85rem 0 1rem; max-width: 34rem; color: var(--ink); line-height: 
           </g>
         </svg>
         <span class="number">01</span>
-        <h2>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h2>
-        <p>On a gaming card from 2023, an agent spotted all eight flaws I&rsquo;d planted in an invoicing app. All ten of my usual tests passed before it touched a thing.</p>
+        <h2>What Can a Local AI Agent See and Send?</h2>
+        <p>A local model can help an agent browse the web. I checked the route through Tor separately. Offline, on a gaming card from 2023, the agent spotted eight flaws in my invoicing app. All ten of my usual tests had passed.</p>
         <div class="meta"><time datetime="2026-12">December 2026</time><span>15 min read</span><span>9 min audio</span></div>
       </a>
     </li>
