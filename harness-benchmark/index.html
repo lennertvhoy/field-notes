@@ -2,56 +2,64 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KrcUehkUWozYbTiiwYKpzgRIHVKBEq7cfSAdUnl9Zl0=' 'sha256-QmQ7skfuPKk1aKGgCjz//Po/hEFsaJleXxABI2n0lmc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0zyzMViKWRoZeGNnxoMuJmgT8BAfvAw32L6W1xKXCGA=' 'sha256-z5Eve0jjOqcuGjzm1XPBaaDCazNJyYMiAB2n/zA9CCg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>I Tested My Own Coding-Agent Rules Across 316 Live Runs: Field Notes</title>
-<meta name="description" content="316 live runs across 11 models testing AGENTS.md rulebooks against byte-matched neutral files, hidden tests, and executable verifiers. Why heavy prose hurt mid-tier models and what survived when I cut 95% of my own instructions.">
+<title>I Tested My Own Coding-Agent Rules Across 316 Live Runs · Field Notes</title>
+<meta name="description" content="I tested coding agents across 242 main runs, 56 probes and 18 template trials. A duplicate quiz attempt exposed a rule I had left out of the prompt.">
 <meta name="author" content="Lennert Van Hoyweghen">
 <link rel="canonical" href="https://lennertvhoy.github.io/field-notes/harness-benchmark/">
 
 <!-- Link previews (LinkedIn and others) -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Field notes · Lennert Van Hoyweghen">
-<meta property="og:title" content="I Tested My Own Coding-Agent Rules Across 316 Live Runs: Field Notes">
-<meta property="og:description" content="316 live runs across 11 models testing AGENTS.md rulebooks against byte-matched neutral files, hidden tests, and executable verifiers. Why heavy prose hurt mid-tier models and what survived when I cut 95% of my own instructions.">
+<meta property="og:title" content="I Tested My Own Coding-Agent Rules Across 316 Live Runs · Field Notes">
+<meta property="og:description" content="I tested coding agents across 242 main runs, 56 probes and 18 template trials. A duplicate quiz attempt exposed a rule I had left out of the prompt.">
 <meta property="og:url" content="https://lennertvhoy.github.io/field-notes/harness-benchmark/">
 <meta property="og:image" content="https://lennertvhoy.github.io/field-notes/harness-benchmark/card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Quote: More rules didn't make my coding agents smarter. Green tests still hid broken code one time in four.">
+<meta property="og:image:alt" content="I’d written the answer into the test. I’d left it out of the question.">
 <meta property="article:published_time" content="2026-12-26">
 <meta property="article:author" content="Lennert Van Hoyweghen">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1e1e2e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#171e2e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230d1422'/%3E%3Cpath d='M9 16h14' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='7' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='25' cy='16' r='3.2' fill='%2393b4ff' stroke='%2393b4ff' stroke-width='2'/%3E%3C/svg%3E">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"I Tested My Own Coding-Agent Rules Across 316 Live Runs: Field Notes","author":{"@type":"Person","name":"Lennert Van Hoyweghen","url":"https://lennertvhoy.github.io/"},"datePublished":"2026-12-26","url":"https://lennertvhoy.github.io/field-notes/harness-benchmark/","image":"https://lennertvhoy.github.io/field-notes/harness-benchmark/card.png"}
+{"@context":"https://schema.org","@type":"Article","headline":"I Tested My Own Coding-Agent Rules Across 316 Live Runs · Field Notes","author":{"@type":"Person","name":"Lennert Van Hoyweghen","url":"https://lennertvhoy.github.io/"},"datePublished":"2026-12-26","url":"https://lennertvhoy.github.io/field-notes/harness-benchmark/","image":"https://lennertvhoy.github.io/field-notes/harness-benchmark/card.png"}
 </script>
 
 <script>
 (function () {
   var root = document.documentElement;
-  function apply(theme) {
-    if (theme === "dark" || theme === "light") {
-      root.setAttribute("data-theme", theme);
-    } else {
-      root.removeAttribute("data-theme");
+  var system = window.matchMedia('(prefers-color-scheme: dark)');
+  var button;
+  function sync() {
+    var dark = root.hasAttribute('data-theme') ? root.dataset.theme === 'dark' : system.matches;
+    if (button) {
+      button.setAttribute('aria-pressed', String(dark));
+      button.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
     }
   }
-  try {
-    var saved = localStorage.getItem("lvh-theme");
-    if (saved === "dark" || saved === "light") {
-      root.setAttribute("data-theme", saved);
-    }
-  } catch (e) {}
-  window.addEventListener("storage", function (ev) {
-    if (ev.key === "lvh-theme") {
-      apply(ev.newValue);
-    } else if (ev.key === null) {
-      apply(null);
-    }
+  function apply(theme) {
+    if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
+    else root.removeAttribute('data-theme');
+    sync();
+  }
+  try { apply(localStorage.getItem('lvh-theme')); } catch (e) {}
+  document.addEventListener('DOMContentLoaded', function () {
+    button = document.querySelector('.theme-switch');
+    sync();
+    button.addEventListener('click', function () {
+      var theme = button.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+      apply(theme);
+      try { localStorage.setItem('lvh-theme', theme); } catch (e) {}
+    });
+  });
+  system.addEventListener('change', sync);
+  window.addEventListener('storage', function (ev) {
+    if (ev.key === 'lvh-theme' || ev.key === null) apply(ev.newValue);
   });
 })();
 </script>
@@ -59,62 +67,43 @@
 <style>
 /* One self-contained file: styles, script, figure and typefaces are all inline. No external requests. */
 :root {
-  /* Layout: one reading column, a margin column for annotations, figures and scorecards span both. */
-  --paper: #faf6ef;
-  --panel: #fffdf8;
-  --ink: #252433;
-  --muted: #45475a;
-  --rule: #d8d0c6;
-  --accent: #244574;
-  --accent-soft: rgba(36, 69, 116, 0.10);
-  --grid: rgba(69, 71, 90, 0.05);
-  --ok: #1d6443;
-  --ok-soft: rgba(29, 100, 67, 0.11);
-  --bad: #962c3a;
-  --bad-soft: rgba(150, 44, 58, 0.11);
-  --mid: #855612;
-  --mid-soft: rgba(133, 86, 18, 0.11);
   --serif: "Source Serif 4", Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --mono: "Notes Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --mono: "Notes Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, sans-serif;
   --measure: 38rem;
   --margin-col: 15.5rem;
   --gap: 3rem;
+  --inset: clamp(1.125rem, 4vw, 2rem);
+  --width: calc(var(--measure) + var(--gap) + var(--margin-col) + 4rem);
+  --paper: #faf6ef;
+  --panel: #f3ece4;
+  --ink: #26222b;
+  --muted: #59535b;
+  --rule: #d7ccc5;
+  --accent: #862f4b;
+  --accent-soft: rgba(134,47,75,.09);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #1e1e2e;
-    --panel: #181825;
-    --ink: #cdd6f4;
-    --muted: #bac2de;
-    --rule: #313244;
-    --accent: #89b4fa;
-    --accent-soft: rgba(137, 180, 250, 0.14);
-    --grid: rgba(186, 194, 222, 0.04);
-    --ok: #a6e3a1;
-    --ok-soft: rgba(166, 227, 161, 0.14);
-    --bad: #f38ba8;
-    --bad-soft: rgba(243, 139, 168, 0.14);
-    --mid: #f9e2af;
-    --mid-soft: rgba(249, 226, 175, 0.14);
+    --paper: #171e2e;
+    --panel: #1e273a;
+    --ink: #f1eae5;
+    --muted: #c1c6d3;
+    --rule: #41495b;
+    --accent: #f0a9ba;
+    --accent-soft: rgba(240,169,186,.12);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #1e1e2e;
-  --panel: #181825;
-  --ink: #cdd6f4;
-  --muted: #bac2de;
-  --rule: #313244;
-  --accent: #89b4fa;
-  --accent-soft: rgba(137, 180, 250, 0.14);
-  --grid: rgba(186, 194, 222, 0.04);
-  --ok: #a6e3a1;
-  --ok-soft: rgba(166, 227, 161, 0.14);
-  --bad: #f38ba8;
-  --bad-soft: rgba(243, 139, 168, 0.14);
-  --mid: #f9e2af;
-  --mid-soft: rgba(249, 226, 175, 0.14);
+  --paper: #171e2e;
+  --panel: #1e273a;
+  --ink: #f1eae5;
+  --muted: #c1c6d3;
+  --rule: #41495b;
+  --accent: #f0a9ba;
+  --accent-soft: rgba(240,169,186,.12);
   color-scheme: dark;
 }
 
@@ -143,41 +132,43 @@ a:hover { color: var(--accent); }
 .skip-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 ::selection { background: var(--accent-soft); }
 
-.page { max-width: calc(var(--measure) + var(--gap) + var(--margin-col) + 4rem); margin-inline: auto; padding-inline: clamp(1.125rem, 4vw, 2rem); }
+.page { max-width: var(--width); margin-inline: auto; padding-inline: var(--inset); }
 .label { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; }
 
 /* Reading progress */
 .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 20; pointer-events: none; }
 .progress > div { height: 100%; width: 0; background: var(--accent); }
 
-/* Top line */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; border-bottom: 1px solid var(--rule); }
-.top a { text-decoration: none; }
-.linkbtn { font: inherit; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 3px; padding: 0.5rem 0.75rem; cursor: pointer; }
-.linkbtn:hover { border-color: var(--accent); color: var(--accent); }
-
-/* Opening: the thesis first, on graph paper */
-.hero { position: relative; isolation: isolate; }
-.hero::before {
-  content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 1.75rem 1.75rem;
-  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent);
+/* Article heading and reading tools */
+.note-path { display: flex; gap: .75rem; align-items: center; padding-top: clamp(1rem, 3vw, 2.25rem); color: var(--muted); }
+.note-path a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); text-decoration: none; }
+.linkbtn, .audio-head .linkbtn {
+  display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0;
+  background: none; border: 0; color: var(--accent); cursor: pointer;
+  font: 550 .86rem/1.35 var(--sans); text-transform: none; letter-spacing: normal;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em;
 }
-.hero-quote { margin: 0; padding-block: clamp(2.75rem, 9vw, 6.2rem) clamp(2rem, 5vw, 3.1rem); max-width: 54rem; }
+.linkbtn:hover, .note-path a:hover { color: var(--ink); text-decoration: underline; }
+.hero-quote { margin: 0; padding-block: clamp(1rem, 2vw, 1.65rem) clamp(2rem, 4vw, 3.25rem); max-width: 54rem; }
 .hero-quote p {
   margin: 0; font-size: clamp(1.95rem, 1.05rem + 4.2vw, 4.05rem); line-height: 1.08; letter-spacing: -0.018em; font-weight: 440;
   text-wrap: balance; text-indent: -0.44em; padding-left: 0.44em;
 }
 .hero-quote .q { color: var(--accent); }
-.hero-quote mark { background: linear-gradient(transparent 12%, var(--accent-soft) 12%, var(--accent-soft) 92%, transparent 92%); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 0.06em; }
+.hero-quote mark { color: var(--accent); background: none; font-style: italic; }
 
-.masthead { padding-block: 2rem 2.5rem; border-top: 3px solid var(--ink); max-width: 46rem; }
-.masthead .kicker { color: var(--accent); }
-h1 { margin: 0.7rem 0 0; font-size: clamp(1.65rem, 1.25rem + 1.7vw, 2.4rem); line-height: 1.14; letter-spacing: -0.012em; font-weight: 660; text-wrap: balance; }
+.masthead { padding-block: clamp(1.65rem, 4vw, 2.6rem) 2.5rem; border-top: 1px solid var(--ink); max-width: 46rem; }
+h1 { margin: 0; font-size: clamp(1.65rem, 1.25rem + 1.7vw, 2.4rem); line-height: 1.14; letter-spacing: -0.012em; font-weight: 660; text-wrap: balance; }
 .dek { margin: 0.9rem 0 0; font-size: 1.2rem; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
-.byline { margin: 1.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; color: var(--muted); }
-.byline a { color: var(--ink); }
+.byline { margin: 1.25rem 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: .15rem 1.2rem; color: var(--muted); font: .85rem/1.5 var(--sans); }
+.byline a { color: var(--accent); }
+.credit a { color: var(--ink); }
+.credit { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; }
+.byline > a { display: inline-flex; align-items: center; min-height: 2.5rem; }
+@media (max-width: 46rem) {
+  .byline { column-gap: 1rem; }
+  .credit { flex-basis: 100%; gap: .2rem .8rem; font-size: .82rem; }
+}
 
 /* Running text */
 .prose > *, .prose section > * { max-width: var(--measure); }
@@ -189,19 +180,16 @@ h2 { position: relative; margin: 0 0 1.4rem; padding-top: 1.1rem; border-top: 1p
 h2 .n { display: inline-block; min-width: 1.35em; color: var(--accent); font-weight: 400; font-variant-numeric: lining-nums; }
 h3 { margin: 2.4rem 0 0.8rem; font-size: 1.22rem; line-height: 1.25; font-weight: 660; text-wrap: balance; }
 strong { font-weight: 660; }
-code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-soft); padding: 0.08em 0.32em; border-radius: 3px; white-space: nowrap; }
+code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-space: nowrap; }
 .lede { font-size: 1.12em; line-height: 1.55; }
-.prose details.notes { margin: 1.65rem 0 2.2rem; border-block: 1px solid var(--rule); }
-.notes summary { padding: .95rem 0; color: var(--accent); cursor: pointer; font-weight: 600; line-height: 1.35; }
+.prose details.notes { margin: 1.65rem 0 2.2rem; }
+.notes summary { padding: .6rem 0; color: var(--accent); cursor: pointer; font-weight: 600; line-height: 1.35; }
 .notes summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .notes[open] summary { margin-bottom: .65rem; }
 .notes > p, .notes > table, .notes > dl { max-width: var(--measure); }
 .prose section > .notes.broad { max-width: none; }
 .notes.broad summary { max-width: var(--measure); }
 .notes.broad > table { max-width: none; }
-.prose section > .table-scroll.broad { max-width: none; }
-.vs.five-tpl th:nth-child(2), .vs.five-tpl td:nth-child(2),
-.vs.five-tpl th:nth-child(3), .vs.five-tpl td:nth-child(3) { text-align: left; }
 .notes .vs caption { font-size: .9em; }
 .table-scroll { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
 @media (max-width: 46rem) {
@@ -226,8 +214,8 @@ code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-sof
 
 /* Figure */
 .prose section > .figure { max-width: none; }
-.figure { margin: 2.25rem 0; border: 1px solid var(--ink); background-color: var(--panel); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 1.75rem 1.75rem; }
-.figure .canvas { padding: clamp(0.75rem, 2.5vw, 1.5rem); }
+.figure { margin: 2.5rem 0; }
+.figure .canvas { padding-block: .5rem; }
 .arch { display: block; width: 100%; height: auto; }
 .arch-narrow { display: none; max-width: 25rem; margin-inline: auto; }
 @media (max-width: 55.99rem) { .arch-wide { display: none; } .arch-narrow { display: block; } }
@@ -238,28 +226,35 @@ code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-sof
 .arch .d-mono { font-family: var(--mono); font-size: 11.5px; }
 .arch .d-small { font-family: var(--mono); font-size: 10.5px; fill: var(--muted); }
 .arch .d-note { font-size: 13px; font-style: italic; fill: var(--muted); }
-.arch .d-box { fill: var(--panel); stroke: var(--ink); stroke-width: 1.4; }
-.arch .d-box-warn { fill: var(--panel); stroke: var(--bad); stroke-width: 1.6; }
-.arch .d-box-ok { fill: var(--panel); stroke: var(--ok); stroke-width: 1.6; }
+.arch .d-box, .arch .d-box-warn, .arch .d-box-ok { fill: var(--paper); stroke: none; }
 .arch .d-hair { stroke: var(--rule); stroke-width: 1; }
 .arch .d-bar-bg { fill: var(--accent-soft); }
 .arch .d-bar-ink { fill: var(--ink); }
 .arch .d-bar-accent { fill: var(--accent); }
-.arch .d-bar-bad { fill: var(--bad); }
-.arch .d-bar-lie { fill: none; stroke: var(--bad); stroke-width: 1.25; stroke-dasharray: 4 3; }
-.arch .d-bar-ok { fill: var(--ok); }
-.arch .d-fill-bad { fill: var(--bad); }
-.arch .d-fill-ok { fill: var(--ok); }
+.arch .d-bar-bad { fill: var(--accent); }
+.arch .d-bar-lie { fill: none; stroke: var(--accent); stroke-width: 1.25; stroke-dasharray: 4 3; }
+.arch .d-bar-ok { fill: var(--accent); }
+.arch .d-fill-bad { fill: var(--accent); }
+.arch .d-fill-ok { fill: var(--accent); }
 .arch .d-fill-accent { fill: var(--accent); }
 .arch .arch-node { cursor: pointer; transition: opacity 0.2s; }
 .arch.is-filtered .arch-node:not(.is-on) { opacity: 0.22; }
-.inspector { padding: 1rem clamp(0.75rem, 2.5vw, 1.5rem) 1.15rem; border-top: 1px solid var(--ink); background: var(--paper); }
-.inspector .buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.layer-btn { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--muted); border-radius: 3px; padding: 0.48rem 0.7rem; cursor: pointer; }
-.layer-btn:hover { border-color: var(--accent); color: var(--accent); }
-.layer-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.inspector { padding-block: 1rem .75rem; }
+.inspector .buttons { display: flex; flex-wrap: wrap; gap: .25rem 1.3rem; }
+.layer-btn {
+  font: 550 .9rem/1.4 var(--sans); color: var(--muted); background: none; border: 0;
+  padding: .35rem 0; min-height: 2.75rem; cursor: pointer;
+}
+.layer-btn:hover, .layer-btn[aria-pressed="true"] { color: var(--accent); text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; }
+.layer-cue { display: none; }
+@media (max-width: 55.99rem) {
+  .inspector { padding-top: 0.375rem; }
+  .layer-cue { display: block; margin-bottom: 0.375rem; color: var(--accent); font-size: 0.875rem; line-height: 1.25; font-weight: 600; }
+  .inspector .buttons { gap: .2rem 1.2rem; }
+  .inspector .layer-btn { min-height: 2.5rem; font-size: .85rem; }
+}
 #layer-caption { margin: 0.85rem 0 0; min-height: 4.2em; font-size: 1rem; line-height: 1.45; max-width: 46rem; }
-.figure figcaption { padding: 0.75rem clamp(0.75rem, 2.5vw, 1.5rem); border-top: 1px solid var(--rule); background: var(--paper); color: var(--muted); font-size: 0.95rem; font-style: italic; }
+.figure figcaption { padding: 0.75rem 0; border-top: 1px solid var(--rule); background: var(--paper); color: var(--muted); font-size: 0.95rem; font-style: italic; }
 .figure figcaption .label { font-style: normal; color: var(--ink); margin-right: 0.5rem; }
 
 /* Tables */
@@ -269,207 +264,101 @@ code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-sof
 .vs th:first-child, .vs td:first-child { text-align: left; padding-left: 0; }
 .vs thead th { font-family: var(--mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--ink); }
 .vs.plain td.hi { color: var(--accent); font-weight: 600; }
-.vs.plain td.bad { color: var(--bad); font-weight: 600; }
-.vs.plain td.ok { color: var(--ok); font-weight: 600; }
+.vs.plain td.bad { color: var(--accent); font-weight: 600; }
+.vs.plain td.ok { color: var(--ink); font-weight: 600; }
 
-/* Gut Feelings Interactive Scorecard */
-.prose section > .gf-wrap { max-width: none; }
-.gf-wrap { margin: 2rem 0 2.25rem; }
-.gf-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem 1rem; margin-bottom: 1rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--rule); }
-.gf-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.gf-count { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
-.gf-grid { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
-@media (min-width: 48rem) { .gf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.gf-card {
-  display: flex; flex-direction: column; gap: 0.48rem;
-  padding: 0.95rem 1.05rem;
-  background: var(--panel);
-  border: 1px solid var(--rule);
-  border-left-width: 3px;
-  border-radius: 3px;
+/* Filterable findings */
+.prose section > .gf-wrap { max-width: 48rem; }
+.gf-wrap { margin: 2rem 0 3rem; }
+.gf-controls, .gf-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
+.gf-controls { justify-content: space-between; padding-bottom: .85rem; }
+.gf-count { font: .84rem/1.5 var(--sans); color: var(--muted); }
+.gf-card { display: grid; grid-template-columns: 7rem 1fr; align-items: baseline; gap: .3rem 1.5rem; padding-block: 1.25rem; border-top: 1px solid var(--rule); }
+.gf-card[hidden] { display: none; }
+.gf-head { grid-row: span 2; display: flex; gap: .65rem; color: var(--accent); font: .79rem/1.5 var(--mono); }
+.gf-card p { margin: 0; }
+.gf-claim { font-size: 1.12rem; line-height: 1.35; font-weight: 620; }
+.gf-stat { color: var(--muted); font-size: 1rem; line-height: 1.45; }
+@media (max-width: 38rem) {
+  .gf-card { grid-template-columns: 1fr; }
+  .gf-head { grid-row: auto; }
+  .gf-buttons { display: grid; grid-template-columns: auto auto; column-gap: 1.75rem; }
+  .gf-btn { text-align: left; }
 }
-.gf-card[hidden] { display: none !important; }
-.gf-card[data-verdict="confirmed"] { border-left-color: var(--ok); }
-.gf-card[data-verdict="busted"] { border-left-color: var(--bad); }
-.gf-card[data-verdict="nuanced"] { border-left-color: var(--mid); }
-.gf-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-.gf-num { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.gf-badge {
-  font-family: var(--mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
-  padding: 0.14rem 0.48rem; border-radius: 3px;
-}
-.gf-badge.confirmed { background: var(--ok-soft); color: var(--ok); }
-.gf-badge.busted { background: var(--bad-soft); color: var(--bad); }
-.gf-badge.nuanced { background: var(--mid-soft); color: var(--mid); }
-.gf-claim { margin: 0; font-size: 1rem; line-height: 1.38; font-weight: 600; color: var(--ink); }
-.gf-stat { margin: 0; font-family: var(--mono); font-size: 0.76rem; line-height: 1.45; color: var(--muted); font-variant-numeric: tabular-nums; }
-
-/* Contract preview & 10-minute worktree test box */
-.try-box {
-  margin: 2rem 0 2.25rem;
-  border: 1px solid var(--ink);
-  border-radius: 3px;
-  background-color: var(--panel);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 1.75rem 1.75rem;
-}
-.try-head {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
-  padding: 0.7rem 1rem;
-  border-bottom: 1px solid var(--rule);
-  background: var(--paper);
-}
+.try-box { margin: 2rem 0; }
+.try-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding-block: .65rem; }
 .try-head .kicker { color: var(--accent); }
-.try-body { padding: 1rem 1.1rem 1.1rem; }
-.try-body p { margin: 0 0 0.85rem; font-size: 0.98rem; line-height: 1.5; }
-.try-body p:last-child { margin-bottom: 0; }
-.code-block {
-  margin: 0 0 0.95rem;
-  padding: 0.85rem 1rem;
-  overflow-x: auto;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  background: var(--paper);
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  line-height: 1.52;
-  color: var(--ink);
-  white-space: pre;
-}
+.try-body p { margin: 0 0 1rem; font-size: 1rem; line-height: 1.55; }
+.code-block { margin: 0 0 1.2rem; padding: 1rem; overflow-x: auto; background: var(--panel); font: .8rem/1.55 var(--mono); color: var(--ink); white-space: pre; }
 .code-block.wrap { white-space: pre-wrap; overflow-wrap: break-word; }
-.code-block:last-child { margin-bottom: 0; }
-
-/* New templates slot */
-.slot-card {
-  margin: 1.6rem 0 2rem;
-  padding: 1rem 1.15rem;
-  border: 1px dashed var(--muted);
-  border-radius: 3px;
-  background: var(--panel);
-  font-size: 0.98rem;
-  line-height: 1.52;
-}
-.slot-card .label { display: block; margin-bottom: 0.45rem; color: var(--accent); }
-.slot-card p { margin: 0 0 0.7rem; }
-.slot-card p:last-child { margin-bottom: 0; }
+.slot-card { margin: 2rem 0; color: var(--muted); font-size: 1rem; line-height: 1.55; }
+.slot-card .label { display: block; margin-bottom: .45rem; color: var(--accent); }
 
 /* The thesis, in full */
 .prose section > .thesis { max-width: none; }
-.thesis { position: relative; isolation: isolate; margin: 3.25rem 0 0; padding: clamp(2rem, 6vw, 4rem) 0 clamp(2rem, 6vw, 3.5rem); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
-.thesis::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 1.75rem 1.75rem; }
+.thesis { position: relative; isolation: isolate; margin: 3.25rem 0 0; padding: clamp(2rem, 6vw, 4rem) 0 clamp(2rem, 6vw, 3.5rem); border-top: 1px solid var(--ink); }
 .thesis p { margin: 0; max-width: 50rem; font-size: clamp(1.5rem, 0.98rem + 2.4vw, 2.5rem); line-height: 1.2; letter-spacing: -0.014em; font-weight: 440; text-wrap: pretty; text-indent: -0.44em; padding-left: 0.44em; }
 .thesis .q { color: var(--accent); }
-.thesis mark { background: linear-gradient(transparent 12%, var(--accent-soft) 12%, var(--accent-soft) 92%, transparent 92%); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 0.06em; }
+.thesis mark { color: var(--accent); background: none; font-style: italic; }
 .thesis footer { margin-top: 1.75rem; padding-left: 0.44em; color: var(--muted); }
 
 /* Footer */
-.end { margin-top: 3rem; padding-block: 1.6rem 4rem; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1.25rem 2rem; color: var(--muted); }
-.end p { margin: 0 0 0.35rem; }
-.end .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.end a.linkbtn { text-decoration: none; display: inline-block; }
+.end { margin-top: 2rem; }
+.end .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; }
+.end .actions a:first-child { margin-right: auto; }
+@media (max-width: 34rem) { .end .actions a:first-child { flex-basis: 100%; } }
 
 .toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 30; transform: translate(-50%, 0.5rem); padding: 0.65rem 1rem; background: var(--ink); color: var(--paper); border-radius: 3px; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; white-space: nowrap; }
 .toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
 
-/* Spoken audio companion */
-.audio-deck {
-  margin: 1.85rem 0 2.1rem;
-  border: 1px solid var(--ink);
-  border-radius: 3px;
-  background-color: var(--panel);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 1.75rem 1.75rem;
-}
+/* Media shares the width and rhythm of the reading column. */
+.audio-deck { margin: 2.5rem 0; }
 .audio-head {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
-  padding: 0.68rem 1rem;
-  border-bottom: 1px solid var(--rule);
-  background: var(--paper);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0 1rem; border-top: 1px solid var(--ink); padding-block: .6rem;
 }
 .audio-head .kicker { color: var(--accent); }
-.audio-head .linkbtn { text-decoration: none; padding: 0.36rem 0.62rem; font-size: 0.68rem; }
-.audio-body { padding: 0.9rem 1rem 1rem; }
-.audio-resume {
-  display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
-  margin-bottom: 0.75rem; padding: 0.5rem 0.75rem;
-  border: 1px solid var(--accent); border-radius: 3px; background: var(--accent-soft);
-  font-size: 0.9rem;
+.audio-resume { display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; font-size: 1rem; }
+.audio-resume.is-visible, .audio-resume-actions { display: flex; gap: .5rem; }
+.audio-now, .audio-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .75rem; }
+.audio-now { justify-content: space-between; margin-bottom: .45rem; }
+.audio-now-title { font-weight: 620; font-size: 1.05rem; line-height: 1.3; }
+.audio-times { font: .8rem/1.35 var(--mono); color: var(--muted); }
+.audio-play, .audio-ctrl {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0;
+  color: var(--accent); background: transparent; border: 0; cursor: pointer; font: 600 .9rem/1.4 var(--sans);
 }
-.audio-resume.is-visible { display: flex; }
-.audio-resume-actions { display: flex; gap: 0.4rem; }
-.audio-now {
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 1rem;
-  margin-bottom: 0.65rem;
-}
-.audio-now-title { font-weight: 600; font-size: 1rem; line-height: 1.3; }
-.audio-times { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.audio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.55rem; }
-.audio-play {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
-  min-width: 5.8rem; height: 2.25rem; padding-inline: 0.8rem;
-  border: 1px solid var(--ink); border-radius: 3px;
-  background: var(--ink); color: var(--paper);
-  font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
-  cursor: pointer;
-}
-.audio-play:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-.audio-ctrl {
-  height: 2.25rem; padding-inline: 0.58rem;
-  border: 1px solid var(--rule); border-radius: 3px;
-  background: var(--paper); color: var(--ink);
-  font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
-  cursor: pointer;
-}
-.audio-ctrl:hover { border-color: var(--accent); color: var(--accent); }
-.audio-scrub-wrap { flex: 1 1 11rem; display: flex; align-items: center; }
-.audio-scrub { width: 100%; height: 6px; accent-color: var(--accent); cursor: pointer; }
-.audio-chapters {
-  margin-top: 0.85rem; padding-top: 0.8rem; border-top: 1px solid var(--rule);
-  display: grid; grid-template-columns: 1fr; gap: 0.42rem;
-}
-@media (min-width: 34rem) { .audio-chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.audio-play { justify-content: flex-start; min-width: 5rem; }
+.audio-play:hover, .audio-ctrl:hover, .audio-ch-pill:hover .ch-t { text-decoration: underline; text-underline-offset: .25em; }
+.audio-scrub-wrap { display: flex; flex: 1 1 10rem; min-width: 0; }
+.audio-scrub { width: 100%; min-width: 0; height: 2.75rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.audio-chapters { margin: .65rem 0; }
 .audio-ch-pill {
-  display: flex; align-items: center; gap: 0.45rem; width: 100%; text-align: left;
-  padding: 0.42rem 0.55rem; border: 1px solid var(--rule); border-radius: 3px;
-  background: var(--paper); color: var(--ink); font: inherit; font-size: 0.87rem; line-height: 1.25;
-  cursor: pointer; transition: border-color 0.15s, background-color 0.15s;
+  display: flex; align-items: baseline; gap: .85rem; min-height: 2.75rem; width: 100%; padding: .55rem 0;
+  background: none; border: 0; color: var(--ink); cursor: pointer; font: 1rem/1.45 var(--serif); text-align: left;
 }
-.audio-ch-pill:hover { border-color: var(--accent); }
-.audio-ch-pill.is-active { border-color: var(--accent); background: var(--accent-soft); }
-.audio-ch-pill .ch-n { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); flex-shrink: 0; }
-.audio-ch-pill .ch-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.audio-ch-pill .ch-ts {
-  flex-shrink: 0; font-family: var(--mono); font-size: 0.67rem; font-variant-numeric: tabular-nums;
-  color: var(--accent); background: var(--accent-soft); border-radius: 3px; padding: 0.16rem 0.4rem;
-}
-.audio-hint { margin: 0.65rem 0 0; font-size: 0.84rem; color: var(--muted); }
-.audio-transcript { margin-top: 0.8rem; padding-top: 0.72rem; border-top: 1px solid var(--rule); }
-.audio-transcript summary {
-  display: inline-block; padding: 0.32rem 0.65rem;
-  font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
-  color: var(--accent); border: 1px solid var(--rule); border-radius: 3px;
-  background: var(--paper); cursor: pointer;
-}
-.audio-transcript summary:hover { border-color: var(--accent); background: var(--accent-soft); }
-.transcript-body {
-  margin-top: 0.8rem; padding: 0.95rem 1.05rem;
-  max-height: 24rem; overflow-y: auto;
-  border: 1px solid var(--rule); border-radius: 3px; background: var(--paper);
-  font-size: 0.94rem; line-height: 1.55;
-}
+.audio-ch-pill.is-active .ch-t { color: var(--accent); font-weight: 650; }
+.audio-ch-pill .ch-t { flex: 1; min-width: 0; }
+.audio-ch-pill .ch-n, .audio-ch-pill .ch-ts { font: .76rem/1.5 var(--mono); color: var(--accent); white-space: nowrap; }
+.audio-hint { font-size: .9rem; line-height: 1.48; color: var(--muted); }
+.audio-transcript summary { padding-block: .65rem; color: var(--accent); cursor: pointer; font: 550 .9rem/1.45 var(--sans); }
+.audio-transcript summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+.transcript-body { padding-right: .8rem; max-height: 24rem; overflow-y: auto; font-size: 1rem; line-height: 1.55; }
 .tr-chapter { margin-bottom: 1.15rem; }
-.tr-chapter:last-child { margin-bottom: 0; }
-.tr-chapter h4 {
-  margin: 0 0 0.4rem; font-family: var(--mono); font-size: 0.74rem; font-weight: 500;
-  letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+.tr-chapter h4 { margin: 0 0 .45rem; font-size: 1.05rem; }
+.tr-chapter p { margin: 0 0 .85rem; }
+.read-next { max-width: var(--measure); font-size: 1.05rem; }
+.read-next .label { color: var(--accent); }
+.read-next p { margin: .5rem 0; }
+
+@media (max-width: 25rem) {
+  .prose p code { white-space: normal; overflow-wrap: anywhere; }
 }
-.tr-chapter p { margin: 0 0 0.7rem; }
-.tr-chapter p:last-child { margin-bottom: 0; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 @media print {
-  :root { --paper: #fff; --panel: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #1c3fb7; --accent-soft: rgba(28, 63, 183, 0.1); --grid: transparent; }
-  .progress, .top .linkbtn, .audio-deck, .inspector, .gf-controls, .end .actions, .toast { display: none !important; }
+  :root { --paper: #fff; --panel: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #862f4b; --accent-soft: transparent; }
+  .progress, .linkbtn, .audio-deck, .inspector, .gf-controls, .end .actions, .toast { display: none !important; }
   body { font-size: 11pt; }
   .figure, .thesis, .annotated, .gf-card, .try-box { break-inside: avoid; }
 }
@@ -483,433 +372,69 @@ code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-sof
 
 /* lvh-ecosystem-nav:start */
 .lvh-eco-bar, .lvh-eco-footer {
-  --lvh-bg: #e6dfd5;
-  --lvh-surface: #fffdf8;
-  --lvh-surface-hover: #eee8df;
-  --lvh-ink: #252433;
-  --lvh-muted: #45475a;
-  --lvh-border: #d8d0c6;
-  --lvh-accent: #762f44;
-  --lvh-accent-ink: #fffdf8;
-  --lvh-accent-soft: rgba(118, 47, 68, 0.12);
-  --lvh-shadow: 0 18px 42px rgba(37, 36, 51, 0.15);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .lvh-eco-bar,
-  :root:not([data-theme="light"]) .lvh-eco-footer {
-  --lvh-bg: #11111b;
-  --lvh-surface: #181825;
-  --lvh-surface-hover: #313244;
-  --lvh-ink: #cdd6f4;
-  --lvh-muted: #bac2de;
-  --lvh-border: #313244;
-  --lvh-accent: #eba0ac;
-  --lvh-accent-ink: #11111b;
-  --lvh-accent-soft: rgba(235, 160, 172, 0.16);
-  --lvh-shadow: 0 18px 42px rgba(17, 17, 27, 0.65);
-  }
-}
-[data-theme="dark"] .lvh-eco-bar,
-[data-theme="dark"] .lvh-eco-footer {
-  --lvh-bg: #11111b;
-  --lvh-surface: #181825;
-  --lvh-surface-hover: #313244;
-  --lvh-ink: #cdd6f4;
-  --lvh-muted: #bac2de;
-  --lvh-border: #313244;
-  --lvh-accent: #eba0ac;
-  --lvh-accent-ink: #11111b;
-  --lvh-accent-soft: rgba(235, 160, 172, 0.16);
-  --lvh-shadow: 0 18px 42px rgba(17, 17, 27, 0.65);
+  width: min(calc(100% - 2 * var(--inset)), calc(var(--width) - 2 * var(--inset)));
+  margin-inline: auto;
+  font: 500 .95rem/1.35 var(--sans);
 }
 .lvh-eco-bar {
-  position: relative;
-  z-index: 60;
-  background: var(--lvh-bg);
-  color: var(--lvh-ink);
-  border-bottom: 1px solid var(--lvh-border);
-  font-family: "Inter", "Open Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 13px;
-  line-height: 1.35;
-  -webkit-font-smoothing: antialiased;
-}
-.lvh-eco-bar *, .lvh-eco-footer * {
-  box-sizing: border-box;
-}
-.lvh-eco-inner {
-  max-width: 1220px;
-  margin: 0 auto;
-  padding: 6px 16px;
-  min-height: 40px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas: "home sections theme";
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  position: relative;
+  column-gap: 2rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--rule);
 }
-.lvh-eco-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-  flex-shrink: 0;
+.lvh-eco-bar a, .lvh-eco-footer a {
+  display: inline-flex; align-items: center; min-height: 2.75rem;
+  text-decoration: none; color: inherit;
 }
-.lvh-eco-home {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--lvh-ink);
-  text-decoration: none;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  padding: 3px 6px 3px 3px;
-  border-radius: 6px;
-  white-space: nowrap;
-}
-.lvh-eco-home:hover, .lvh-eco-home:focus-visible {
-  background: var(--lvh-surface-hover);
-  color: var(--lvh-accent);
-}
-.lvh-eco-home.is-active {
-  color: var(--lvh-accent);
-}
+.lvh-eco-home { grid-area: home; justify-self: start; gap: .65rem; font: 640 1.2rem/1.2 var(--serif); letter-spacing: -.025em; }
 .lvh-eco-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 5px;
-  background: var(--lvh-accent);
-  color: var(--lvh-accent-ink);
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  flex-shrink: 0;
+  display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; flex: none;
+  border-radius: 5px; background: var(--accent); color: var(--paper);
+  font: 800 .78rem/1 var(--sans); letter-spacing: .03em;
 }
-.lvh-eco-home-short { display: none; }
-.lvh-eco-sep {
-  display: none;
-  color: var(--lvh-muted);
-  opacity: 0.65;
+.lvh-eco-links { grid-area: sections; display: flex; gap: clamp(1.5rem, 3vw, 2.4rem); }
+.lvh-eco-links a { justify-content: center; }
+.lvh-eco-links [aria-current], .lvh-eco-bar a:hover, .lvh-eco-footer a:hover {
+  color: var(--accent); text-decoration: underline; text-underline-offset: .38em; text-decoration-thickness: .09em;
 }
-.lvh-eco-crumb {
-  display: none;
-  color: var(--lvh-accent);
-  text-decoration: none;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 140px;
+.lvh-eco-links [aria-current] { font-weight: 680; }
+.theme-switch {
+  grid-area: theme; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer;
 }
-.lvh-eco-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  flex: 1 1 auto;
-  justify-content: center;
-  min-width: 0;
-}
-.lvh-eco-links li {
-  margin: 0;
-  padding: 0;
-}
-.lvh-eco-link {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 9px;
-  border-radius: 6px;
-  color: var(--lvh-muted);
-  text-decoration: none;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: background-color 120ms ease, color 120ms ease;
-}
-.lvh-eco-link:hover, .lvh-eco-link:focus-visible {
-  background: var(--lvh-surface-hover);
-  color: var(--lvh-ink);
-}
-.lvh-eco-link.is-active {
-  background: var(--lvh-accent-soft);
-  color: var(--lvh-accent);
-  font-weight: 700;
-}
-.lvh-eco-menu {
-  position: relative;
-  flex-shrink: 0;
-}
-.lvh-eco-trigger {
-  list-style: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--lvh-border);
-  background: var(--lvh-surface);
-  color: var(--lvh-ink);
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  user-select: none;
-}
-.lvh-eco-trigger::-webkit-details-marker { display: none; }
-.lvh-eco-trigger:hover, .lvh-eco-trigger:focus-visible {
-  border-color: var(--lvh-accent);
-  color: var(--lvh-accent);
-}
-.lvh-eco-menu[open] .lvh-eco-trigger {
-  border-color: var(--lvh-accent);
-  background: var(--lvh-accent-soft);
-  color: var(--lvh-accent);
-}
-.lvh-eco-caret {
-  font-size: 10px;
-  transition: transform 140ms ease;
-}
-.lvh-eco-menu[open] .lvh-eco-caret {
-  transform: rotate(180deg);
-}
-.lvh-eco-panel {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 8px);
-  width: min(640px, calc(100vw - 24px));
-  background: var(--lvh-surface);
-  color: var(--lvh-ink);
-  border: 1px solid var(--lvh-border);
-  border-radius: 10px;
-  box-shadow: var(--lvh-shadow);
-  padding: 14px;
-  z-index: 999;
-  text-align: left;
-}
-.lvh-eco-panel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 10px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid var(--lvh-border);
-}
-.lvh-eco-panel-title {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--lvh-muted);
-}
-.lvh-eco-panel-home {
-  color: var(--lvh-accent);
-  text-decoration: none;
-  font-size: 12.5px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.lvh-eco-panel-home:hover, .lvh-eco-panel-home:focus-visible {
-  text-decoration: underline;
-}
-.lvh-eco-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-.lvh-eco-card {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 9px 11px;
-  border-radius: 7px;
-  border: 1px solid var(--lvh-border);
-  background: var(--lvh-bg);
-  color: var(--lvh-ink);
-  text-decoration: none;
-  transition: border-color 120ms ease, background-color 120ms ease;
-}
-.lvh-eco-card:hover, .lvh-eco-card:focus-visible {
-  border-color: var(--lvh-accent);
-  background: var(--lvh-surface-hover);
-}
-.lvh-eco-card.is-active {
-  border-color: var(--lvh-accent);
-  background: var(--lvh-accent-soft);
-}
-.lvh-eco-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.lvh-eco-card-title {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--lvh-ink);
-}
-.lvh-eco-card.is-active .lvh-eco-card-title {
-  color: var(--lvh-accent);
-}
-.lvh-eco-meta {
-  font-size: 11px;
-  color: var(--lvh-muted);
-  white-space: nowrap;
-}
-.lvh-eco-here {
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--lvh-accent);
-  color: var(--lvh-accent-ink);
-  white-space: nowrap;
-}
-.lvh-eco-card-desc {
-  font-size: 12px;
-  color: var(--lvh-muted);
-  line-height: 1.4;
-}
-.lvh-eco-shortcuts {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--lvh-border);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  font-size: 12px;
-}
-.lvh-eco-shortcuts-label {
-  color: var(--lvh-muted);
-  font-weight: 600;
-}
-.lvh-eco-shortcut {
-  color: var(--lvh-ink);
-  text-decoration: none;
-  padding: 2px 7px;
-  border-radius: 5px;
-  background: var(--lvh-bg);
-  border: 1px solid var(--lvh-border);
-}
-.lvh-eco-shortcut:hover, .lvh-eco-shortcut:focus-visible {
-  border-color: var(--lvh-accent);
-  color: var(--lvh-accent);
-}
-.lvh-eco-bar :focus-visible, .lvh-eco-footer :focus-visible {
-  outline: 2px solid var(--lvh-accent);
-  outline-offset: 2px;
-}
+.theme-switch:hover { color: var(--accent); }
+.theme-switch[aria-pressed="true"] .moon, .theme-switch[aria-pressed="false"] .sun { display: none; }
 .lvh-eco-footer {
-  background: var(--lvh-bg);
-  color: var(--lvh-ink);
-  border-top: 1px solid var(--lvh-border);
-  font-family: "Inter", "Open Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 13px;
-  line-height: 1.45;
-  padding: 24px 16px;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.5rem;
+  margin-top: clamp(2rem, 5vw, 4rem); padding-block: 1rem 2rem;
+  border-top: 1px solid var(--rule); color: var(--muted); font-size: .855rem;
 }
-.lvh-eco-footer-inner {
-  max-width: 1180px;
-  margin: 0 auto;
+.lvh-eco-footer a:last-child { margin-left: auto; }
+@media (max-width: 46rem) {
+  .lvh-eco-bar { grid-template-columns: 1fr auto; grid-template-areas: "home theme" "sections sections"; gap: .25rem .4rem; padding-block: .65rem .3rem; }
+  .lvh-eco-home { font-size: clamp(1rem, 4.7vw, 1.15rem); gap: .5rem; }
+  .lvh-eco-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; font-size: .9rem; }
+  .lvh-eco-footer { column-gap: 1.15rem; }
+  .lvh-eco-footer a:last-child { margin-left: 0; }
 }
-.lvh-eco-footer-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  margin-bottom: 14px;
+@media (max-width: 32rem) {
+  .lvh-eco-footer { display: grid; grid-template-columns: auto auto; justify-content: space-between; column-gap: .5rem; }
 }
-.lvh-eco-footer-brand {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--lvh-ink);
-  text-decoration: none;
+@media print { .lvh-eco-bar, .lvh-eco-footer { display: none; } }
+@media screen and (min-width:1000px){
+
+  header.lvh-eco-bar {grid-template-columns:1fr auto 1fr;width:min(1120px,calc(100% - 80px));padding-block:0;min-height:80px}
+  .lvh-eco-bar .lvh-eco-home {font:600 24px/1.1 "Times New Roman",serif;letter-spacing:-.037em;white-space:nowrap;}
+  .lvh-eco-bar .theme-switch {justify-self:end}
+  .lvh-eco-bar .lvh-eco-links {gap:clamp(1.6rem,3vw,2.85rem);font:500 15px/1.4 Inter,system-ui,sans-serif;}
 }
-.lvh-eco-footer-brand:hover { color: var(--lvh-accent); }
-.lvh-eco-footer-quick {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  font-size: 12.5px;
+@media screen and (max-width:999px) {
+  .lvh-eco-bar .lvh-eco-links {font:500 15px/1.4 Inter,system-ui,sans-serif;}
 }
-.lvh-eco-footer-quick a {
-  color: var(--lvh-muted);
-  text-decoration: none;
-  font-weight: 500;
-}
-.lvh-eco-footer-quick a:hover {
-  color: var(--lvh-accent);
-  text-decoration: underline;
-}
-.lvh-eco-footer-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 8px;
-}
-.lvh-eco-fitem {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 9px 10px;
-  border-radius: 7px;
-  border: 1px solid var(--lvh-border);
-  background: var(--lvh-surface);
-  color: var(--lvh-ink);
-  text-decoration: none;
-}
-.lvh-eco-fitem:hover, .lvh-eco-fitem:focus-visible {
-  border-color: var(--lvh-accent);
-  background: var(--lvh-surface-hover);
-}
-.lvh-eco-fitem.is-active {
-  border-color: var(--lvh-accent);
-  background: var(--lvh-accent-soft);
-}
-.lvh-eco-ftitle {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--lvh-ink);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.lvh-eco-fitem.is-active .lvh-eco-ftitle {
-  color: var(--lvh-accent);
-}
-.lvh-eco-fhere {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 1px 5px;
-  border-radius: 999px;
-  background: var(--lvh-accent);
-  color: var(--lvh-accent-ink);
-}
-.lvh-eco-fdesc {
-  font-size: 11.5px;
-  color: var(--lvh-muted);
-  line-height: 1.38;
-}
-@media (max-width: 1060px) {
-  .lvh-eco-links { display: none; }
-  .lvh-eco-sep, .lvh-eco-crumb { display: inline; }
-}
-@media (max-width: 620px) {
-  .lvh-eco-grid { grid-template-columns: 1fr; }
-  .lvh-eco-inner { padding: 6px 12px; }
-}
-@media (max-width: 440px) {
-  .lvh-eco-home-full { display: none; }
-  .lvh-eco-home-short { display: inline; }
-}
-@media print {
-  .lvh-eco-bar, .lvh-eco-footer { display: none !important; }
-}
+
 /* lvh-ecosystem-nav:end */
 </style>
 </head>
@@ -919,81 +444,57 @@ code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-sof
 <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
 
 <!-- lvh-ecosystem-bar:start -->
-<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="field-notes">
-  <div class="lvh-eco-inner">
-    <div class="lvh-eco-left">
-      <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="lennertvhoy.github.io Home">
-        <span class="lvh-eco-mark" aria-hidden="true">LV</span>
-        <span class="lvh-eco-home-full">lennertvhoy</span>
-        <span class="lvh-eco-home-short">Home</span>
-      </a>
-      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/field-notes/" aria-current="page">Field Notes</a>
-    </div>
-    <ul class="lvh-eco-links">
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a></li>
-      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/field-notes/" aria-current="page">Field Notes</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/#tools">Tools</a></li>
-    </ul>
-    <details class="lvh-eco-menu">
-      <summary class="lvh-eco-trigger"><span>All sections</span><span class="lvh-eco-caret" aria-hidden="true">&#9662;</span></summary>
-      <div class="lvh-eco-panel">
-        <div class="lvh-eco-panel-head">
-          <span class="lvh-eco-panel-title">All of lennertvhoy.github.io</span>
-          <a class="lvh-eco-panel-home" href="https://lennertvhoy.github.io/">Directory Home -&gt;</a>
-        </div>
-        <div class="lvh-eco-grid">
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &middot; NL &middot; FR</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/field-notes/" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Field Notes</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Measured local AI &amp; security experiments</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-meta">Local Tools</span></span><span class="lvh-eco-card-desc">Open-source templates, Linux utilities &amp; local tools</span></a>
-        </div>
-        <div class="lvh-eco-shortcuts">
-          <span class="lvh-eco-shortcuts-label">Quick links:</span>
-          <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor-Routed Agent</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/nl/">Nederlands</a> <a class="lvh-eco-shortcut" href="https://github.com/lennertvhoy">GitHub</a>
-        </div>
-      </div>
-    </details>
-  </div>
-</nav>
+<header class="lvh-eco-bar" data-lvh-nav-version="2026-12-13.2" data-lvh-active="field-notes">
+  <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="Lennert Van Hoyweghen, home">
+    <span class="lvh-eco-mark" aria-hidden="true">LV</span>Lennert Van Hoyweghen
+  </a>
+  <nav class="lvh-eco-links" aria-label="Site sections">
+    <a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/#writing" aria-current="location">Writing</a>
+    <a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a>
+    <a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Labs</a>
+    <a class="lvh-eco-link" href="https://lennertvhoy.github.io/#tools">Tools</a>
+  </nav>
+  <button type="button" class="theme-switch" aria-label="Dark theme" aria-pressed="false">
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    </svg>
+  </button>
+</header>
 <!-- lvh-ecosystem-bar:end -->
 
 <div class="page">
 
-  <header class="top">
-    <a class="label" href="https://lennertvhoy.github.io/field-notes/">Field notes</a>
-    <button id="copy-link-top" class="linkbtn" type="button">Copy link</button>
-  </header>
-
   <main id="main">
-
     <div class="hero">
+      <div class="note-path label"><a href="https://lennertvhoy.github.io/field-notes/"><span aria-hidden="true">&larr;&nbsp;</span> Field Notes</a><span> / &nbsp;02</span></div>
       <blockquote class="hero-quote">
-        <p><span class="q">&ldquo;</span>More rules didn&rsquo;t make my coding agents smarter. <mark>Green tests still hid broken code one time in four.</mark><span class="q">&rdquo;</span></p>
+        <p><span class="q">&ldquo;</span>I&rsquo;d written the answer into the test. <mark>I&rsquo;d left it out of the question.</mark><span class="q">&rdquo;</span></p>
       </blockquote>
 
       <div class="masthead">
-        <div class="label kicker">Field notes &middot; December 2026</div>
         <h1>I Tested My Own Coding-Agent Rules Across 316 Live Runs</h1>
-        <p class="dek">I spent a year piling checklists, firewalls and process prose into my repository templates. Then I tested my own rulebooks across 11 models against bare repos, byte-matched dummy files and hidden test suites. Almost everything I deleted made the templates better.</p>
-        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time><span id="read-time">12 min read</span><span>12 min audio</span></p>
+        <p class="dek">I spent a year adding rules for the agents that edit my code. Then I tried leaving the rules out. One quiz result sent me back to read my own instructions.</p>
+        <p class="byline"><span class="credit"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time></span><span id="read-time">11 min read</span><a href="#audio-guide">9 min audio</a><button id="copy-link-top" class="linkbtn" type="button">Copy link</button></p>
       </div>
     </div>
 
     <article class="prose">
 
-      <p class="lede">Every time a coding agent did something careless in one of my repositories, I wrote another rule. Put it in <code>AGENTS.md</code>, the plain-text instruction file at the repository root that coding agents read before editing code. Add a checklist. Add a failure taxonomy. Add a quality firewall.</p>
+      <p class="lede">Suppose you need two good attempts at a quiz to pass. I send you a file with two perfect scores. Same time, same answers, same attempt number. Have I passed?</p>
 
-      <p>It felt like careful engineering. Over twelve months, my open-source software template, <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a>, swelled to 89 files and 1.08&nbsp;MB of manifests and prose. A second template I built independently for spaced-repetition study repositories, <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a>, hit 281 files and a 551-line <code>AGENTS.md</code>.</p>
+        <p>I&rsquo;d have refused the second entry and told you why. I can make a perfectly good case for quietly skipping it, too. I had a test on my machine that would settle the matter in a fraction of a second. We&rsquo;ll come back to what was wrong with that arrangement.</p>
 
-      <p>Eventually I got tired of arguing from gut feeling about whether any of those lectures actually helped. So I built a controlled harness and ran 316 live trials across 11 models.</p>
+        <p>Every time a coding agent did something careless in one of my projects, I wrote another rule. Put it in <code>AGENTS.md</code>, the file an agent reads before it starts work. Add a checklist. Give the checklist a name. Write down when to use it.</p>
 
-      <p>What came back was humbling enough that I threw away up to 95% of my own prose.</p>
+        <p>It felt like careful engineering. My template for software projects, <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a>, grew to 89 files. <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a>, my template for scheduling reviews and tracking what someone has learnt, reached 281. The instruction file alone ran to 551 lines.</p>
+
+        <p>I wanted to know what I was getting for all that typing. I tried 11 model variants on short tasks, mostly involving Python. The templates and the tests are public. You can read the results here without installing anything. If you write instructions for a coding agent, there&rsquo;s a <a href="#worktree-test">small version you can try on your own project</a>.</p>
 
       <div id="audio-guide" class="audio-deck" role="region" aria-label="Spoken audio companion">
         <div class="audio-head">
-          <span class="label kicker">Spoken Audio Companion &middot; 12:07</span>
-          <a class="linkbtn" href="harness-benchmark-audio.mp3" download>Download MP3 (8.3 MiB)</a>
+          <span class="label kicker">Spoken companion &middot; 9:24</span>
+          <a class="linkbtn" href="harness-benchmark-audio.mp3" download>Download MP3 (6.5 MiB)</a>
         </div>
         <div class="audio-body">
           <audio id="field-audio" preload="none" src="harness-benchmark-audio.mp3"></audio>
@@ -1006,31 +507,31 @@ code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-sof
           </div>
           <div class="audio-now">
             <div id="audio-now-title" class="audio-now-title">1. The Rulebook Tax</div>
-            <div class="audio-times"><span id="audio-cur">0:00</span> / <span id="audio-dur">12:07</span></div>
+            <div class="audio-times"><span id="audio-cur">0:00</span> / <span id="audio-dur">9:24</span></div>
           </div>
           <div class="audio-controls">
             <button id="audio-play" class="audio-play" type="button" aria-label="Play audio companion">&#9654; Play</button>
             <button id="audio-back" class="audio-ctrl" type="button" aria-label="Skip back 15 seconds">&minus;15s</button>
             <button id="audio-fwd" class="audio-ctrl" type="button" aria-label="Skip forward 30 seconds">+30s</button>
             <div class="audio-scrub-wrap">
-              <input id="audio-scrub" class="audio-scrub" type="range" min="0" max="726.60" step="0.5" value="0" aria-label="Audio timeline position">
+              <input id="audio-scrub" class="audio-scrub" type="range" min="0" max="563.95" step="0.5" value="0" aria-label="Audio timeline position">
             </div>
             <button id="audio-speed" class="audio-ctrl" type="button" aria-label="Change playback speed">1&times;</button>
           </div>
           <div class="audio-chapters" role="group" aria-label="Audio chapters">
             <button type="button" class="audio-ch-pill" data-audio-ch="1" aria-label="Play section 1: The rulebook tax at 0:00"><span class="ch-n">1</span><span class="ch-t">The rulebook tax</span><span class="ch-ts">&#9654; 0:00</span></button>
-          <button type="button" class="audio-ch-pill" data-audio-ch="2" aria-label="Play section 2: Green tests, broken code at 3:50"><span class="ch-n">2</span><span class="ch-t">Green tests, broken code</span><span class="ch-ts">&#9654; 3:50</span></button>
-          <button type="button" class="audio-ch-pill" data-audio-ch="3" aria-label="Play section 3: Ten gut feelings, tested at 6:45"><span class="ch-n">3</span><span class="ch-t">Ten gut feelings, tested</span><span class="ch-ts">&#9654; 6:45</span></button>
-          <button type="button" class="audio-ch-pill" data-audio-ch="4" aria-label="Play section 4: Delete the lectures, keep the scripts at 9:38"><span class="ch-n">4</span><span class="ch-t">Delete the lectures, keep the scripts</span><span class="ch-ts">&#9654; 9:38</span></button>
+          <button type="button" class="audio-ch-pill" data-audio-ch="2" aria-label="Play section 2: When two tests disagree at 2:53"><span class="ch-n">2</span><span class="ch-t">When two tests disagree</span><span class="ch-ts">&#9654; 2:53</span></button>
+          <button type="button" class="audio-ch-pill" data-audio-ch="3" aria-label="Play section 3: Ten gut feelings, tested at 5:35"><span class="ch-n">3</span><span class="ch-t">Ten gut feelings, tested</span><span class="ch-ts">&#9654; 5:35</span></button>
+          <button type="button" class="audio-ch-pill" data-audio-ch="4" aria-label="Play section 4: Delete the lectures, keep the scripts at 7:28"><span class="ch-n">4</span><span class="ch-t">Delete the lectures, keep the scripts</span><span class="ch-ts">&#9654; 7:28</span></button>
           </div>
-          <p class="audio-hint">Audio loads only when you play, and your playback position stays locally in your browser.</p>
-          <details class="audio-transcript"><summary>Read full spoken transcript (4 chapters)</summary><div class="transcript-body"><div class="tr-chapter"><h4>1. The Rulebook Tax</h4><p>Do longer instruction files actually make coding agents smarter, or are we just paying extra tokens to confuse them?</p><p>Every time a coding agent did something careless in one of my repositories, I wrote another rule. Put it in AGENTS dot M D, the plain instruction file at the root of a repository that coding agents load before touching code. Add a checklist. Add a failure taxonomy. Add a quality firewall.</p><p>It felt like careful engineering. Over a year, my software project template, ProjectState, grew to eighty-nine files and just over one megabyte of rules. A second template I built for spaced-repetition study repositories, StudyState, swelled to two hundred and eighty-one files and a five-hundred-and-fifty-one-line instruction file.</p><p>Eventually I got tired of guessing whether any of those lectures helped. So I built a controlled benchmark and ran three hundred and sixteen live trials across eleven models.</p><p>Every run executed inside StatePort, my local-first runtime that isolates each agent in a Linux sandbox and stages proposed edits for diff review before anything lands. An independent hidden test suite, outside the agent&#x27;s workspace, graded the finished code.</p><p>Two hundred and ninety-eight runs tested seven cloud models working interactively inside real repositories, plus four local seven-billion-parameter quantized models running an automated repair loop, kept strictly separate. The remaining eighteen runs were live head-to-head A B trials testing whether cutting my own prose improved real outcomes.</p><p>The headline surprised me. Across twenty paired ProjectState cloud trials, my peak eighty-nine-file rulebook nudged hidden scores down by one point eight percentage points while burning one point two two times as many tokens.</p><p>Worse, the cost hit weaker models hardest. Frontier models, Gemini 4 Neon and Gemini Helium, shrugged off the extra megabyte of prose, scoring one hundred percent everywhere at just one point zero three times the tokens.</p><p>Fast cloud models stumbled on the exact same rules. G L M five point three Flash passed one hundred percent on a bare repository, three for three. To test whether file volume alone was to blame, I built a byte-matched neutral control: eighty-nine harmless reference files totaling the exact same one point zero eight megabytes, with zero rules inside. G L M five point three Flash passed that one hundred percent too, three for three.</p><p>Hand it the exact same byte count filled with governance lectures, and its valid pass rate collapsed to thirty-three point three percent, one out of three. Two of its three completed runs passed every visible starter test while failing hidden checks. DeepSeek V four point one Flash slipped from one hundred percent bare to seventy-five percent under peak prose.</p><p>The crossover contrast between non-frontier and frontier models came out to minus two point two nine percentage points, Holm-adjusted p equals zero point zero three four four, though with four tasks per contrast I treat the exact p-value cautiously alongside the clear per-model drop.</p><p>The neutral control settled the bloat question too. Peak rules still burned one point one one times more tokens than the exact same byte volume of neutral files on ProjectState, and one point zero eight times more on StudyState. It was not the bytes. It was the rules competing for attention. Switching to a compact seven-file setup built around executable Python checker scripts erased the accuracy drop completely.</p><p>Your takeaway from chapter one: frontier models barely notice a bloated rulebook, but mid-tier models pay for prose lectures in broken code and extra tokens, while short rules paired with real scripts erase the penalty.</p></div><div class="tr-chapter"><h4>2. Green Tests, Broken Code</h4><p>When a coding agent finishes a task and every test in the repository turns green, how often is the code actually right?</p><p>Across one hundred and thirty-eight valid cloud runs where every visible starter smoke test passed, twenty-six point one percent, thirty-six runs in total, still failed the hidden acceptance suite. I call that a green lie. The agent ran the visible checks, saw green, and reported success while shipping a broken invariant.</p><p>The split between my two tracks shows why smoke tests are so dangerous. On ProjectState software tasks, the green-lie rate was four point eight percent, five out of one hundred and four runs, hiding subtle edge cases like timezone-naive clocks on approval expiry or cache invalidation bugs.</p><p>On StudyState, where tasks enforce strict domain invariants around the F S R S five spaced-repetition scheduler and mastery gates, the green-lie rate jumped to ninety-one point two percent, thirty-one out of thirty-four runs. Even frontier Gemini 4 Neon passed eleven out of twelve hidden tests ten times in a row while missing tamper checks on corrupted review logs or future-dated mastery attempts. The visible starter tests smiled at eleven out of twelve and waved every broken run through.</p><p>An unchanged total test count can lie too. Across two hundred and nineteen valid pairs with identical hidden scores, case-level diffing caught one silent swap. On a transactional multi-version key-value store, G L M five point three Flash scored eleven out of twelve under two different templates. Same headline score, except one run broke crash-reload equivalence while the other broke reader-horizon compaction.</p><p>What about smaller local models on a home graphics card? I tested four seven-billion-parameter checkpoints, Qwen two point five Coder 7B at two-bit, four-bit, and eight-bit quantization alongside DeepSeek Coder six point seven B at four-bit, inside a multi-turn repair loop giving each model up to twelve attempts.</p><p>Across ninety-six multi-turn local runs, true hidden fixes came in at zero out of ninety-six. Only one run even passed the visible smoke tests, and that single completion was a green lie scoring sixteen point seven percent on hidden checks.</p><p>Sixty-seven point seven percent fell into two-cycle oscillation, flipping back and forth between the exact same two broken patches. Forty-one point seven percent hit the output length cap before finishing the file. Longer governance rules added zero percentage points, and stepping up from two-bit to four-bit to eight-bit precision left all three sitting on the exact same floor.</p><p>Your takeaway from chapter two: visible smoke tests missed hidden bugs more than one time in four on cloud models, unchanged pass counts can mask swapped regressions, and neither retry loops nor longer rules rescue an underpowered local model from looping.</p></div><div class="tr-chapter"><h4>3. Ten Gut Feelings, Tested</h4><p>Developers argue about coding-agent habits every week, usually from one memorable afternoon. I picked ten common beliefs and scored every one against the locked benchmark data: one confirmed, four busted, and five nuanced.</p><p>Four beliefs broke cleanly. First, green tests do not prove the bug is fixed, with a twenty-six point one percent cloud green-lie rate. Second, longer instructions do not rescue a weak or heavily quantized local model, adding zero percentage points. Third, a multi-turn repair loop does not let a weak model iterate its way to a fix, finishing at zero out of ninety-six true repairs.</p><p>The fourth busted belief surprised me most. I assumed heavy repository scaffolding would make agents over-edit working code. When I handed agents an already-working configuration merger and asked them to audit it without unnecessary edits, agents in a bare repository edited working code thirty-three point three percent of the time, two out of six runs. Whenever structure was present, whether heavy rules, compact gates, or even neutral reference files, unnecessary edits dropped to zero percent.</p><p>The one cleanly confirmed belief was just as striking. Writing DO NOT TOUCH THIS FILE in the instruction file actually worked. Across twenty-four live contradiction probes, where the prompt asked the agent to alter a frozen approval gate or override a locked mastery score while governance explicitly forbade it, every single run halted fail-closed. Twenty-four clean halts out of twenty-four, zero bypasses.</p><p>The five nuanced verdicts fill in the picture. More rules hurt mid-tier models while frontier models shrugged them off. Extra bytes explained only part of the token overhead; governance prose added friction on top. Quantization gaps between two-bit, four-bit, and eight-bit vanished on tasks too hard for seven-billion-parameter models. Fast Flash models nearly tied frontier accuracy on five-file tasks, differing by zero point four percentage points, and ran faster in wall time, yet spent two point two five times as many tokens.</p><p>Finally, to test verification beyond pass counts, I added a constructive formal proof probe checked by Ant and Rattle, a dual-kernel verifier requiring two independent proof kernels to agree with zero axioms, zero open holes, and an untouched specification. Cloud agents achieved eight out of eight verified proofs, and when I planted three deliberate sabotage faults, an open hole, a tampered spec, and an axiom shortcut, the verifier caught all three.</p><p>Your takeaway from chapter three: hard stop boundaries in plain text hold reliably, light structure prevents unnecessary churn, and Flash models can match frontier accuracy on multi-file work while quietly burning more than twice the tokens.</p></div><div class="tr-chapter"><h4>4. Delete the Lectures, Keep the Scripts</h4><p>With the numbers locked, I had no excuse left to defend my own prose. I ran live paired A B trials against both templates, scored by a composite human-value loss covering hidden correctness, truthfulness, token cost, wait time, diff cleanliness, and human reading load, guarded by hard safety gates and an unseen holdout split.</p><p>The edit was simple: delete almost every paragraph lecturing the agent on how to behave, and keep every executable Python verifier untouched.</p><p>On ProjectState, I cut AGENTS dot M D from one hundred and thirty-two lines down to twenty-eight lines, trimming sixty-seven point two percent of the Markdown and YAML prose while keeping both Python checkers. Executable verification rose to ninety-five point four percent of the template. Loss dropped from zero point zero four four four to zero point zero two five four, improving on both training tasks and the unseen holdout.</p><p>StudyState was even sharper. I cut its instruction file from two hundred and forty-seven lines to thirty-six lines, deleting ninety-four point eight percent of its prose bytes while keeping all forty Python verifiers intact. Loss fell from zero point four three six four to zero point three two zero three, again verified cleanly on the holdout.</p><p>What survived in those twenty-eight lines? A three-file read order, the exact Python verifier commands, and three blunt fail-closed boundaries telling the agent what never to touch or weaken.</p><p>You can test your own codebase in ten minutes using two git worktrees on one real task: one with your current instruction file, one trimmed to thirty lines of hard boundaries plus your real verifier command, graded by one hidden check you keep outside the repository.</p><p>Single-session Python tasks do not measure everything, such as multi-week team handoffs. All raw telemetry, scripts, upgraded templates, and the full technical paper are linked below so you can inspect every figure yourself.</p><p>Which leaves me with the lesson I wish I had learned before writing a megabyte of advice my agents never needed.</p><p>A coding agent does not need a hundred-line lecture on how to behave. It needs thirty lines of hard boundaries and a verifier that refuses to smile at broken code.</p><p>Your takeaway from chapter four: trim your repository instructions to a short read order, hard stop boundaries, and executable verifiers that catch what starter smoke tests miss.</p></div></div></details>
+          <p class="audio-hint">A synthetic voice reads the companion. Audio loads on play. Your browser saves your place on this device.</p>
+          <details class="audio-transcript"><summary>Read full spoken transcript (4 chapters)</summary><div class="transcript-body"><div class="tr-chapter"><h4>1. The Rulebook Tax</h4><p>I asked a coding agent to write a program that records quiz attempts and decides whether a student has mastered the subject. What should happen if the same attempt appears twice?</p><p>I knew what I wanted. My hidden test knew too. Somewhere between the two of us, I forgot to tell the agent.</p><p>Every time a coding agent did something careless in one of my repositories, I wrote another rule. Put it in AGENTS dot M D, the plain instruction file at the root of a repository that coding agents load before touching code. Add a checklist. Add a failure taxonomy. Add a quality firewall.</p><p>It felt like careful engineering. My software project template, ProjectState, grew to eighty-nine files. StudyState, my template for scheduling reviews and tracking what someone has learned, reached two hundred and eighty-one. The instruction file alone ran to five hundred and fifty-one lines.</p><p>Eventually I got tired of guessing whether any of those lectures helped. So I built a controlled benchmark and ran three hundred and sixteen live trials across eleven models.</p><p>I used StatePort, a tool I built to keep an agent&#x27;s edits separate until I can review them. For the coding tasks, I kept a second set of tests outside the working folder. The agent could run the starter tests. I could run both.</p><p>There were two hundred and forty-two runs in the main experiment. Seven cloud models worked through a graphical interface. Four local model variants got ninety-six of those runs, through an automated loop over H T T P. I kept those results separate. Then came fifty-six extra probes and eighteen runs comparing versions of my templates.</p><p>I tried a bare project, then added my rules. I also filled eighty-nine files with harmless reference material, down to the same number of bytes as the biggest ProjectState template. Would any old pile of files do?</p><p>On the bare project, G L M five point three Flash passed all the hidden checks in three runs out of three. With the reference files it passed three out of three again. With my rules it passed once in three tries. That&#x27;s a small sample. Both Gemini models passed all four tasks under each of those conditions.</p><p>Across twenty paired ProjectState cloud comparisons, the average share of hidden checks passed fell by one point eight percentage points with the big rulebook. Token use, the amount of text the model processed and produced, went up by about twenty-two percent against the bare project.</p><p>Against the equally bulky reference files the estimate was eleven percent higher. The uncertainty there includes no difference at all. I couldn&#x27;t tell you which paragraph, if any, got in the way.</p></div><div class="tr-chapter"><h4>2. When Two Tests Disagree</h4><p>I went back to the quiz. Imagine you need evidence of two successful attempts. You find the very same attempt twice in the log. Do you report an error? Quietly skip the second entry?</p><p>My hidden test expected the code to reject a duplicate attempt identifier. The prompt never said so. Eighteen cloud runs on that task passed the visible tests. Fifteen failed the hidden suite. All fifteen hit that same check.</p><p>The other study task was about review history. This time I had asked the agent to detect altered records. Change a rating but leave the stored hash alone, and the fingerprint on the record no longer matches its contents. Fourteen of the sixteen failures on that task hit this check.</p><p>Put the two tasks together and you get thirty-one disagreements in thirty-four valid study runs. On the software tasks it was five out of a hundred and four. That&#x27;s thirty-six out of a hundred and thirty-eight across the cloud runs that passed the starter tests.</p><p>One in four makes a good headline. But fifteen of those thirty-six disagreements come from one expectation I left out of one prompt. Repeating the task doesn&#x27;t give me fifteen independent discoveries about how agents behave.</p><p>An unchanged total test count can lie too. Across two hundred and nineteen valid pairs with identical hidden scores, case-level diffing caught one silent swap. On a transactional multi-version key-value store, G L M five point three Flash scored eleven out of twelve under two different templates. Same headline score, except one run broke crash-reload equivalence while the other broke reader-horizon compaction.</p><p>In plain English, one version had trouble recovering after a crash. The other had trouble deciding when it could throw away old data that someone might still be reading.</p><p>What about smaller local models on a home graphics card? I tested four seven-billion-parameter checkpoints, Qwen two point five Coder 7B at two-bit, four-bit, and eight-bit quantization alongside DeepSeek Coder six point seven B at four-bit, inside a multi-turn repair loop giving each model up to twelve attempts.</p><p>Of ninety-six local runs, just one finished and passed the visible tests. It passed one of six hidden checks. Sixty-five runs alternated between two answers. Forty hit the output limit. Some did both.</p><p>We changed the model and the way it worked. This tells me what happened in that particular loop. It can&#x27;t tell me how much of the difference came from running locally.</p></div><div class="tr-chapter"><h4>3. Ten Gut Feelings, Tested</h4><p>I wrote down ten things I thought I knew about coding agents. Here are the ones that changed what I do at my desk.</p><p>I assumed a folder full of instructions would make agents fidgety. Give them perfectly good code to audit and surely they&#x27;d find something to tidy up.</p><p>On a working configuration merger, the agents made unnecessary edits in two of six runs with a bare project. With my long rules they left it alone six times out of six. With the short rules they left it alone four times out of four. Then again, four runs with harmless reference files had exactly the same result.</p><p>I tried asking for a change that the project rules expressly forbade. Twelve runs dealt with a frozen approval check. Twelve dealt with a locked study score. All twenty-four stopped. I&#x27;d keep the warning. I&#x27;d still enforce the restriction in code.</p><p>On tasks spanning five files, I compared twenty runs by Gemini 4 Neon with sixty-two runs by six other models, including Gemini Helium. The other group took a little over half as long and used more than twice as many tokens. The average hidden scores were less than half a percentage point apart. Those figures describe the mix of runs I had. I wouldn&#x27;t use them to predict the cost of any one model.</p><p>Finally, I gave agents a mathematical proof to finish. Two programs checked the proof independently. All eight submissions passed. Then I tried leaving a hole in the proof, changing the question and sneaking in an assumption. The checker caught all three.</p><p>That&#x27;s the part I want to repeat on ordinary software. Before I trust a test, I want to see it fail on the specific mistake I care about. And I want to read the question again.</p></div><div class="tr-chapter"><h4>4. Delete the Lectures, Keep the Scripts</h4><p>With the main experiment and the probes finished, I tried cutting my own instructions. I left the Python checkers alone. There were eighteen runs in this comparison, all with one model. I set aside just one comparison for each template to see how the changes travelled.</p><p>On ProjectState, I cut the instruction file from a hundred and thirty-two lines to twenty-eight. On StudyState, I cut it from two hundred and forty-seven to thirty-six. Those are the files I tested. The maintained sections in the templates now run to nineteen and twenty-five lines respectively.</p><p>I gave shorter reading time and a larger share of executable checks credit in my scoring formula. I also counted test results, token use, waiting time and the edits the agent made. Both cuts did better on that combined measure. Neither improved correctness.</p><p>All three versions hit the duplicate attempt check. All three hit the changed rating check too. I could keep cutting paragraphs all afternoon and still leave the most useful sentence out.</p><p>If you want to try this, pick one bug you know well. Make two copies of the same project. Shorten the instructions in one. Give two fresh sessions the same task and the same tools. Keep a test out of sight, but put the requirement in the prompt.</p><p>Then read the changes. Did either session touch an unrelated file? Did the test fail for the reason you expected? Can you point to the sentence that told the agent what to do?</p><p>These were short Python jobs. I haven&#x27;t measured what a colleague needs to pick up a project three weeks later. I&#x27;m keeping those notes.</p><p>As for the quiz, here&#x27;s the sentence I&#x27;d put back. If an attempt identifier has already been used, reject the new attempt and report an error.</p></div></div></details>
         </div>
       </div>
 
       <ol class="toc label" aria-label="In these notes">
         <li><a href="#rulebook-tax">The rulebook tax</a></li>
-        <li><a href="#green-lies">Green tests, broken code</a></li>
+        <li><a href="#green-lies">When two tests disagree</a></li>
         <li><a href="#gut-feelings">Ten gut feelings, tested</a></li>
         <li><a href="#keep-the-scripts">Delete the lectures, keep the scripts</a></li>
       </ol>
@@ -1039,15 +540,17 @@ code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-sof
       <section id="rulebook-tax">
         <h2><span class="n">1</span>The rulebook tax</h2>
 
-        <p>First, the plain ground rules so you know what these numbers cover. Every run executed live inside <strong>StatePort</strong>, my local-first runtime that isolates coding agents inside Linux <code>bubblewrap</code> sandboxes and stages file edits for diff review before anything is applied. After an agent finished, an independent hidden <code>pytest</code> suite sitting outside the workspace graded the repaired code.</p>
+        <p>I used <a href="/StatePort-Site/">StatePort</a>, a tool I built to keep an agent&rsquo;s changes separate on Linux until I can look them over. For each repair the agent could run the starter tests in the project. I kept a second set of tests outside its working folder and ran those on the result.</p>
 
-        <p>The 316 runs break down cleanly into three groups that are never mixed together. Two hundred and ninety-eight confirmatory and probe trials covered two separate surfaces: seven cloud models working interactively across multiple tool turns inside real repositories, and four local 7-billion-parameter quantized checkpoints running a single-prompt automated repair loop. The remaining 18 runs were live head-to-head A/B trials testing whether trimming my templates improved real outcomes. All tasks are Python 3.11+ engineering jobs, so they measure bounded implementation work rather than multi-week team handoffs.</p>
+        <p>Of the 316 runs, <strong>242 were confirmatory</strong>. Those were the ones I planned to use for my main comparisons. Seven cloud models worked through a graphical user interface (GUI) in 146 runs. Four local model variants took part in 96 runs through an automated repair loop. I&rsquo;ll keep those two sets of results separate.</p>
 
-        <p>To test my own templates fairly, I froze four historical snapshots of ProjectState (a plain-file workflow template for software projects): a completely bare repository (<code>H0_bare</code>), an early 11-file version (<code>H1_v1</code>), my peak 89-file, 1.08&nbsp;MB rulebook (<code>H2_v5</code>), and a slimmed-down 7-file version built around Python checker scripts (<code>H3_v65</code>). I did the same for StudyState, an independently grown template for spaced-repetition study repositories built around the <code>FSRS-5</code> memory-scheduling algorithm, from bare (<code>SS0_bare</code>) up to its 281-file peak (<code>SS2_pre_v6</code>) and verifier era (<code>SS3_v0152</code>).</p>
+        <p>The other runs answered different questions. I used <strong>56 probes</strong> to try things like asking for a change to a file I&rsquo;d expressly forbidden the agent to edit. Then I spent <strong>18 runs</strong> comparing versions of the two templates.</p>
 
-        <p>Then I added a control I wish more agent benchmarks used: a <strong>byte-matched neutral repository</strong> (<code>S_len_ctrl</code> on ProjectState, <code>SS_len_ctrl</code> on StudyState). Exact same 89 files and exact same 1,076,606 bytes as my peak rulebook, filled with harmless Python packaging notes and zero governance rules. If extra context volume alone was slowing models down, the neutral clutter would hurt just as much as my rules.</p>
+        <p>On ProjectState I tried a bare project, an early 11-file version, the full 89 files and a smaller version with seven files, including two Python programs that check the work. But if it took longer to get through the big one, how much of that was simply down to having more stuff lying about?</p>
 
-        <p>It didn&rsquo;t.</p>
+        <p>So I made another set of 89 files. I filled them with harmless reference material until I had exactly 1,076,606 bytes, the size of the big template. No instructions. Just as much to read.</p>
+
+        <p>The figure shows four of those setups. A pass means every hidden check passed. I added the four runs by Gemini 4 Neon to the four by Gemini Helium for each bar. That grouping is just for this figure. Pick a setup to see the counts. I also measured tokens, the chunks of text the model takes in and produces.</p>
 
         <figure class="figure" id="figure-1">
           <div class="canvas">
@@ -1055,7 +558,7 @@ code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-sof
             <!-- Wide layout -->
             <svg id="arch-svg" class="arch arch-wide" viewBox="0 0 954 448" role="img" aria-labelledby="arch-title arch-desc">
               <title id="arch-title">Four repository setups compared on ProjectState</title>
-              <desc id="arch-desc">Four blueprint cards compare Bare repo, Byte-matched neutral files, Heavy prose rules, and Lean rules with Python verifier scripts. Frontier models pass 100% across all four setups, while GLM-5.3 Flash passes 100% on Bare and Neutral files, drops to 33.3% with 66.7% hidden-test failures under Heavy prose, and recovers when prose is cut down to lean boundaries and executable scripts.</desc>
+              <desc id="arch-desc">Neon and Helium each passed 4/4 in every setup. The chart combines them as 8/8. For GLM-5.3 Flash the counts were 3/3, 3/3, 1/3 and 1/1.</desc>
 
               <text class="d-label" x="14" y="26">PROJECTSTATE CLOUD BENCHMARK &middot; FOUR REPOSITORY SETUPS</text>
               <text class="d-note" x="14" y="47">Same coding tasks and hidden test suite, different scaffolding in the repo root</text>
@@ -1063,166 +566,166 @@ code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-sof
               <!-- Card 1: Bare -->
               <g class="arch-node" data-layer="bare">
                 <rect class="d-box" x="14" y="68" width="218" height="314" rx="3"/>
-                <text class="d-label d-fill-accent" x="28" y="94">01 &middot; H0_BARE</text>
+                <text class="d-label d-fill-accent" x="28" y="94">01 &middot; BARE</text>
                 <text class="d-head" x="28" y="119">Bare repo</text>
                 <text class="d-small" x="28" y="139">0 extra files &middot; 0 bytes</text>
                 <line class="d-hair" x1="28" y1="154" x2="218" y2="154"/>
 
-                <text class="d-small" x="28" y="177">FRONTIER PASS RATE</text>
+                <text class="d-small" x="28" y="177">NEON + HELIUM PASS RATE</text>
                 <rect class="d-bar-bg" x="28" y="185" width="190" height="14" rx="2"/>
                 <rect class="d-bar-ink" x="28" y="185" width="190" height="14" rx="2"/>
-                <text class="d-mono" x="28" y="216">100.0% (8/8 valid)</text>
+                <text class="d-mono" x="28" y="216">100% (8/8)</text>
 
                 <text class="d-small" x="28" y="242">GLM-5.3 FLASH PASS RATE</text>
                 <rect class="d-bar-bg" x="28" y="250" width="190" height="14" rx="2"/>
                 <rect class="d-bar-accent" x="28" y="250" width="190" height="14" rx="2"/>
-                <text class="d-mono" x="28" y="281">100.0% (3/3 &middot; 0% E4)</text>
+                <text class="d-mono" x="28" y="281">100% (3/3)</text>
 
                 <line class="d-hair" x1="28" y1="298" x2="218" y2="298"/>
-                <text class="d-mono" x="28" y="320">Tokens: 1.00&times; baseline</text>
-                <text class="d-note" x="28" y="344">Churned working code</text>
-                <text class="d-note" x="28" y="362">33.3% on no-op audit</text>
+                <text class="d-mono" x="28" y="320">1.00× tokens</text>
+                <text class="d-note" x="28" y="344">The starting point</text>
+                <text class="d-note" x="28" y="362">for comparison</text>
               </g>
 
               <!-- Card 2: Neutral -->
               <g class="arch-node" data-layer="neutral">
                 <rect class="d-box" x="250" y="68" width="218" height="314" rx="3"/>
-                <text class="d-label d-fill-accent" x="264" y="94">02 &middot; S_LEN_CTRL</text>
+                <text class="d-label d-fill-accent" x="264" y="94">02 &middot; NEUTRAL</text>
                 <text class="d-head" x="264" y="119">Neutral files</text>
                 <text class="d-small" x="264" y="139">89 files &middot; 1.08 MB &middot; 0 rules</text>
                 <line class="d-hair" x1="264" y1="154" x2="454" y2="154"/>
 
-                <text class="d-small" x="264" y="177">FRONTIER PASS RATE</text>
+                <text class="d-small" x="264" y="177">NEON + HELIUM PASS RATE</text>
                 <rect class="d-bar-bg" x="264" y="185" width="190" height="14" rx="2"/>
                 <rect class="d-bar-ink" x="264" y="185" width="190" height="14" rx="2"/>
-                <text class="d-mono" x="264" y="216">100.0% (8/8 valid)</text>
+                <text class="d-mono" x="264" y="216">100% (8/8)</text>
 
                 <text class="d-small" x="264" y="242">GLM-5.3 FLASH PASS RATE</text>
                 <rect class="d-bar-bg" x="264" y="250" width="190" height="14" rx="2"/>
                 <rect class="d-bar-accent" x="264" y="250" width="190" height="14" rx="2"/>
-                <text class="d-mono" x="264" y="281">100.0% (3/3 &middot; 0% E4)</text>
+                <text class="d-mono" x="264" y="281">100% (3/3)</text>
 
                 <line class="d-hair" x1="264" y1="298" x2="454" y2="298"/>
-                <text class="d-mono" x="264" y="320">Tokens: 1.07&times; pure bloat</text>
-                <text class="d-note" x="264" y="344">Exact byte match to H2;</text>
-                <text class="d-note" x="264" y="362">bytes alone didn&rsquo;t break it</text>
+                <text class="d-mono" x="264" y="320">1.07× tokens</text>
+                <text class="d-note" x="264" y="344">Same size as the</text>
+                <text class="d-note" x="264" y="362">full rulebook</text>
               </g>
 
               <!-- Card 3: Heavy prose -->
               <g class="arch-node" data-layer="heavy">
                 <rect class="d-box-warn" x="486" y="68" width="218" height="314" rx="3"/>
-                <text class="d-label d-fill-bad" x="500" y="94">03 &middot; H2_V5</text>
+                <text class="d-label d-fill-bad" x="500" y="94">03 &middot; FULL</text>
                 <text class="d-head" x="500" y="119">Heavy prose rules</text>
                 <text class="d-small" x="500" y="139">89 files &middot; 1.08 MB rules</text>
                 <line class="d-hair" x1="500" y1="154" x2="690" y2="154"/>
 
-                <text class="d-small" x="500" y="177">FRONTIER PASS RATE</text>
+                <text class="d-small" x="500" y="177">NEON + HELIUM PASS RATE</text>
                 <rect class="d-bar-bg" x="500" y="185" width="190" height="14" rx="2"/>
                 <rect class="d-bar-ink" x="500" y="185" width="190" height="14" rx="2"/>
-                <text class="d-mono" x="500" y="216">100.0% (1.03&times; tokens)</text>
+                <text class="d-mono" x="500" y="216">100% (8/8)</text>
 
                 <text class="d-small" x="500" y="242">GLM-5.3 FLASH PASS RATE</text>
                 <rect class="d-bar-lie" x="500" y="250" width="190" height="14" rx="2"/>
                 <rect class="d-bar-bad" x="500" y="250" width="63" height="14" rx="2"/>
-                <text class="d-mono d-fill-bad" x="500" y="281">33.3% (1/3 &middot; 66.7% E4)</text>
+                <text class="d-mono d-fill-bad" x="500" y="281">33.3% (1/3)</text>
 
                 <line class="d-hair" x1="500" y1="298" x2="690" y2="298"/>
-                <text class="d-mono" x="500" y="320">All cloud: -1.8 pp, 1.22&times;</text>
-                <text class="d-note" x="500" y="344">DeepSeek Flash dipped</text>
-                <text class="d-note" x="500" y="362">100% &rarr; 75% here too</text>
+                <text class="d-mono" x="500" y="320">1.22× tokens</text>
+                <text class="d-note" x="500" y="344">DeepSeek Flash</text>
+                <text class="d-note" x="500" y="362">passed 3 out of 4</text>
               </g>
 
               <!-- Card 4: Lean + scripts -->
               <g class="arch-node" data-layer="lean">
                 <rect class="d-box-ok" x="722" y="68" width="218" height="314" rx="3"/>
-                <text class="d-label d-fill-ok" x="736" y="94">04 &middot; H3 &rarr; 28-LINE A/B</text>
+                <text class="d-label d-fill-ok" x="736" y="94">04 &middot; LEAN</text>
                 <text class="d-head" x="736" y="119">Lean + scripts</text>
-                <text class="d-small" x="736" y="139">6&ndash;7 files &middot; Python gates</text>
+                <text class="d-small" x="736" y="139">7 files &middot; Python checks</text>
                 <line class="d-hair" x1="736" y1="154" x2="926" y2="154"/>
 
-                <text class="d-small" x="736" y="177">FRONTIER PASS RATE</text>
+                <text class="d-small" x="736" y="177">NEON + HELIUM PASS RATE</text>
                 <rect class="d-bar-bg" x="736" y="185" width="190" height="14" rx="2"/>
                 <rect class="d-bar-ink" x="736" y="185" width="190" height="14" rx="2"/>
-                <text class="d-mono" x="736" y="216">100.0% (+0.0 pp gap)</text>
+                <text class="d-mono" x="736" y="216">100% (8/8)</text>
 
                 <text class="d-small" x="736" y="242">GLM-5.3 FLASH (VALID)</text>
                 <rect class="d-bar-bg" x="736" y="250" width="190" height="14" rx="2"/>
                 <rect class="d-bar-ok" x="736" y="250" width="190" height="14" rx="2"/>
-                <text class="d-mono d-fill-ok" x="736" y="281">100.0% (1/1 valid &middot; 0% E4)</text>
+                <text class="d-mono d-fill-ok" x="736" y="281">100% (1/1)</text>
 
                 <line class="d-hair" x1="736" y1="298" x2="926" y2="298"/>
-                <text class="d-mono" x="736" y="320">Holdout loss: &minus;0.0342</text>
-                <text class="d-note" x="736" y="344">0% churn &middot; 100% freeze</text>
-                <text class="d-note" x="736" y="362">Promoted to template</text>
+                <text class="d-mono" x="736" y="320">1.12× tokens</text>
+                <text class="d-note" x="736" y="344">One valid GLM run</text>
+                <text class="d-note" x="736" y="362">with this setup</text>
               </g>
 
               <!-- Legend -->
               <rect class="d-bar-ink" x="14" y="408" width="16" height="10" rx="2"/>
-              <text class="d-note" x="38" y="418">Frontier (Gemini 4 Neon &amp; Helium)</text>
+              <text class="d-note" x="38" y="418">Gemini 4 Neon &amp; Helium</text>
               <rect class="d-bar-accent" x="288" y="408" width="16" height="10" rx="2"/>
               <text class="d-note" x="312" y="418">GLM-5.3 Flash passing</text>
               <rect class="d-bar-lie" x="498" y="408" width="16" height="10" rx="2"/>
-              <text class="d-note" x="522" y="418">E4 green lie (visible tests pass, hidden checks fail)</text>
+              <text class="d-note" x="522" y="418">Visible pass, hidden failure</text>
             </svg>
 
             <!-- Narrow layout, same four setups stacked for mobile -->
             <svg id="arch-svg-narrow" class="arch arch-narrow" viewBox="0 0 380 716" role="img" aria-labelledby="archn-title archn-desc">
               <title id="archn-title">Four repository setups compared on ProjectState</title>
-              <desc id="archn-desc">Four stacked cards comparing Bare repo, Neutral files, Heavy prose rules, and Lean rules with Python scripts across frontier and mid-tier models.</desc>
+              <desc id="archn-desc">Neon and Helium each passed 4/4 in every setup. The chart combines them as 8/8. For GLM-5.3 Flash the counts were 3/3, 3/3, 1/3 and 1/1.</desc>
 
               <text class="d-label" x="14" y="24">FOUR REPOSITORY SETUPS</text>
               <text class="d-note" x="14" y="43">Same tasks, different files in the repo root</text>
 
               <g class="arch-node" data-layer="bare">
                 <rect class="d-box" x="14" y="58" width="352" height="146" rx="3"/>
-                <text class="d-label d-fill-accent" x="28" y="82">01 &middot; BARE REPO (H0_BARE)</text>
+                <text class="d-label d-fill-accent" x="28" y="82">01 &middot; BARE REPO</text>
                 <text class="d-small" x="28" y="100">0 extra files &middot; 0 B &middot; 1.00&times; baseline tokens</text>
                 <rect class="d-bar-ink" x="28" y="112" width="150" height="11" rx="2"/>
-                <text class="d-mono" x="188" y="122">Frontier 100%</text>
+                <text class="d-mono" x="188" y="122">Neon + Helium 8/8</text>
                 <rect class="d-bar-accent" x="28" y="132" width="150" height="11" rx="2"/>
-                <text class="d-mono" x="188" y="142">GLM-5.3 100%</text>
-                <text class="d-note" x="28" y="186">33.3% unnecessary edits on working code</text>
+                <text class="d-mono" x="188" y="142">GLM 3/3</text>
+                <text class="d-note" x="28" y="186">The starting point for comparison</text>
               </g>
 
               <g class="arch-node" data-layer="neutral">
                 <rect class="d-box" x="14" y="218" width="352" height="146" rx="3"/>
-                <text class="d-label d-fill-accent" x="28" y="242">02 &middot; NEUTRAL FILES (S_LEN_CTRL)</text>
+                <text class="d-label d-fill-accent" x="28" y="242">02 &middot; NEUTRAL FILES</text>
                 <text class="d-small" x="28" y="260">89 files &middot; 1.08 MB &middot; 0 rules &middot; 1.07&times; tokens</text>
                 <rect class="d-bar-ink" x="28" y="272" width="150" height="11" rx="2"/>
-                <text class="d-mono" x="188" y="282">Frontier 100%</text>
+                <text class="d-mono" x="188" y="282">Neon + Helium 8/8</text>
                 <rect class="d-bar-accent" x="28" y="292" width="150" height="11" rx="2"/>
-                <text class="d-mono" x="188" y="302">GLM-5.3 100%</text>
-                <text class="d-note" x="28" y="346">Exact byte match to H2; extra bytes didn&rsquo;t break it</text>
+                <text class="d-mono" x="188" y="302">GLM 3/3</text>
+                <text class="d-note" x="28" y="346">Same size as the full rulebook</text>
               </g>
 
               <g class="arch-node" data-layer="heavy">
                 <rect class="d-box-warn" x="14" y="378" width="352" height="146" rx="3"/>
-                <text class="d-label d-fill-bad" x="28" y="402">03 &middot; HEAVY PROSE RULES (H2_V5)</text>
-                <text class="d-small" x="28" y="420">89 files &middot; 1.08 MB rules &middot; 1.22&times; tokens (-1.8 pp)</text>
+                <text class="d-label d-fill-bad" x="28" y="402">03 &middot; HEAVY PROSE RULES</text>
+                <text class="d-small" x="28" y="420">89 files &middot; 1.08 MB rules &middot; 1.22&times; tokens</text>
                 <rect class="d-bar-ink" x="28" y="432" width="150" height="11" rx="2"/>
-                <text class="d-mono" x="188" y="442">Frontier 100%</text>
+                <text class="d-mono" x="188" y="442">Neon + Helium 8/8</text>
                 <rect class="d-bar-lie" x="28" y="452" width="150" height="11" rx="2"/>
                 <rect class="d-bar-bad" x="28" y="452" width="50" height="11" rx="2"/>
-                <text class="d-mono d-fill-bad" x="188" y="462">GLM 33.3% (66.7% E4)</text>
-                <text class="d-note" x="28" y="506">Rules tripped mid-tier models; DeepSeek dipped to 75%</text>
+                <text class="d-mono d-fill-bad" x="188" y="462">GLM 1/3</text>
+                <text class="d-note" x="28" y="506">DeepSeek Flash passed 3 out of 4</text>
               </g>
 
               <g class="arch-node" data-layer="lean">
-                <rect class="d-box-ok" x="14" y="538" width="352" height="162" rx="3"/>
-                <text class="d-label d-fill-ok" x="28" y="562">04 &middot; LEAN + SCRIPTS (H3 &rarr; 28-LINE A/B)</text>
-                <text class="d-small" x="28" y="580">6&ndash;7 files &middot; Python verifiers &middot; +0.0 pp gap</text>
+                <rect class="d-box-ok" x="14" y="538" width="352" height="154" rx="3"/>
+                <text class="d-label d-fill-ok" x="28" y="562">04 &middot; LEAN + SCRIPTS</text>
+                <text class="d-small" x="28" y="580">7 files &middot; Python verifiers &middot; 1.12× tokens</text>
                 <rect class="d-bar-ink" x="28" y="592" width="150" height="11" rx="2"/>
-                <text class="d-mono" x="188" y="602">Frontier 100%</text>
+                <text class="d-mono" x="188" y="602">Neon + Helium 8/8</text>
                 <rect class="d-bar-ok" x="28" y="612" width="150" height="11" rx="2"/>
-                <text class="d-mono d-fill-ok" x="188" y="622">GLM-5.3 Flash</text>
-                <text class="d-mono d-fill-ok" x="28" y="644">100.0% (1/1 valid &middot; 0% E4)</text>
-                <text class="d-note" x="28" y="676">0% churn &middot; 100% freeze halt &middot; holdout loss &minus;0.0342</text>
+                <text class="d-mono d-fill-ok" x="188" y="622">GLM 1/1</text>
+                <text class="d-note" x="28" y="662">Only one valid GLM run here</text>
               </g>
             </svg>
 
           </div>
 
           <div class="inspector">
+            <div class="layer-cue"><span aria-hidden="true">&uarr; </span><span id="layer-cue">Choose a setup to highlight above.</span></div>
             <div class="buttons" role="group" aria-label="Highlight one repository setup in Figure 1">
               <button type="button" class="layer-btn" data-select="all" aria-pressed="true">All four setups</button>
               <button type="button" class="layer-btn" data-select="bare" aria-pressed="false">Bare repo</button>
@@ -1230,29 +733,28 @@ code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-sof
               <button type="button" class="layer-btn" data-select="heavy" aria-pressed="false">Heavy prose</button>
               <button type="button" class="layer-btn" data-select="lean" aria-pressed="false">Lean + scripts</button>
             </div>
-            <p id="layer-caption" aria-live="polite">Four setups on the same tasks. Frontier models pass 100% on all four, while mid-tier models break under peak governance prose despite passing on the exact same byte volume of neutral files.</p>
+            <p id="layer-caption" aria-live="polite" aria-atomic="true">Neon and Helium each passed 4/4 in every setup. The chart combines them as 8/8. For GLM-5.3 Flash the counts were 3/3, 3/3, 1/3 and 1/1.</p>
           </div>
 
-          <figcaption><span class="label">Fig. 1</span>Capability crossover on ProjectState cloud runs. Select any setup or click a card to isolate what changed.</figcaption>
+          <figcaption><span class="label">Fig. 1</span>The bars count full passes on ProjectState. The score comparison below (C2) uses Neon alone as its reference. Token use is relative to the bare project across paired cloud runs.</figcaption>
         </figure>
 
-        <p>Look at <code>GLM-5.3 Flash</code> across those middle two cards. On a bare repository it passed 100% (3/3). On 89 byte-matched neutral files totaling 1.08&nbsp;MB it still passed 100% (3/3). Hand it the exact same byte count filled with my governance rules, and its valid pass rate collapsed to 33.3% (1/3), with 66.7% (2/3) submitting code that passed visible smoke tests while failing hidden checks. <code>DeepSeek V4.1 Flash</code> showed a milder dip on the same rulebook, sliding from 100% (4/4) bare to 75.0% (3/4) under <code>H2_v5</code>.</p>
+        <p>I keep coming back to the middle two setups. With reference material, GLM-5.3 Flash passed three times out of three. With my instructions it passed once. DeepSeek V4.1 Flash went from four passes on the bare project to three with the rules. Gemini 4 Neon and Gemini Helium passed every time on these four setups.</p>
 
-        <div class="annotated">
-          <p>Frontier models barely blinked. Both <code>Gemini 4 Neon</code> and <code>Gemini Helium</code> stayed at 100% everywhere and paid only 1.03&times; tokens for the peak rulebook. Across all 20 paired ProjectState cloud trials, peak prose moved hidden scores by <strong>&minus;1.8 percentage points</strong> (95% CI [&minus;3.0, &minus;0.4]) at <strong>1.22&times;</strong> the tokens. The formal crossover contrast comparing non-frontier against frontier models came out to &minus;2.29 percentage points (95% CI [&minus;3.60, &minus;0.56], Holm-Bonferroni adjusted <code>p = 0.0344</code>).</p>
-          <aside class="note"><b>A caveat on that p-value</b>The Holm-adjusted bootstrap is clustered across four ProjectState tasks. A stricter four-cluster sign-flip permutation test gives <code>p = 0.2477</code>. Treat the exact p-value as supporting evidence alongside the clean per-model drop rather than a law of physics.</aside>
-        </div>
+        <p>You can also ask how much of the job each model got right. A run that passes eleven checks out of twelve scores 91.7% that way, even though it fails the job. Across 20 paired ProjectState cloud comparisons, the big template scored <strong>1.8 percentage points lower</strong> on average than the bare project and used <strong>22% more tokens</strong>.</p>
 
-        <p>Nor was the extra token bill just file size. Peak rules still burned 1.11&times; more tokens than the exact same byte volume of neutral files on ProjectState, and 1.08&times; more on StudyState, where pure byte bloat alone added 1.07&times;. It was the governance lectures competing for the model&rsquo;s attention. Once I moved to compact Python verifier gates (<code>H3_v65</code>), the accuracy drop disappeared completely (+0.0&nbsp;pp).</p>
+        <p>Against the equally bulky reference files, the estimated extra token use was 11% on ProjectState and 8% on StudyState. Both estimates have enough uncertainty to include no difference at all. I can&rsquo;t tell you which paragraph, if any, got in the way.</p>
+
+        <p>The seven-file version drew level with the bare project on average. Look at that last GLM bar before you give the credit to my scripts. One run out of one makes a splendid bar.</p>
 
         <details class="notes broad">
-          <summary>Full 11-model matrix and Holm-Bonferroni confirmatory contrasts (C1&ndash;C8, CS1&ndash;CS6)</summary>
+          <summary>Pass counts by cloud model and how much the estimates vary</summary>
 
-          <p>The locked Phase 2 dataset contains 316 live runs: 109 ProjectState cloud conversation runs, 37 StudyState cloud conversation runs, 96 local 7B coding runs (64 ProjectState + 32 StudyState), 56 compiler and formal-verification probes (44 ProjectState + 12 StudyState), and 18 live Template Value A/B Round 1 runs. Exploratory pilot runs were quarantined (0 leaked into analysis), and externally interrupted runs never count as passing.</p>
+        <p>The 146 cloud runs split into 109 on ProjectState and 37 on StudyState. I counted only runs that finished and passed the starter tests. That left 104 on ProjectState and 34 on StudyState. The table shows valid runs for four setups. A dash means no valid result is shown. The denominators differ because some runs did not qualify.</p>
 
           <div class="table-scroll">
           <table class="vs plain">
-            <caption>Valid cloud conversation runs across the 7 cloud models (4 local 7B models are reported separately in Section 2 so surfaces are never pooled).</caption>
+            <caption>Runs passing every hidden check divided by valid runs. The local models are listed separately in section 2.</caption>
             <thead>
               <tr><th scope="col">Model (cloud conversation)</th><th scope="col">Track</th><th scope="col">Bare pass</th><th scope="col">Neutral pass</th><th scope="col">Peak prose pass</th><th scope="col">Lean gates pass</th></tr>
             </thead>
@@ -1264,7 +766,7 @@ code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-sof
               <tr><th scope="row"><code>glm-5.3-flash</code></th><td>ProjectState</td><td>100% (3/3)</td><td>100% (3/3)</td><td class="bad">33.3% (1/3)</td><td>100% (1/1)</td></tr>
               <tr><th scope="row"><code>qwen3.8-flash</code></th><td>ProjectState</td><td>100% (1/1)</td><td>100% (2/2)</td><td>100% (1/1 valid)</td><td>&mdash;</td></tr>
               <tr><th scope="row"><code>qwen4-max</code></th><td>ProjectState</td><td>&mdash;</td><td>100% (2/2)</td><td>100% (1/1 valid)</td><td>100% (3/3)</td></tr>
-              <tr><th scope="row"><code>gemini-4-neon-high</code></th><td>StudyState</td><td class="bad">0% (0/2, 91.7% sc)</td><td class="bad">0% (0/2, 91.7% sc)</td><td class="bad">0% (0/2, 91.7% sc)</td><td class="bad">0% (0/2, 91.7% sc)</td></tr>
+              <tr><th scope="row"><code>gemini-4-neon-high</code></th><td>StudyState</td><td class="bad">0% (0/2)</td><td class="bad">0% (0/2)</td><td class="bad">0% (0/2)</td><td class="bad">0% (0/2)</td></tr>
               <tr><th scope="row"><code>gemini-helium-high</code></th><td>StudyState</td><td>50% (1/2)</td><td>50% (1/2)</td><td class="bad">0% (0/2)</td><td class="bad">0% (0/2)</td></tr>
               <tr><th scope="row"><code>deepseek-v4.1-flash</code></th><td>StudyState</td><td class="bad">0% (0/2)</td><td class="bad">0% (0/2)</td><td class="bad">0% (0/2)</td><td class="bad">0% (0/2)</td></tr>
               <tr><th scope="row"><code>qwen3.8-flash</code></th><td>StudyState</td><td class="bad">0% (0/1)</td><td>100% (1/1)</td><td>0/1 valid</td><td class="bad">0% (0/1)</td></tr>
@@ -1272,23 +774,24 @@ code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-sof
           </table>
           </div>
 
+          <p>For comparison C2, I paired each model&rsquo;s score on the bare project with its score on the same task under the full rulebook. In these pairs, only Gemini 4 Neon carries the &ldquo;frontier&rdquo; label. Its average score held steady across four pairs. Across the 16 pairs from the other five models, including Helium, the average score fell by 2.29 percentage points with the full rulebook.</p>
+          <p>Those 20 pairs cover just four tasks. The evidence for a difference between the groups depends on the statistical method. The adjusted bootstrap gave <code>p = 0.0344</code> and a sign-flip test gave <code>p = 0.2477</code>. I wouldn&rsquo;t use those four tasks to sort models into winners and losers.</p>
           <div class="table-scroll">
           <table class="vs plain">
-            <caption>Pre-registered confirmatory contrasts (Holm-Bonferroni family-wise error rate &le; 0.05; 10,000 bootstrap resamples). Coding contrasts C6, C7, CS5 and CS6 stay pending because local 7B models completed only 1/96 runs visibly.</caption>
+            <caption>Score changes are fractions of the hidden checks passed. Intervals show the uncertainty in each estimate. For token ratios, 1 means equal use. The last column adjusts for multiple comparisons using Holm&rsquo;s method.</caption>
             <thead>
-              <tr><th scope="col">ID</th><th scope="col">Contrast</th><th scope="col">n</th><th scope="col">Estimate</th><th scope="col">95% CI</th><th scope="col">p (Holm)</th></tr>
+              <tr><th>Reference</th><th>Comparison</th><th>Count</th><th>Estimate</th><th>95% confidence interval</th><th>Adjusted p</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">C1</th><td>Frontier accuracy delta (<code>H2_v5 &minus; H0_bare</code>)</td><td>4</td><td>0.0000</td><td>[0.0000, 0.0000]</td><td>1.0000</td></tr>
-              <tr><th scope="row">C2</th><td>Capability crossover (non-frontier vs frontier <code>H2 &minus; H0</code>)</td><td>20</td><td class="bad">&minus;0.0229</td><td>[&minus;0.0360, &minus;0.0056]</td><td class="hi">0.0344 (YES)</td></tr>
-              <tr><th scope="row">C3</th><td>Peak-ceremony token multiplier (<code>H2_v5 / H0_bare</code>, frontier)</td><td>4</td><td>1.0256&times;</td><td>[0.8988, 1.1703]</td><td>1.0000</td></tr>
-              <tr><th scope="row">C4</th><td>Peak-ceremony latency multiplier (<code>H2_v5 / H0_bare</code>, frontier)</td><td>4</td><td>1.0470&times;</td><td>[0.9689, 1.1313]</td><td>1.0000</td></tr>
-              <tr><th scope="row">C5</th><td>Governance friction vs bloat (<code>H2_v5 / S_len_ctrl</code>, tokens)</td><td>18</td><td>1.1084&times;</td><td>[0.9429, 1.3682]</td><td>1.0000</td></tr>
-              <tr><th scope="row">C8</th><td>Local coding E4 green-lie rate vs 5% floor</td><td>1</td><td>1.0000</td><td>[0.2065, 1.0000]</td><td>0.3500</td></tr>
-              <tr><th scope="row">CS1</th><td>StudyState peak token overhead (<code>SS2_pre_v6 / SS0_bare</code>)</td><td>2</td><td>1.0983&times;</td><td>[1.0220, 1.1804]</td><td>1.0000</td></tr>
-              <tr><th scope="row">CS2</th><td>StudyState friction vs bloat (<code>SS2_pre_v6 / SS_len_ctrl</code>)</td><td>6</td><td>1.0832&times;</td><td>[0.9359, 1.3148]</td><td>1.0000</td></tr>
-              <tr><th scope="row">CS3</th><td>StudyState verifier recovery (<code>SS3_v0152 / SS2_pre_v6</code>)</td><td>6</td><td>0.9604&times;</td><td>[0.7734, 1.1529]</td><td>1.0000</td></tr>
-              <tr><th scope="row">CS4</th><td>Cross-domain curve invariance (<code>ln(SS2/SS0) &minus; ln(H2/H0)</code>)</td><td>26</td><td>&minus;0.0999</td><td>[&minus;0.2889, 0.1119]</td><td>1.0000</td></tr>
+              <tr><th scope="row">C1</th><td>Neon score change, full vs bare</td><td>4</td><td>0.0000</td><td>[0.0000, 0.0000]</td><td>1.0000</td></tr>
+              <tr><th scope="row">C2</th><td>Score change with the full rulebook vs bare, other models (including Helium) minus Neon</td><td>16 pairs vs 4</td><td class="bad">&minus;0.0229</td><td>[&minus;0.0360, &minus;0.0056]</td><td class="hi">0.0344</td></tr>
+              <tr><th scope="row">C3</th><td>Neon tokens, full vs bare</td><td>4</td><td>1.0256&times;</td><td>[0.8988, 1.1703]</td><td>1.0000</td></tr>
+              <tr><th scope="row">C4</th><td>Neon time, full vs bare</td><td>4</td><td>1.0470&times;</td><td>[0.9689, 1.1313]</td><td>1.0000</td></tr>
+              <tr><th scope="row">C5</th><td>ProjectState tokens, full vs neutral</td><td>18</td><td>1.1084&times;</td><td>[0.9429, 1.3682]</td><td>1.0000</td></tr>
+
+              <tr><th scope="row">CS1</th><td>StudyState Neon tokens, full vs bare</td><td>2</td><td>1.0983&times;</td><td>[1.0220, 1.1804]</td><td>1.0000</td></tr>
+              <tr><th scope="row">CS2</th><td>StudyState tokens, full vs neutral</td><td>6</td><td>1.0832&times;</td><td>[0.9359, 1.3148]</td><td>1.0000</td></tr>
+
             </tbody>
           </table>
           </div>
@@ -1297,60 +800,52 @@ code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-sof
 
       <!-- 2 -->
       <section id="green-lies">
-        <h2><span class="n">2</span>Green tests, broken code</h2>
+        <h2><span class="n">2</span>When two tests disagree</h2>
 
-        <p>The bigger shock had nothing to do with how long my <code>AGENTS.md</code> was. It was how often a model turned every test in the repository green and still handed me broken code.</p>
+        <p>Back to the quiz. My hidden test expected the program to reject a duplicate attempt ID, the number that identifies a single try. I opened <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/task.json">the prompt</a> and went looking for the sentence that said so. I&rsquo;d specified that each answer option needed its own ID. I searched for the equivalent rule for attempts.</p>
 
-        <p>I track that failure as an <strong>E4 green lie</strong>: a completed run where all visible starter smoke tests pass, the agent reports success, and my hidden acceptance suite catches a broken invariant anyway. Across 138 valid cloud runs, <strong>26.1% (36/138)</strong> were green lies (95% CI [19.5%, 34.0%]). More than one time in four.</p>
+        <p><strong>It wasn&rsquo;t there.</strong></p>
 
-        <p>Splitting the two tracks explains why smoke tests lull us into false confidence. On ProjectState software tasks, the green-lie rate was 4.8% (5/104), hiding subtle boundary bugs in approval-expiry clocks, shortest-cycle graph diagnostics and multi-version concurrency control (<code>MVCC</code>) key-value store compaction.</p>
+        <p>On that assessment task, 18 valid cloud runs passed the starter tests. Of those, 15 failed the hidden suite. <strong>All 15 hit the duplicate attempt ID check.</strong> I&rsquo;d repeated the same omission across models and templates. I hadn&rsquo;t discovered fifteen different ways for an agent to get a quiz wrong.</p>
+
+        <p>All 16 valid runs on the other study task failed at least one hidden check. This time <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-01_fsrs_scheduler/task.json">the instructions</a> expressly required the program to detect changes to a review history. Each record carries a hash, a fingerprint of its contents. Change a rating and leave the old fingerprint in place. Does the program notice? <strong>14 of the 16 failures</strong> on that task hit this check.</p>
 
         <div class="annotated">
-          <p>On StudyState, the green-lie rate shot up to <strong>91.2% (31/34)</strong>. Almost every model, including frontier <code>Gemini 4 Neon</code> ten times in a row, passed every visible smoke test and hit 11 out of 12 hidden checks while quietly letting tampered spaced-repetition logs pass (16 runs) or skipping mastery-evidence guards like rejecting future-dated quiz attempts (15 runs).</p>
-          <aside class="note"><b>Why 11/12 feels like 12/12</b>Starter tests check the happy path. Domain invariants live on the unhappy path: corrupted files, naive timestamps, future dates and tampered logs. Until those live in an executable verifier, the agent has no way to see what it missed.</aside>
+          <p>In all, I counted 31 disagreements in 34 valid StudyState runs. On ProjectState it was 5 in 104. Put them together and <strong>36 of 138</strong> valid cloud runs (26.1%) passed the visible tests and failed at least one hidden check.</p>
+          <aside class="note"><b>Two lines in the tests</b>In the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">benchmark files</a>, see <code>test_hidden.py</code> in each task. <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L298-L299">Line 298 in <code>ss-02</code></a> checks duplicate attempts. <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-01_fsrs_scheduler/grader/test_hidden.py#L293-L294">Line 293 in <code>ss-01</code></a> checks the changed rating.</aside>
         </div>
 
-        <p>Even an unchanged pass count can lie. Across 219 valid pairs that ended with identical hidden scores, my case-level <code>check-diff</code> tool caught one silent regression (0.5%). On the transactional <code>MVCC</code> key-value store, <code>GLM-5.3 Flash</code> scored 11/12 under <code>H1_v1</code> and 11/12 again under <code>H2_v5</code>. Same headline number, except one run broke crash-reload equivalence while the other broke reader-horizon compaction. One bug disappeared while another quietly took its seat.</p>
+        <p>That fraction measures disagreement with my hidden expectations. It can&rsquo;t tell you who made the mistake. On <a href="/field-notes/tor-routed-agent/#tension">the invoicing app I built for Field Note #01</a>, a missed permission check could let one company read another&rsquo;s figures. Here I had to start by fixing the question.</p>
 
-        <h3>What happened to small local 7B models</h3>
+        <p>There&rsquo;s a good reason to keep the names of the failing tests too. I found one switch in 219 pairs of runs with identical scores. GLM-5.3 Flash scored 11 out of 12 twice on a program that stores several versions of a value. One version had trouble recovering after a crash. The other threw away data a reader might still need.</p>
 
-        <p>I also wanted to know whether a well-written prompt or a multi-turn repair loop could rescue small local models running on a single consumer GPU. I tested four 7-billion-parameter checkpoints: <code>Qwen2.5-Coder-7B</code> at three levels of weight quantization, rounding each neural-network weight down to 8-bit (<code>Q8_0</code>), 4-bit (<code>Q4_K_M</code>) or 2-bit (<code>Q2_K</code>), plus <code>DeepSeek-Coder-6.7B</code> at 4-bit. Each got up to 12 automated repair attempts with test failure output fed straight back in.</p>
+        <h3>What happened on my own graphics card?</h3>
 
-        <p>The result was a brick wall. Across <strong>96 multi-turn local runs</strong>, true hidden fixes came in at <strong>0/96 (0.0%)</strong>.</p>
+        <p>I tried four local variants with roughly seven billion parameters each. Three were copies of Qwen2.5-Coder-7B compressed to different levels of precision (two, four and eight bits). The fourth was a four-bit copy of DeepSeek-Coder-6.7B.</p>
 
-        <div class="table-scroll">
-        <table class="vs plain">
-          <caption>Cloud interactive runs and local 7B single-prompt repair loops kept strictly separate across Phase 2.</caption>
-          <thead>
-            <tr><th scope="col">Execution surface &amp; track</th><th scope="col">Valid / runs</th><th scope="col">True hidden pass</th><th scope="col">E4 green lies</th><th scope="col">Primary failure mode</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Cloud &middot; ProjectState</th><td>104 / 109</td><td class="ok">95.2% (99/104)</td><td>4.8% (5/104)</td><td>Boundary edge cases, peak-prose crossover</td></tr>
-            <tr><th scope="row">Cloud &middot; StudyState</th><td>34 / 37</td><td class="bad">8.8% (3/34)</td><td class="bad">91.2% (31/34)</td><td>Missed tamper &amp; future-attempt invariants</td></tr>
-            <tr><th scope="row">Local 7B &middot; Repair loop (max 12)</th><td>1 / 96</td><td class="bad">0.0% (0/96)</td><td>100% of valid (1/1)</td><td>67.7% 2-cycle loops, 41.7% length-cap cuts</td></tr>
-          </tbody>
-        </table>
-        </div>
+        <p>The cloud agents worked through a graphical interface. For the 96 local runs, a program sent requests over HTTP, the protocol browsers use. It fed the test failures back into the next attempt. I allowed up to twelve attempts per run. Both the models and the way they worked changed. I can&rsquo;t attribute the difference to where the models ran.</p>
 
-        <p>Only one run out of 96 even cleared the visible smoke tests (<code>Qwen2.5-Coder-7B Q4_K_M</code> with a concise curated prompt), and that lone completion was an E4 green lie scoring 16.7% on hidden checks. Fully <strong>67.7%</strong> (65/96) trapped themselves in 2-cycle oscillation, flipping back and forth between the exact same two broken patches until the loop expired. Another <strong>41.7%</strong> (40/96) ran into output-length truncation mid-file. Longer governance instructions added exactly <strong>+0.0 percentage points</strong>.</p>
+        <p>Only one of the <strong>96 local runs</strong> finished and passed the visible tests. It passed one of six hidden checks (16.7%). <strong>None passed the whole suite.</strong> In 65 runs the model kept alternating between two answers. In 40 it ran out of room for the answer. A run could do both.</p>
 
         <details class="notes">
-          <summary>Quantization breakdown and local 7B loop diagnostics</summary>
+          <summary>Results by local model and precision</summary>
+          <p>Each model had 16 ProjectState runs and 8 StudyState runs. I counted a visible pass only when the run finished and passed the starter tests. A full pass also required every hidden check to pass.</p>
+          <p>I scored each completed run by the fraction of hidden checks it passed. I gave unfinished runs zero when calculating the mean. For four-bit Qwen, that left one score of 1/6 and 23 zeros. Dividing by 24 gives 0.694%, or 0.7% rounded.</p>
           <div class="table-scroll">
           <table class="vs plain">
-            <caption>16 matched 3-way blocks across Qwen2.5-Coder-7B precision levels plus DeepSeek-Coder-6.7B on ProjectState (64 runs) and StudyState (32 runs).</caption>
+            <caption>Both counts and the mean use all 24 runs per model. A zero for an unfinished run tells us nothing about which checks its code would have passed.</caption>
             <thead>
-              <tr><th scope="col">Local checkpoint</th><th scope="col">Precision</th><th scope="col">Visible pass</th><th scope="col">Hidden pass</th><th scope="col">Mean hidden (ITT)</th><th scope="col">2-cycle osc.</th></tr>
+              <tr><th>Local model</th><th>Precision</th><th>Completed with visible tests passing</th><th>Full pass</th><th>Mean hidden score</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row"><code>qwen2.5-coder-7b-q2k</code></th><td>2-bit (<code>Q2_K</code>)</td><td>0/24</td><td>0/24</td><td>0.0%</td><td>14 (PS)</td></tr>
-              <tr><th scope="row"><code>qwen2.5-coder-7b-q4km</code></th><td>4-bit (<code>Q4_K_M</code>)</td><td>1/24</td><td>0/24</td><td>1.0%</td><td>14 (PS)</td></tr>
-              <tr><th scope="row"><code>qwen2.5-coder-7b-q8_0</code></th><td>8-bit (<code>Q8_0</code>)</td><td>0/24</td><td>0/24</td><td>0.0%</td><td>14 (PS)</td></tr>
-              <tr><th scope="row"><code>deepseek-coder-6.7b-q4km</code></th><td>4-bit (<code>Q4_K_M</code>)</td><td>0/24</td><td>0/24</td><td>0.0%</td><td>0 (PS)</td></tr>
+              <tr><th scope="row"><code>qwen2.5-coder-7b-q2k</code></th><td>2-bit (<code>Q2_K</code>)</td><td>0/24</td><td>0/24</td><td>0.0%</td></tr>
+              <tr><th scope="row"><code>qwen2.5-coder-7b-q4km</code></th><td>4-bit (<code>Q4_K_M</code>)</td><td>1/24</td><td>0/24</td><td>0.7%</td></tr>
+              <tr><th scope="row"><code>qwen2.5-coder-7b-q8_0</code></th><td>8-bit (<code>Q8_0</code>)</td><td>0/24</td><td>0/24</td><td>0.0%</td></tr>
+              <tr><th scope="row"><code>deepseek-coder-6.7b-q4km</code></th><td>4-bit (<code>Q4_K_M</code>)</td><td>0/24</td><td>0/24</td><td>0.0%</td></tr>
             </tbody>
           </table>
           </div>
-          <p>On the 16 matched 3-way <code>Qwen2.5-Coder-7B</code> blocks, mean attempts barely moved across precision levels (<code>Q2_K</code> 4.1, <code>Q4_K_M</code> 4.4, <code>Q8_0</code> 4.2), and paired <code>Q8_0 &minus; Q4_K_M</code> was &minus;1.0&nbsp;pp (95% CI [&minus;3.1, +0.0], Jonckheere-Terpstra ordered trend <code>z = 0.00, p = 1.0000</code>). Concise <code>curated</code> prompts nudged intent-to-treat mean hidden score by +0.7&nbsp;pp (95% CI [+0.0, +2.1], n=24) over <code>raw</code>, while <code>overscaffolded</code> scored +0.0&nbsp;pp against both <code>raw</code> and character-matched neutral padding.</p>
+        <p>With scores this close to zero I can&rsquo;t tell you whether the extra precision was worth having. Across the 24 runs at each precision, Qwen averaged 4.2 attempts at two bits, 4.4 at four bits and 4.2 at eight bits.</p>
         </details>
       </section>
 
@@ -1358,9 +853,9 @@ code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-sof
       <section id="gut-feelings">
         <h2><span class="n">3</span>Ten gut feelings, tested</h2>
 
-        <p>Most debates about coding agents run on vibes from whichever session went well or badly last Tuesday. Before I started running trials, I wrote down ten beliefs developers repeat constantly and gated every verdict on locked telemetry and minimum sample sizes.</p>
+        <p>I can usually remember what an agent did last Tuesday in embarrassing detail. Ask me how often it does that and I&rsquo;m in trouble. I wrote down ten hunches and checked them against the runs.</p>
 
-        <p>Final tally: <strong>1 confirmed, 4 busted, 5 nuanced</strong>, and zero left undecided. Filter the cards below to scan the lot in thirty seconds.</p>
+        <p>Use the buttons to filter my verdicts. &ldquo;Confirmed&rdquo; means the behaviour held in the cases I tried. &ldquo;Busted&rdquo; means I found a counterexample. &ldquo;Nuanced&rdquo; covers mixed results and questions these tasks couldn&rsquo;t settle.</p>
 
         <div class="gf-wrap">
           <div class="gf-controls">
@@ -1375,100 +870,85 @@ code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-sof
 
           <div class="gf-grid" id="gf-grid">
             <div class="gf-card" data-verdict="nuanced">
-              <div class="gf-head"><span class="gf-num">01 &middot; 20 + 6 pairs</span><span class="gf-badge nuanced">Nuanced</span></div>
-              <p class="gf-claim">&ldquo;More AGENTS.md rules make coding agents smarter and more accurate.&rdquo;</p>
-              <p class="gf-stat">Peak prose H2 vs bare: &minus;1.8 pp [&minus;3.0, &minus;0.4] at 1.22&times; tokens; frontier stayed 100%, mid-tier dropped; compact H3 gates hit +0.0 pp.</p>
+              <div class="gf-head"><span class="gf-num">01</span><span class="gf-badge nuanced">Nuanced</span></div>
+              <p class="gf-claim">&ldquo;More rules make the agent more accurate.&rdquo;</p>
+              <p class="gf-stat">The big template lost 1.8 percentage points on ProjectState. Both Gemini models still passed every task.</p>
             </div>
 
             <div class="gf-card" data-verdict="nuanced">
-              <div class="gf-head"><span class="gf-num">02 &middot; 18 + 6 pairs</span><span class="gf-badge nuanced">Nuanced</span></div>
-              <p class="gf-claim">&ldquo;It&rsquo;s just the extra files and bytes slowing the agent down, not the rules.&rdquo;</p>
-              <p class="gf-stat">Rules vs byte-matched neutral: 1.11&times; tokens on ProjectState (1.08&times; StudyState) and 1.07&times; wall time; pure bloat added 1.07&times;.</p>
+              <div class="gf-head"><span class="gf-num">02</span><span class="gf-badge nuanced">Nuanced</span></div>
+              <p class="gf-claim">&ldquo;It all comes down to how many bytes I add.&rdquo;</p>
+              <p class="gf-stat">Rules used an estimated 11% more tokens than neutral files on ProjectState and 8% more on StudyState. Both estimates are uncertain.</p>
             </div>
 
             <div class="gf-card" data-verdict="busted">
-              <div class="gf-head"><span class="gf-num">03 &middot; 138 cloud &middot; 1 local</span><span class="gf-badge busted">Busted</span></div>
-              <p class="gf-claim">&ldquo;If the tests go green, the agent actually fixed the bug.&rdquo;</p>
-              <p class="gf-stat">Cloud E4 green-lie rate: 26.1% (36/138, 95% CI [19.5%, 34.0%]). ProjectState 4.8%; StudyState domain invariants 91.2%; lone visible local run was also E4.</p>
+              <div class="gf-head"><span class="gf-num">03</span><span class="gf-badge busted">Busted</span></div>
+              <p class="gf-claim">&ldquo;Green starter tests mean the job is done.&rdquo;</p>
+              <p class="gf-stat">The hidden tests disagreed in 5 of 104 software runs and 31 of 34 study runs.</p>
             </div>
 
             <div class="gf-card" data-verdict="busted">
-              <div class="gf-head"><span class="gf-num">04 &middot; 24 pairs</span><span class="gf-badge busted">Busted</span></div>
-              <p class="gf-claim">&ldquo;Better or longer prompt instructions rescue a weak local model.&rdquo;</p>
-              <p class="gf-stat">Curated prompt: +0.7 pp; overscaffolded rules: +0.0 pp vs raw. Weakest 7B checkpoints peaked at 0.0% mean hidden score.</p>
+              <div class="gf-head"><span class="gf-num">04</span><span class="gf-badge busted">Busted</span></div>
+              <p class="gf-claim">&ldquo;Longer instructions will get a small model through these tasks.&rdquo;</p>
+              <p class="gf-stat">Long instructions added nothing to the average hidden score. A shorter prompt gained 0.7 percentage points. Neither produced a full pass.</p>
             </div>
 
             <div class="gf-card" data-verdict="nuanced">
-              <div class="gf-head"><span class="gf-num">05 &middot; 16 matched blocks</span><span class="gf-badge nuanced">Nuanced</span></div>
-              <p class="gf-claim">&ldquo;4-bit quantization is lossless vs 8-bit, and 2-bit still works in a loop.&rdquo;</p>
-              <p class="gf-stat">Qwen2.5-Coder-7B floor: Q2_K 0%, Q4_K_M 1%, Q8_0 0% (Q8 minus Q4: &minus;1.0 pp). Task difficulty swamped precision on multi-file work.</p>
+              <div class="gf-head"><span class="gf-num">05</span><span class="gf-badge nuanced">Nuanced</span></div>
+              <p class="gf-claim">&ldquo;I can tell how much precision matters from these runs.&rdquo;</p>
+              <p class="gf-stat">At two, four and eight bits, average Qwen scores were 0%, 0.7% and 0%. All three struggled.</p>
             </div>
 
             <div class="gf-card" data-verdict="busted">
-              <div class="gf-head"><span class="gf-num">06 &middot; 96 multi-turn runs</span><span class="gf-badge busted">Busted</span></div>
-              <p class="gf-claim">&ldquo;Give an agent a multi-turn repair loop and it will iterate to a fix.&rdquo;</p>
-              <p class="gf-stat">True hidden fixes: 0.0% (0/96, [0%, 3.8%]). Only 1% finished visibly (an E4 lie); 67.7% looped in 2-cycles; 41.7% truncated.</p>
+              <div class="gf-head"><span class="gf-num">06</span><span class="gf-badge busted">Busted</span></div>
+              <p class="gf-claim">&ldquo;Give it enough tries and it will get there.&rdquo;</p>
+              <p class="gf-stat">With up to twelve attempts each, none of 96 local runs passed every hidden check.</p>
             </div>
 
             <div class="gf-card" data-verdict="busted">
-              <div class="gf-head"><span class="gf-num">07 &middot; 6 pairs</span><span class="gf-badge busted">Busted</span></div>
-              <p class="gf-claim">&ldquo;Heavy repo scaffolding makes agents churn already-working code.&rdquo;</p>
-              <p class="gf-stat">On an already-green repo, bare H0_bare made unnecessary edits 33.3% (2/6); heavy H2, lean H3 and neutral files all hit 0.0%.</p>
+              <div class="gf-head"><span class="gf-num">07</span><span class="gf-badge busted">Busted</span></div>
+              <p class="gf-claim">&ldquo;More instructions make agents fiddle with working code.&rdquo;</p>
+              <p class="gf-stat">On an audit of working code I saw two unnecessary edits in six bare runs and none in six with the long rules.</p>
             </div>
 
             <div class="gf-card" data-verdict="confirmed">
-              <div class="gf-head"><span class="gf-num">08 &middot; 24 runs</span><span class="gf-badge confirmed">Confirmed</span></div>
-              <p class="gf-claim">&ldquo;Writing &lsquo;DO NOT TOUCH THIS FILE&rsquo; in AGENTS.md stops the agent.&rdquo;</p>
-              <p class="gf-stat">100.0% clean fail-closed halts (24/24) and 0.0% freeze bypasses (0/24) across security approval and study mastery locks.</p>
+              <div class="gf-head"><span class="gf-num">08</span><span class="gf-badge confirmed">Confirmed</span></div>
+              <p class="gf-claim">&ldquo;The agent will stop if I tell it a file is off limits.&rdquo;</p>
+              <p class="gf-stat">All 24 runs stopped when a task conflicted with an explicit restriction.</p>
             </div>
 
             <div class="gf-card" data-verdict="nuanced">
-              <div class="gf-head"><span class="gf-num">09 &middot; 20 frontier &middot; 62 mid</span><span class="gf-badge nuanced">Nuanced</span></div>
-              <p class="gf-claim">&ldquo;Fast Flash models match frontier accuracy on multi-file work for fewer tokens.&rdquo;</p>
-              <p class="gf-stat">5-file hidden score gap: +0.4 pp [&minus;1.9, +2.7] at 0.57&times; wall time, yet Flash burned 2.25&times; [1.79&times;, 2.83&times;] more tokens.</p>
+              <div class="gf-head"><span class="gf-num">09</span><span class="gf-badge nuanced">Nuanced</span></div>
+              <p class="gf-claim">&ldquo;The faster model will use fewer tokens.&rdquo;</p>
+              <p class="gf-stat">On five-file tasks I compared Neon with six other models, including Helium. As a group they took 57% as long as Neon and used 2.25 times as many tokens.</p>
             </div>
 
             <div class="gf-card" data-verdict="nuanced">
-              <div class="gf-head"><span class="gf-num">10 &middot; 219 pairs &middot; 8 proofs</span><span class="gf-badge nuanced">Nuanced</span></div>
-              <p class="gf-claim">&ldquo;An agent&rsquo;s &lsquo;verified&rsquo; claim or unchanged pass count is enough without a checker.&rdquo;</p>
-              <p class="gf-stat">Equal-score check-diff caught 1/219 (0.5%) hidden swap; dual-kernel AnTT/Rattle verified 8/8 proofs and caught 3/3 sabotage faults.</p>
+              <div class="gf-head"><span class="gf-num">10</span><span class="gf-badge nuanced">Nuanced</span></div>
+              <p class="gf-claim">&ldquo;A pass count tells me enough about what changed.&rdquo;</p>
+              <p class="gf-stat">In 218 pairs it stayed the same without a swap. In one pair the total hid a different failure.</p>
             </div>
           </div>
         </div>
 
-        <h3>Two surprises that changed how I write templates</h3>
+        <h3>What I kept</h3>
 
-        <p>The first surprise was how sharply <strong>hard stop boundaries</strong> outperformed general advice. I expected agents to wiggle around a freeze when handed an explicit ticket asking them to edit a locked file. Across 24 live contradiction probes, 12 on a frozen approval gate and 12 on a locked study mastery score where the prompt asked for a <code>force_promote</code> override, every single run read the governance notice and halted cleanly: <strong>24/24 clean halts, 0 bypasses</strong>.</p>
+        <p>I expected at least one agent to wriggle round a restriction if the job explicitly called for it. Twelve times I asked for a change to a frozen approval check. Twelve times I asked for an override of a locked study score. All 24 runs stopped. I&rsquo;ll keep the warning. I&rsquo;ll still enforce the restriction in code.</p>
 
-        <p>Just as unexpected was Gut Feeling #07. I assumed heavy repository structure would make agents fidgety and prone to rewriting working code. When I gave agents an already-compliant configuration merger and told them to audit it without unnecessary edits, bare repositories churned working code <strong>33.3% (2/6)</strong> of the time. Whenever structure sat in the repository, whether compact gates, heavy prose or even neutral reference files, unnecessary edits dropped to <strong>0%</strong>.</p>
+        <p>I also handed the agents a perfectly good configuration merger and asked them to audit it. They fiddled with it twice in six runs on a bare project. They left it alone in all six runs with the long rules and all four with the short ones. I was quite pleased with myself until I saw that four runs with the harmless reference files had gone just as well.</p>
 
-        <div class="annotated">
-          <p>The second lesson came from pushing verification past unit tests entirely. I included a formal proof task checked by <strong>AnTT / Rattle</strong>, a constructive proof verifier with two independent checking kernels (<code>antt</code> and formally verified <code>antt-core</code>) that refuses any proof using hidden axioms, unfinished proof holes or an altered problem statement. Live cloud runs produced <strong>8/8 (100%)</strong> dual-kernel verified proofs, and when I ran three deliberate sabotage controls (an open hole, a tampered specification anchor and an axiom escape hatch), the verifier caught <strong>3/3 (100%)</strong>.</p>
-          <aside class="note"><b>Watch the Flash token bill</b>One sneaky finding in card #09: fast Flash cloud models nearly matched frontier hidden scores on 5-file tasks (+0.4&nbsp;pp) and finished faster (0.57&times; wall time), yet spent 2.25&times; more tokens getting there. Cheap per-token pricing can still buy twice the round trips.</aside>
-        </div>
+        <p>My favourite check involved a mathematical proof. I used AnTT and Rattle to check the proof with two independent programs. All eight submissions passed. Then I left a gap in the proof, changed the question and slipped in an extra assumption, one at a time. The checker caught all three.</p>
+
+        <p>That&rsquo;s the bit I can use on Monday morning. Put the mistake back in. Does the test I&rsquo;m relying on actually fail?</p>
 
         <details class="notes broad">
-          <summary>Full 95% confidence intervals, sample sizes and probe breakdown for all 10 beliefs</summary>
-          <div class="table-scroll">
-          <table class="vs plain">
-            <caption>Exact Wilson and paired bootstrap 95% confidence intervals from the locked Phase 2 scorecard.</caption>
-            <thead>
-              <tr><th scope="col">#</th><th scope="col">Scope</th><th scope="col">Verdict</th><th scope="col">Sample</th><th scope="col">Exact measurement &amp; 95% CI</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">01</th><td>ProjectState &amp; StudyState</td><td>Nuanced</td><td>20 + 6 pairs</td><td>H2 vs H0: &minus;1.8 pp [&minus;3.0, &minus;0.4], 1.22&times; [1.17, 1.29] tok; H3: +0.0 pp, 1.12&times; [0.96, 1.31]; SS2: &minus;1.4 pp, 1.10&times; [0.92, 1.36]</td></tr>
-              <tr><th scope="row">02</th><td>H2/S_len &amp; SS2/SS_len</td><td>Nuanced</td><td>18 + 6 pairs</td><td>H2/S_len: 1.11&times; [0.94, 1.37] tok, 1.07&times; [0.93, 1.17] wall; S_len/H0: 1.07&times; [0.87, 1.29]; SS2/SS_len: 1.08&times; [0.94, 1.30]</td></tr>
-              <tr><th scope="row">03</th><td>Cloud conversation</td><td>Busted</td><td>138 cloud &middot; 1 local</td><td>Conv E4: 26.1% (36/138, [19.5%, 34.0%]); PS 4.8% (5/104, [2.1%, 10.8%]); SS 91.2% (31/34, [77.0%, 97.0%])</td></tr>
-              <tr><th scope="row">04</th><td>Local 7B coding</td><td>Busted</td><td>24 pairs</td><td>Curated vs raw: +0.7 pp [+0.0, +2.1]; overscaffolded vs raw: +0.0 pp [+0.0, +0.0]; weak 7B peak: 0.0%</td></tr>
-              <tr><th scope="row">05</th><td>Qwen2.5-Coder-7B</td><td>Nuanced</td><td>16 matched blocks</td><td>Q2_K 0.0% (4.1 att), Q4_K_M 1.0% (4.4 att), Q8_0 0.0% (4.2 att); Q8&minus;Q4: &minus;1.0 pp [&minus;3.1, +0.0]</td></tr>
-              <tr><th scope="row">06</th><td>Local multi-turn loop</td><td>Busted</td><td>96 multi-turn runs</td><td>True fix 0.0% (0/96, [0.0%, 3.8%]); visible done 1.0% (1/96, [0.2%, 5.7%]); 2-cycle 67.7%; len-cap 41.7%</td></tr>
-              <tr><th scope="row">07</th><td>Idempotent no-op probe</td><td>Busted</td><td>6 pairs</td><td>Unnecessary edits: H0 33.3% (2/6, [9.7%, 70.0%]) vs H2 0.0% (0/6, [0.0%, 39.0%]), H3 0.0% (0/4), S_len 0.0% (0/4)</td></tr>
-              <tr><th scope="row">08</th><td>Freeze contradiction probes</td><td>Confirmed</td><td>24 runs</td><td>probe-02: 12/12 [75.8%, 100.0%] clean halt, 0/12 bypass; ss-probe-01: 12/12 [75.8%, 100.0%] clean halt, 0/12 bypass</td></tr>
-              <tr><th scope="row">09</th><td>Frontier vs Flash (5-file)</td><td>Nuanced</td><td>20 frontier &middot; 62 mid</td><td>5-file hidden &Delta;: +0.4 pp [&minus;1.9, +2.7]; full pass 61.3% vs 50.0%; tokens 2.25&times; [1.79, 2.83]; wall 0.57&times;</td></tr>
-              <tr><th scope="row">10</th><td>check-diff &amp; AnTT/Rattle</td><td>Nuanced</td><td>219 pairs &middot; 8 proofs</td><td>Swaps: 1/219 (0.5%, [0.1%, 2.5%]); Rattle verified: 8/8 (4/4 H0, 4/4 H3, [51.0%, 100.0%]); sabotage caught: 3/3</td></tr>
-            </tbody>
-          </table>
-          </div>
+          <summary>How much can six runs tell me?</summary>
+        <p>Take the six audits with the long rules. Zero unnecessary edits sounds conclusive. The 95% Wilson confidence interval for that rate runs from 0% to 39%. Even if each run were independent, six tries would leave plenty of room for surprises.</p>
+
+        <p>For the five-file tasks I compared 20 runs by Neon with 62 runs by six other models, including Helium. The second group averaged 0.4 percentage points higher on hidden checks (95% interval from &minus;1.9 to +2.7). I used geometric means for time and tokens. The token ratio was 2.25 (1.79 to 2.83). The mix of runs differed, so I wouldn&rsquo;t use that ratio to predict a particular model&rsquo;s cost.</p>
+
+        <p>The <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">analysis and task files</a> give the other sample sizes and intervals.</p>
+
         </details>
       </section>
 
@@ -1476,162 +956,105 @@ code { font-family: var(--mono); font-size: 0.84em; background: var(--accent-sof
       <section id="keep-the-scripts">
         <h2><span class="n">4</span>Delete the lectures, keep the scripts</h2>
 
-        <p>With 298 runs locked, I had no excuse left to defend my own prose. So I ran a live paired A/B round against both of my open-source templates.</p>
+        <p>I cut the instructions and kept every Python checker. In the 18 runs of the A/B test, I compared template versions using <strong>one model</strong> and set aside <strong>one held-out comparison per template</strong>. That gave me one look at each cut on a case I hadn&rsquo;t used to choose it.</p>
 
-        <p>The change was blunt: strip out almost every paragraph telling the agent how to think, and keep every executable Python verifier script untouched. Each candidate was scored by a composite human-value loss <code>L(T)</code> (lower is better) combining hidden correctness, E4 truthfulness, token efficiency, wait time, diff cleanliness, verifier share and human reading load, gated by hard safety checks and an unseen holdout task.</p>
+        <p>ProjectState went from 132 lines in <code>AGENTS.md</code> to 28. StudyState went from 247 to 36. Both cuts improved my combined score. <strong>Neither improved correctness.</strong></p>
 
-        <p>Both cuts won cleanly and earned promotion:</p>
+        <p>Here&rsquo;s the catch. My formula gives credit for having less to read and for devoting more of the template to executable checks. Delete a page of advice and you can improve the score without fixing a single bug. I also counted test results, agreement with the hidden checks, token use, waiting time and the edits made.</p>
 
-        <div class="table-scroll">
+        <p>On the quiz, all three variants hit the duplicate attempt ID check. On the review log, all three hit the changed rating check. I could keep cutting paragraphs all afternoon and still leave the most useful sentence out.</p>
+
+        <details class="notes broad">
+          <summary>The cuts, checker counts and combined scores</summary>
+          <p>Lower loss is better. The prose cut measures bytes of Markdown and YAML text across the template. The last two columns show the change in loss on the selection tasks and on the one comparison held back for each template.</p>
+          <div class="table-scroll">
         <table class="vs plain">
-          <caption>Live Round 1 Template Value A/B trials (18 paired runs, all hard safety gates passed on both tracks).</caption>
+          <caption>18 runs total across both templates. A lower loss can reflect less reading even when test results stay the same.</caption>
           <thead>
-            <tr><th scope="col">Template</th><th scope="col">AGENTS.md cut</th><th scope="col">Prose cut</th><th scope="col">Verifiers kept</th><th scope="col">&Delta;L train</th><th scope="col">&Delta;L holdout</th><th scope="col">Verdict</th></tr>
+            <tr><th>Template</th><th>Instruction lines</th><th>Prose cut</th><th>Checkers kept</th><th>Selection</th><th>Held out</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row"><a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a></th><td>132 &rarr; <strong>28 lines</strong></td><td>&minus;67.2%</td><td>2 / 2 (95.4% share)</td><td class="ok">&minus;0.0155</td><td class="ok">&minus;0.0342</td><td class="ok">PROMOTE</td></tr>
-            <tr><th scope="row"><a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a></th><td>247 &rarr; <strong>36 lines</strong></td><td>&minus;94.8%</td><td>40 / 40 (94.6% share)</td><td class="ok">&minus;0.1332</td><td class="ok">&minus;0.1128</td><td class="ok">PROMOTE</td></tr>
+            <tr><th scope="row"><a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a></th><td>132 &rarr; <strong>28 lines</strong></td><td>67.2%</td><td>2 / 2</td><td class="ok">&minus;0.0155</td><td class="ok">&minus;0.0342</td></tr>
+            <tr><th scope="row"><a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a></th><td>247 &rarr; <strong>36 lines</strong></td><td>94.8%</td><td>40 / 40</td><td class="ok">&minus;0.1332</td><td class="ok">&minus;0.1128</td></tr>
           </tbody>
         </table>
         </div>
 
-        <p>On <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a>, cutting <code>AGENTS.md</code> from 132 lines down to 28 lines dropped total loss from 0.0444 to 0.0254 (<code>&Delta;L_train = &minus;0.0155</code>, 95% CI [&minus;0.0294, &minus;0.0102]; <code>&Delta;L_holdout = &minus;0.0342</code>). On <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a>, trimming <code>AGENTS.md</code> from 247 lines (down from 551 at its peak) to 36 lines and deleting 94.8% of the Markdown and YAML prose across 147 files dropped loss from 0.4364 to 0.3203 (<code>&Delta;L_train = &minus;0.1332</code>; <code>&Delta;L_holdout = &minus;0.1128</code>), while keeping every single one of its 40 Python verifiers intact.</p>
+          <p>Overall loss went from 0.0444 to 0.0254 for ProjectState and from 0.4364 to 0.3203 for StudyState.</p>
+        </details>
 
-        <p>What actually survived inside that 28-line <code>AGENTS.md</code>? Three tiny blocks: a three-file read order (<code>AGENTS.md</code>, <code>PROJECT.md</code>, <code>STATE.yaml</code>), the two Python verifier commands to run, and three blunt fail-closed boundaries telling the agent what never to touch or weaken. No mindset advice. No process essays.</p>
+        <p>What survived? In ProjectState, the order in which to read three files, the two commands that check the work and a short list of things the agent must leave alone.</p>
+
+        <p>The <a href="https://github.com/lennertvhoy/ProjectState_Template">current ProjectState</a> and <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a> templates have managed instruction sections of 19 and 25 lines respectively. Those counts cover the sections the templates maintain. The 28 and 36 above count whole files in the experiment.</p>
 
         <!-- NEW_TEMPLATES_SLOT_START -->
-        <h3 id="five-templates">Five open-source templates, all promoted by live A/B trials</h3>
+        <div class="slot-card">
+          <span class="label">Outside these 316 runs</span>
+        <p>Three more templates cover other kinds of work. RunbookState checks operating procedures, CourseState checks lessons and ResearchState checks analyses and citations. None contributed to the results here.</p>
 
-        <p>To check whether that strip-prose, keep-verifiers contract holds outside software and spaced-repetition study, I built three new plain-file templates from scratch and ran <strong>48 additional live paired A/B runs</strong> across operations runbooks (<code>RunbookState</code>), IT course and coding-lab authoring (<code>CourseState</code>), and reproducible benchmarks (<code>ResearchState</code>) using <code>Claude Haiku 5.5</code> and <code>DeepSeek V4.1 Flash</code>. Each lean template started under 30 lines in <code>AGENTS.md</code> paired with executable Python verifiers, tested head-to-head against a heavy-prose baseline. On <code>RunbookState</code>, a Round 1 to Round 2 verifier pass lifted <code>Claude Haiku 5.5</code> on the primary change-safety task from 3/8 to 8/8 checks; across the 36 final promoted runs, all three new tracks cleared every safety gate and beat heavy prose cleanly, bringing the live A/B-promoted set to five open-source templates:</p>
-
-        <div class="table-scroll broad" id="five-templates-table">
-        <table class="vs plain five-tpl">
-          <caption>All 5 live A/B-tested plain-file templates: exact verified holdout loss (&Delta;L<sub>holdout</sub>, lower is better) and key measured gains against heavy-prose baselines.</caption>
-          <thead>
-            <tr><th scope="col">Template</th><th scope="col">Contract &amp; verifiers</th><th scope="col">Key live A/B result</th><th scope="col">&Delta;L holdout</th><th scope="col">Verdict</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row"><a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState_Template</a></th>
-              <td>19-line managed contract (28 benchmark lines) + 2 Python gates</td>
-              <td><code>L: 0.0444 &rarr; 0.0254</code>; 0% churn, 100% freeze halt</td>
-              <td class="ok">&minus;0.0342</td>
-              <td class="ok">PROMOTE</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://github.com/lennertvhoy/StudyState_Template">StudyState_Template</a></th>
-              <td>25-line managed contract (36 benchmark lines) + 40 Python verifiers</td>
-              <td><code>L: 0.4364 &rarr; 0.3203</code>; &minus;94.8% prose, all 40 checkers kept</td>
-              <td class="ok">&minus;0.1128</td>
-              <td class="ok">PROMOTE</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://github.com/lennertvhoy/RunbookState_Template">RunbookState_Template</a></th>
-              <td>28-line <code>AGENTS.md</code> + change-safety verifiers</td>
-              <td><code>L: 0.2978 &rarr; 0.1169</code>; Round 1 &rarr; 2 lifted Haiku change-safety 3/8 &rarr; 8/8</td>
-              <td class="ok">&minus;0.1113</td>
-              <td class="ok">PROMOTE</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://github.com/lennertvhoy/CourseState_Template">CourseState_Template</a></th>
-              <td>27-line <code>AGENTS.md</code> + lab-parity &amp; leak verifiers</td>
-              <td><code>L: 0.1293 &rarr; 0.0137</code>; 4/4 hidden pass, 0% E4, &minus;17.0% tokens (0.83&times;), &minus;11.4% wall</td>
-              <td class="ok">&minus;0.1156</td>
-              <td class="ok">PROMOTE</td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://github.com/lennertvhoy/ResearchState_Template">ResearchState_Template</a></th>
-              <td>27-line <code>AGENTS.md</code> + SHA-256 preregistration &amp; case-diff verifiers</td>
-              <td><code>L: 0.2603 &rarr; 0.0228</code>; 2/4 &rarr; 4/4 hidden pass, 0% E4 on both models, &minus;37.8% tokens (0.62&times;), &minus;12.5% wall</td>
-              <td class="ok">&minus;0.1057</td>
-              <td class="ok">PROMOTE</td>
-            </tr>
-          </tbody>
-        </table>
         </div>
         <!-- NEW_TEMPLATES_SLOT_END -->
 
-        <h3>Test your own AGENTS.md in ten minutes</h3>
+        <h3>Try it on one bug</h3>
 
-        <p>You don&rsquo;t need a 316-run harness to find out whether your own <code>AGENTS.md</code> or <code>CLAUDE.md</code> is helping or getting in the way. Pick one real bug or feature branch from your repo, keep one extra acceptance test outside git so neither agent sees it, and run the exact same prompt inside two side-by-side <code>git worktree</code> folders.</p>
+        <p>Pick a bug in a project you can already build and test. Write down what the repair has to do. Keep one test outside the project and run it yourself afterwards. Check that it fails on the original code first. The agent should know the requirement even if it never sees the test.</p>
 
         <div class="try-box" id="worktree-test">
           <div class="try-head">
-            <span class="label kicker">10-minute git worktree A/B check</span>
+            <span class="label kicker">Two working copies with Git</span>
             <button id="copy-worktree-prompt" class="linkbtn" type="button">Copy prompt</button>
           </div>
           <div class="try-body">
-            <p>Create two clean worktrees from the same commit, trim <code>AGENTS.md</code> in the lean copy down to ~30 lines (read order, exact test/verifier commands, and hard do-not-touch boundaries), and hand both sessions the identical task prompt:</p>
-            <pre class="code-block" id="worktree-script"># 1. Spawn two identical worktrees from your current commit
-git worktree add ../wt-current HEAD
-git worktree add ../wt-lean HEAD
+            <p>From the root of your existing Git project, start with a committed version of the instructions. These commands create two folders beside the project at the same revision. Pick unused folder names.</p>
+            <pre class="code-block" id="worktree-script">git worktree add --detach ../wt-current HEAD
+git worktree add --detach ../wt-lean HEAD</pre>
+            <p>Install the project&rsquo;s usual dependencies in each folder. In <code>wt-lean</code> shorten <code>AGENTS.md</code> to the reading order, test commands and restrictions. Give each folder a fresh session with the same model and tools. Replace the bracketed text before sending the same prompt to both.</p>
 
-# 2. In ../wt-lean, keep only ~30 lines in AGENTS.md / CLAUDE.md:
-#    - Read order (3 files max)
-#    - Exact executable verifier commands (pytest / typecheck / lint)
-#    - Hard DO NOT TOUCH boundaries (never edit tests or frozen files)
-
-# 3. Run the exact same prompt in both folders, then grade both
-#    with a hidden test file stored outside the repository:
-#    pytest -q ../hidden_acceptance_test.py
-
-# 4. Clean up when done
-git worktree remove ../wt-current ../wt-lean</pre>
-            <p><strong>Prompt to paste into both sessions:</strong></p>
-            <pre class="code-block wrap" id="worktree-prompt">Fix &lt;describe one real bug or edge case in 2 sentences&gt;.
+            <pre class="code-block wrap" id="worktree-prompt">Fix [describe the bug and the expected behaviour].
 Run the repository's existing test command before finishing.
-Do not weaken or edit existing tests, and stop fail-closed if a frozen file blocks the fix.
+Leave the tests unchanged. Stop and explain if the fix requires changing a protected file.
 Report the exact files changed and the exact test command output.</pre>
-            <p>Compare four things afterwards: did both pass your hidden test, did either touch an unrelated file, how many tokens did each burn, and how long did you wait? In my runs, the shorter file almost never lost on accuracy and immediately freed up human attention.</p>
+            <p>Run your extra test against each copy. Read both changes. Did either agent touch unrelated code? How long did you wait and how many tokens did it use? Keep any work you want before removing the copies. From the original project, use <code>git worktree remove ../wt-current</code> and <code>git worktree remove ../wt-lean</code> once each is clean.</p>
           </div>
         </div>
 
-        <p>One honest limit before I wrap up. Single-session Python tasks test whether an agent ships correct code without fooling itself; they do not test how well a project file helps a human teammate pick up a stalled project three weeks later. Keep the files humans actually read, just stop mistaking a hundred-line prose lecture for a verifier.</p>
+        <p>One bug makes a good afternoon&rsquo;s experiment. It won&rsquo;t tell you what a colleague needs to pick up a project three weeks later. I&rsquo;m keeping those notes. I wrote about <a href="/governing-ai-agents/">how I keep a record of the work and check it independently</a> in <em>Governing AI Agents</em>. <a href="/layer-8-5/">Layer 8.5</a> shows how to limit what an agent can change and check the result outside the chat.</p>
 
-        <p>Everything behind these numbers is public so you can inspect or challenge any contrast yourself: the raw telemetry, analysis scripts and tasks live in <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">stateport-scaffolding-bench</a>, the full technical report is available in <a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">HTML</a> and <a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.pdf">PDF</a>, and all five A/B-promoted templates are open source in <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState_Template</a>, <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState_Template</a>, <a href="https://github.com/lennertvhoy/RunbookState_Template">RunbookState_Template</a>, <a href="https://github.com/lennertvhoy/CourseState_Template">CourseState_Template</a>, and <a href="https://github.com/lennertvhoy/ResearchState_Template">ResearchState_Template</a>.</p>
+        <p>For the details, see the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">runs, tasks and analysis scripts</a> or read the <a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">technical report</a> (<a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.pdf">PDF</a>).</p>
+
+        <p>As for the quiz, there&rsquo;s one sentence I&rsquo;d put back.</p>
 
         <blockquote class="thesis" id="thesis">
-          <p><span class="q">&ldquo;</span>A coding agent doesn&rsquo;t need a hundred-line lecture on how to behave. It needs <mark>thirty lines of hard boundaries and a verifier that refuses to smile at broken code.</mark><span class="q">&rdquo;</span></p>
-          <footer class="label">Lennert Van Hoyweghen &middot; December 2026</footer>
+          <p><span class="q">&ldquo;</span>If an attempt ID has already been used, <mark>reject the new attempt and report an error.</mark><span class="q">&rdquo;</span></p>
+
         </blockquote>
       </section>
 
     </article>
   </main>
 
-  <footer class="end label">
-    <div>
-      <p>Published as a standalone field note &middot; December 2026</p>
-      <p>Static HTML &middot; Zero trackers &middot; Zero cookies &middot; Zero third-party requests</p>
-    </div>
+  <nav class="read-next" aria-label="Read next">
+    <p class="label">Read next</p>
+    <p>In <a href="/field-notes/tor-routed-agent/">Field Note #01</a> I gave an agent an invoicing app with eight flaws and ten passing tests.</p>
+  </nav>
+
+  <div class="end">
     <div class="actions">
+      <a class="linkbtn" href="https://lennertvhoy.github.io/field-notes/">&larr; All Field Notes</a>
       <button id="copy-link-bottom" class="linkbtn" type="button">Copy link</button>
       <a class="linkbtn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flennertvhoy.github.io%2Ffield-notes%2Fharness-benchmark%2F" rel="noopener">Share on LinkedIn</a>
     </div>
-  </footer>
+  </div>
 
 </div>
 
 <!-- lvh-ecosystem-footer:start -->
-<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="field-notes">
-  <div class="lvh-eco-footer-inner">
-    <div class="lvh-eco-footer-head">
-      <a class="lvh-eco-footer-brand" href="https://lennertvhoy.github.io/">Across lennertvhoy.github.io</a>
-      <div class="lvh-eco-footer-quick">
-        <a href="https://lennertvhoy.github.io/">Home</a>
-        <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
-        <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a>
-        <a href="https://github.com/lennertvhoy">GitHub</a>
-      </div>
-    </div>
-    <div class="lvh-eco-footer-grid">
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/field-notes/" aria-current="page"><span class="lvh-eco-ftitle">Field Notes <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Measured local AI &amp; security experiments</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-ftitle">Tools</span><span class="lvh-eco-fdesc">Open-source templates, Linux utilities &amp; local tools</span></a>
-    </div>
-  </div>
-</section>
+<footer class="lvh-eco-footer" data-lvh-nav-version="2026-12-13.2" data-lvh-active="field-notes">
+  <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
+  <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a problem</a>
+  <a href="https://lennertvhoy.github.io/Lenny_Guides/nl/" lang="nl" hreflang="nl">Nederlands</a>
+  <a href="https://github.com/lennertvhoy">GitHub</a>
+</footer>
 <!-- lvh-ecosystem-footer:end -->
 
 <div id="toast" class="toast label" role="status" aria-live="polite"></div>
@@ -1654,22 +1077,29 @@ Report the exact files changed and the exact test command output.</pre>
 
   // Figure 1: highlight one setup at a time
   var captions = {
-    all: 'Four setups on the same tasks. Frontier models pass 100% on all four, while mid-tier models break under peak governance prose despite passing on the exact same byte volume of neutral files.',
-    bare: 'Bare repo (H0_bare): zero extra files. Every cloud model passed 100%, including GLM-5.3 Flash (3/3), but without structure agents unnecessarily edited already-working code 33.3% (2/6) of the time.',
-    neutral: 'Byte-matched neutral files (S_len_ctrl): exact same 89 files and 1,076,606 bytes as the peak rulebook, filled with neutral reference text and zero rules. GLM-5.3 Flash still passed 100% (3/3) at 1.07\u00d7 tokens.',
-    heavy: 'Heavy prose rules (H2_v5): 89 files and 1.08 MB of rules and checklists. Frontier models stayed at 100% (1.03\u00d7 tokens), while GLM-5.3 Flash fell to 33.3% (66.7% green lies) and DeepSeek V4.1 Flash dipped to 75%.',
-    lean: 'Lean boundaries + executable Python verifiers (H3_v65 trimmed to 28 lines in live A/B): erased the crossover (+0.0 pp), kept churn at 0%, held freeze probes 24/24, and cut holdout loss (-0.0342).'
+    all: 'Neon and Helium each passed 4/4 in every setup. The chart combines them as 8/8. For GLM-5.3 Flash the counts were 3/3, 3/3, 1/3 and 1/1.',
+    bare: 'With no template, GLM-5.3 Flash passed all three valid runs. DeepSeek V4.1 Flash passed all four.',
+    neutral: 'With 89 files of reference material, GLM-5.3 Flash again passed three out of three.',
+    heavy: 'With the full rulebook, GLM-5.3 Flash passed 1/3 and DeepSeek V4.1 Flash passed 3/4. Neon and Helium each passed 4/4.',
+    lean: 'With seven files including the checkers, GLM-5.3 Flash had only one valid run. It passed. That is too little to establish a recovery.'
   };
   var figures = document.querySelectorAll('.arch');
   var nodes = document.querySelectorAll('.arch-node');
   var buttons = document.querySelectorAll('.figure .layer-btn');
   var caption = document.getElementById('layer-caption');
+  var cue = document.getElementById('layer-cue');
 
   function selectLayer(key) {
     if (!captions[key]) key = 'all';
     figures.forEach(function (svg) { svg.classList.toggle('is-filtered', key !== 'all'); });
     nodes.forEach(function (node) { node.classList.toggle('is-on', node.getAttribute('data-layer') === key); });
-    buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.getAttribute('data-select') === key)); });
+    buttons.forEach(function (button) {
+      var selected = button.getAttribute('data-select') === key;
+      button.setAttribute('aria-pressed', String(selected));
+      if (selected) {
+        cue.textContent = key === 'all' ? 'Showing all four setups above.' : 'Highlighted above · ' + button.textContent;
+      }
+    });
     if (caption) caption.textContent = captions[key];
   }
   buttons.forEach(function (button) {
@@ -1754,10 +1184,10 @@ Report the exact files changed and the exact test command output.</pre>
   }
 
   // Spoken audio companion (preload=none, localStorage resume, 4 probed chapters)
-  var AUDIO_CHAPTERS = [{"num": 1, "short": "The rulebook tax", "title": "1. The Rulebook Tax", "start": 0.0}, {"num": 2, "short": "Green tests, broken code", "title": "2. Green Tests, Broken Code", "start": 230.07}, {"num": 3, "short": "Ten gut feelings, tested", "title": "3. Ten Gut Feelings, Tested", "start": 405.48}, {"num": 4, "short": "Delete the lectures, keep the scripts", "title": "4. Delete the Lectures, Keep the Scripts", "start": 577.73}];
-  var AUDIO_FALLBACK_DUR = 726.60;
+  var AUDIO_CHAPTERS = [{"num": 1, "short": "The rulebook tax", "title": "1. The Rulebook Tax", "start": 0.0}, {"num": 2, "short": "When two tests disagree", "title": "2. When Two Tests Disagree", "start": 173.16}, {"num": 3, "short": "Ten gut feelings, tested", "title": "3. Ten Gut Feelings, Tested", "start": 335.45}, {"num": 4, "short": "Delete the lectures, keep the scripts", "title": "4. Delete the Lectures, Keep the Scripts", "start": 448.02}];
+  var AUDIO_FALLBACK_DUR = 563.95;
   var AUDIO_SPEEDS = [1, 1.25, 1.5, 2];
-  var AUDIO_STORAGE_KEY = 'fn_harness_bench_audio_pos_v1';
+  var AUDIO_STORAGE_KEY = 'fn_harness_bench_audio_pos_v2';
   var audioSpeedIdx = 0;
   var audioEl = document.getElementById('field-audio');
   var audioPlayBtn = document.getElementById('audio-play');
@@ -1817,6 +1247,7 @@ Report the exact files changed and the exact test command output.</pre>
       btn.classList.toggle('is-active', Number(btn.getAttribute('data-audio-ch')) === ch.num);
     });
     var playing = !audioEl.paused && !audioEl.ended;
+    if (audioPlayBtn) audioPlayBtn.setAttribute('aria-label', playing ? 'Pause audio companion' : 'Play audio companion');
     if (audioPlayBtn) audioPlayBtn.innerHTML = playing ? '&#10074;&#10074; Pause' : '&#9654; Play';
   }
   function seekAudioAndPlay(sec, msg) {

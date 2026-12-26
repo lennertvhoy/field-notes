@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-KrcUehkUWozYbTiiwYKpzgRIHVKBEq7cfSAdUnl9Zl0=' 'sha256-6QQX47BwgmoTHxwlMl1Ue9oWXdnzoF2k1GFlegEQjN4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0zyzMViKWRoZeGNnxoMuJmgT8BAfvAw32L6W1xKXCGA=' 'sha256-gM9PBZbyssXDXhWi5HrVA2UJ2V8abtjnLri/TVL75V8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes</title>
-<meta name="description" content="One 16 GB gaming card, a local AI agent and fresh unmemorized security benchmarks. What my 4-bit and 5-bit local configs did, where they failed and how they sit against the frontier.">
+<meta name="description" content="I tested Tor routing separately from five offline audits on a 2023 gaming card. The agent spotted all eight planted flaws every time. Three of five runs passed all eight repair checks.">
 <meta name="author" content="Lennert Van Hoyweghen">
 <link rel="canonical" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">
 
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Field notes · Lennert Van Hoyweghen">
 <meta property="og:title" content="An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes">
-<meta property="og:description" content="One 16 GB gaming card, a local AI agent and fresh unmemorized security benchmarks. What my 4-bit and 5-bit local configs did, where they failed and how they sit against the frontier.">
+<meta property="og:description" content="I tested Tor routing separately from five offline audits on a 2023 gaming card. The agent spotted all eight planted flaws every time. Three of five runs passed all eight repair checks.">
 <meta property="og:url" content="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">
 <meta property="og:image" content="https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png">
 <meta property="og:image:width" content="1200">
@@ -22,36 +22,44 @@
 <meta property="article:published_time" content="2026-12-11">
 <meta property="article:author" content="Lennert Van Hoyweghen">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1e1e2e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171e2e" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230d1422'/%3E%3Cpath d='M9 16h14' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='7' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='25' cy='16' r='3.2' fill='%2393b4ff' stroke='%2393b4ff' stroke-width='2'/%3E%3C/svg%3E">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes","author":{"@type":"Person","name":"Lennert Van Hoyweghen","url":"https://lennertvhoy.github.io/"},"datePublished":"2026-12","url":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/","image":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png"}
+{"@context":"https://schema.org","@type":"Article","headline":"An Autonomous, Tor-Routed AI Agent on a Consumer GPU: Field Notes","author":{"@type":"Person","name":"Lennert Van Hoyweghen","url":"https://lennertvhoy.github.io/"},"datePublished":"2026-12-11","dateModified":"2026-12-26","url":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/","image":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png"}
 </script>
 
 <script>
 (function () {
   var root = document.documentElement;
-  function apply(theme) {
-    if (theme === "dark" || theme === "light") {
-      root.setAttribute("data-theme", theme);
-    } else {
-      root.removeAttribute("data-theme");
+  var system = window.matchMedia('(prefers-color-scheme: dark)');
+  var button;
+  function sync() {
+    var dark = root.hasAttribute('data-theme') ? root.dataset.theme === 'dark' : system.matches;
+    if (button) {
+      button.setAttribute('aria-pressed', String(dark));
+      button.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
     }
   }
-  try {
-    var saved = localStorage.getItem("lvh-theme");
-    if (saved === "dark" || saved === "light") {
-      root.setAttribute("data-theme", saved);
-    }
-  } catch (e) {}
-  window.addEventListener("storage", function (ev) {
-    if (ev.key === "lvh-theme") {
-      apply(ev.newValue);
-    } else if (ev.key === null) {
-      apply(null);
-    }
+  function apply(theme) {
+    if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
+    else root.removeAttribute('data-theme');
+    sync();
+  }
+  try { apply(localStorage.getItem('lvh-theme')); } catch (e) {}
+  document.addEventListener('DOMContentLoaded', function () {
+    button = document.querySelector('.theme-switch');
+    sync();
+    button.addEventListener('click', function () {
+      var theme = button.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+      apply(theme);
+      try { localStorage.setItem('lvh-theme', theme); } catch (e) {}
+    });
+  });
+  system.addEventListener('change', sync);
+  window.addEventListener('storage', function (ev) {
+    if (ev.key === 'lvh-theme' || ev.key === null) apply(ev.newValue);
   });
 })();
 </script>
@@ -59,45 +67,43 @@
 <style>
 /* One self-contained file: styles, script, figure and typefaces are all inline. No external requests. */
 :root {
-  /* Layout: one reading column, a margin column for annotations, the figure spans both. */
-  --paper: #faf6ef;
-  --panel: #fffdf8;
-  --ink: #252433;
-  --muted: #45475a;
-  --rule: #d8d0c6;
-  --accent: #244574;
-  --accent-soft: rgba(36, 69, 116, 0.10);
-  --grid: rgba(69, 71, 90, 0.05);
   --serif: "Source Serif 4", Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --mono: "Notes Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --mono: "Notes Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, sans-serif;
   --measure: 38rem;
   --margin-col: 15.5rem;
   --gap: 3rem;
+  --inset: clamp(1.125rem, 4vw, 2rem);
+  --width: calc(var(--measure) + var(--gap) + var(--margin-col) + 4rem);
+  --paper: #faf6ef;
+  --panel: #f3ece4;
+  --ink: #26222b;
+  --muted: #59535b;
+  --rule: #d7ccc5;
+  --accent: #862f4b;
+  --accent-soft: rgba(134,47,75,.09);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #1e1e2e;
-    --panel: #181825;
-    --ink: #cdd6f4;
-    --muted: #bac2de;
-    --rule: #313244;
-    --accent: #89b4fa;
-    --accent-soft: rgba(137, 180, 250, 0.14);
-    --grid: rgba(186, 194, 222, 0.04);
+  :root:not([data-theme="light"]) {
+    --paper: #171e2e;
+    --panel: #1e273a;
+    --ink: #f1eae5;
+    --muted: #c1c6d3;
+    --rule: #41495b;
+    --accent: #f0a9ba;
+    --accent-soft: rgba(240,169,186,.12);
     color-scheme: dark;
   }
 }
-
 :root[data-theme="dark"] {
-  --paper: #1e1e2e;
-  --panel: #181825;
-  --ink: #cdd6f4;
-  --muted: #bac2de;
-  --rule: #313244;
-  --accent: #89b4fa;
-  --accent-soft: rgba(137, 180, 250, 0.14);
-  --grid: rgba(186, 194, 222, 0.04);
+  --paper: #171e2e;
+  --panel: #1e273a;
+  --ink: #f1eae5;
+  --muted: #c1c6d3;
+  --rule: #41495b;
+  --accent: #f0a9ba;
+  --accent-soft: rgba(240,169,186,.12);
   color-scheme: dark;
 }
 
@@ -126,42 +132,44 @@ a:hover { color: var(--accent); }
 .skip-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 ::selection { background: var(--accent-soft); }
 
-.page { max-width: calc(var(--measure) + var(--gap) + var(--margin-col) + 4rem); margin-inline: auto; padding-inline: clamp(1.125rem, 4vw, 2rem); }
+.page { max-width: var(--width); margin-inline: auto; padding-inline: var(--inset); }
 .label { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; }
 
 /* Reading progress */
 .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 20; pointer-events: none; }
 .progress > div { height: 100%; width: 0; background: var(--accent); }
 
-/* Top line */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; border-bottom: 1px solid var(--rule); }
-.top a { text-decoration: none; }
-.linkbtn { font: inherit; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 3px; padding: 0.5rem 0.75rem; cursor: pointer; }
-.linkbtn:hover { border-color: var(--accent); color: var(--accent); }
-
-/* Opening: the thesis first, on graph paper */
-.hero { position: relative; isolation: isolate; }
-.hero::before {
-  content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 1.75rem 1.75rem;
-  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent);
+/* Article heading and reading tools */
+.note-path { display: flex; gap: .75rem; align-items: center; padding-top: clamp(1rem, 3vw, 2.25rem); color: var(--muted); }
+.note-path a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); text-decoration: none; }
+.linkbtn, .audio-head .linkbtn, .media-head .linkbtn {
+  display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0;
+  background: none; border: 0; color: var(--accent); cursor: pointer;
+  font: 550 .86rem/1.35 var(--sans); text-transform: none; letter-spacing: normal;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em;
 }
-.hero-quote { margin: 0; padding-block: clamp(2.75rem, 9vw, 6.5rem) clamp(2rem, 5vw, 3.25rem); max-width: 54rem; }
+.linkbtn:hover, .note-path a:hover { color: var(--ink); text-decoration: underline; }
+.hero-quote { margin: 0; padding-block: clamp(1rem, 2vw, 1.65rem) clamp(2rem, 4vw, 3.25rem); max-width: 54rem; }
 .hero-quote p {
   margin: 0; font-size: clamp(2.05rem, 1.1rem + 4.4vw, 4.3rem); line-height: 1.07; letter-spacing: -0.018em; font-weight: 440;
   text-wrap: balance; text-indent: -0.44em; padding-left: 0.44em;
 }
 .hero-quote .q { color: var(--accent); }
-.hero-quote mark { background: linear-gradient(transparent 12%, var(--accent-soft) 12%, var(--accent-soft) 92%, transparent 92%); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 0.06em; }
+.hero-quote mark { color: var(--accent); background: none; font-style: italic; }
 .hero-quote footer { margin-top: 1.5rem; padding-left: 0.1rem; color: var(--muted); font-style: italic; font-size: 1.05rem; }
 
-.masthead { padding-block: 2rem 2.5rem; border-top: 3px solid var(--ink); max-width: 46rem; }
-.masthead .kicker { color: var(--accent); }
-h1 { margin: 0.7rem 0 0; font-size: clamp(1.65rem, 1.25rem + 1.7vw, 2.4rem); line-height: 1.14; letter-spacing: -0.012em; font-weight: 660; text-wrap: balance; }
+.masthead { padding-block: clamp(1.65rem, 4vw, 2.6rem) 2.5rem; border-top: 1px solid var(--ink); max-width: 46rem; }
+h1 { margin: 0; font-size: clamp(1.65rem, 1.25rem + 1.7vw, 2.4rem); line-height: 1.14; letter-spacing: -0.012em; font-weight: 660; text-wrap: balance; }
 .dek { margin: 0.9rem 0 0; font-size: 1.2rem; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
-.byline { margin: 1.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; color: var(--muted); }
-.byline a { color: var(--ink); }
+.byline { margin: 1.25rem 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: .15rem 1.2rem; color: var(--muted); font: .85rem/1.5 var(--sans); }
+.byline a { color: var(--accent); }
+.credit a { color: var(--ink); }
+.credit { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; }
+.byline > a { display: inline-flex; align-items: center; min-height: 2.5rem; }
+@media (max-width: 46rem) {
+  .byline { column-gap: 1rem; }
+  .credit { flex-basis: 100%; gap: .2rem .8rem; font-size: .82rem; }
+}
 
 /* Running text */
 .prose > *, .prose section > * { max-width: var(--measure); }
@@ -173,10 +181,10 @@ h2 { position: relative; margin: 0 0 1.4rem; padding-top: 1.1rem; border-top: 1p
 h2 .n { display: inline-block; min-width: 1.35em; color: var(--accent); font-weight: 400; font-variant-numeric: lining-nums; }
 h3 { margin: 2.6rem 0 0.8rem; font-size: 1.22rem; line-height: 1.25; font-weight: 660; text-wrap: balance; }
 strong { font-weight: 660; }
-code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-soft); padding: 0.08em 0.32em; border-radius: 3px; white-space: nowrap; }
+code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-space: nowrap; }
 .lede { font-size: 1.12em; line-height: 1.55; }
-.prose details.notes { margin: 1.65rem 0 2.2rem; border-block: 1px solid var(--rule); }
-.notes summary { padding: .95rem 0; color: var(--accent); cursor: pointer; font-weight: 600; line-height: 1.35; }
+.prose details.notes { margin: 1.65rem 0 2.2rem; }
+.notes summary { padding: .6rem 0; color: var(--accent); cursor: pointer; font-weight: 600; line-height: 1.35; }
 .notes summary:hover { text-decoration: underline; text-underline-offset: .2em; }
 .notes[open] summary { margin-bottom: .65rem; }
 .notes .setup { margin-top: 0; }
@@ -249,15 +257,15 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 .yield .wall { color: var(--muted); }
 @media (min-width: 34rem) { .yield li { grid-template-columns: 11.5rem 1fr; } }
 
-.aside-note { padding: 0.9rem 1.1rem; border: 1px dashed var(--muted); border-radius: 3px; font-size: 1rem; line-height: 1.5; }
 
 /* Figure */
 .prose section > .figure { max-width: none; }
-.figure { margin: 2.5rem 0; border: 1px solid var(--ink); background-color: var(--panel); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 1.75rem 1.75rem; }
-.figure .canvas { padding: clamp(0.75rem, 2.5vw, 1.5rem); }
+.figure { margin: 2.5rem 0; }
+.figure .canvas { padding-block: .5rem; }
 .arch { display: block; width: 100%; height: auto; }
 .arch-narrow { display: none; max-width: 25rem; margin-inline: auto; }
 @media (max-width: 55.99rem) { .arch-wide { display: none; } .arch-narrow { display: block; } }
+@media (min-width: 23rem) and (max-width: 55.99rem) { .arch-narrow { width: calc(100% - 1.625rem); } }
 .arch text { font-family: var(--serif); fill: var(--ink); }
 .arch .d-label { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; }
 .arch .d-body { font-size: 16.5px; }
@@ -278,13 +286,22 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 .arch .mid { text-anchor: middle; }
 .arch .arch-node { cursor: pointer; transition: opacity 0.2s; }
 .arch.is-filtered .arch-node:not(.is-on) { opacity: 0.2; }
-.inspector { padding: 1rem clamp(0.75rem, 2.5vw, 1.5rem) 1.15rem; border-top: 1px solid var(--ink); background: var(--paper); }
-.inspector .buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.layer-btn { font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--muted); border-radius: 3px; padding: 0.5rem 0.7rem; cursor: pointer; }
-.layer-btn:hover { border-color: var(--accent); color: var(--accent); }
-.layer-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.inspector { padding-block: 1rem .75rem; }
+.inspector .buttons { display: flex; flex-wrap: wrap; gap: .25rem 1.3rem; }
+.layer-btn {
+  font: 550 .9rem/1.4 var(--sans); color: var(--muted); background: none; border: 0;
+  padding: .35rem 0; min-height: 2.75rem; cursor: pointer;
+}
+.layer-btn:hover, .layer-btn[aria-pressed="true"] { color: var(--accent); text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; }
+.layer-cue { display: none; }
+@media (max-width: 55.99rem) {
+  .inspector { padding-top: 0.375rem; }
+  .layer-cue { display: block; margin-bottom: 0.375rem; color: var(--accent); font-size: 0.875rem; line-height: 1.25; font-weight: 600; }
+  .inspector .buttons { gap: .2rem 1.2rem; }
+  .inspector .layer-btn { min-height: 2.5rem; font-size: .85rem; }
+}
 #layer-caption { margin: 0.85rem 0 0; min-height: 4.4em; font-size: 1rem; line-height: 1.45; max-width: 44rem; }
-.figure figcaption { padding: 0.75rem clamp(0.75rem, 2.5vw, 1.5rem); border-top: 1px solid var(--rule); background: var(--paper); color: var(--muted); font-size: 0.95rem; font-style: italic; }
+.figure figcaption { padding: 0.75rem 0; border-top: 1px solid var(--rule); background: var(--paper); color: var(--muted); font-size: 0.95rem; font-style: italic; }
 .figure figcaption .label { font-style: normal; color: var(--ink); margin-right: 0.5rem; }
 
 /* The scale of ability (figure 2) */
@@ -325,201 +342,75 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
 /* The thesis, in full */
 .prose section > .thesis { max-width: none; }
-.thesis { position: relative; isolation: isolate; margin: 3.25rem 0 0; padding: clamp(2rem, 6vw, 4rem) 0 clamp(2rem, 6vw, 3.5rem); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
-.thesis::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 1.75rem 1.75rem; }
+.thesis { position: relative; isolation: isolate; margin: 3.25rem 0 0; padding: clamp(2rem, 6vw, 4rem) 0 clamp(2rem, 6vw, 3.5rem); border-top: 1px solid var(--ink); }
 .thesis p { margin: 0; max-width: 50rem; font-size: clamp(1.55rem, 1rem + 2.5vw, 2.6rem); line-height: 1.2; letter-spacing: -0.014em; font-weight: 440; text-wrap: pretty; text-indent: -0.44em; padding-left: 0.44em; }
 .thesis .q { color: var(--accent); }
-.thesis mark { background: linear-gradient(transparent 12%, var(--accent-soft) 12%, var(--accent-soft) 92%, transparent 92%); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-inline: 0.06em; }
+.thesis mark { color: var(--accent); background: none; font-style: italic; }
 .thesis footer { margin-top: 1.75rem; padding-left: 0.44em; color: var(--muted); }
 
 /* Footer */
-.end { margin-top: 3rem; padding-block: 1.6rem 4rem; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 1.25rem 2rem; color: var(--muted); }
-.end p { margin: 0 0 0.35rem; }
-.end .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.end a.linkbtn { text-decoration: none; display: inline-block; }
+.end { margin-top: 2rem; }
+.end .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; }
+.end .actions a:first-child { margin-right: auto; }
+@media (max-width: 34rem) { .end .actions a:first-child { flex-basis: 100%; } }
 
 .toast { position: fixed; left: 50%; bottom: 1.5rem; z-index: 30; transform: translate(-50%, 0.5rem); padding: 0.65rem 1rem; background: var(--ink); color: var(--paper); border-radius: 3px; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; white-space: nowrap; }
 .toast.is-shown { opacity: 1; transform: translate(-50%, 0); }
 
 
-/* Spoken audio companion */
-.audio-deck {
-  margin: 1.85rem 0 2.1rem;
-  border: 1px solid var(--ink);
-  border-radius: 3px;
-  background-color: var(--panel);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 1.75rem 1.75rem;
+/* Media shares the width and rhythm of the reading column. */
+.audio-deck, .media-card { margin: 2.5rem 0; }
+.audio-head, .media-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0 1rem; border-top: 1px solid var(--ink); padding-block: .6rem;
 }
-.audio-head {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
-  padding: 0.68rem 1rem;
-  border-bottom: 1px solid var(--rule);
-  background: var(--paper);
+.audio-head .kicker, .media-head .kicker { color: var(--accent); }
+.audio-resume { display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; font-size: 1rem; }
+.audio-resume.is-visible, .audio-resume-actions { display: flex; gap: .5rem; }
+.audio-now, .audio-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .75rem; }
+.audio-now { justify-content: space-between; margin-bottom: .45rem; }
+.audio-now-title { font-weight: 620; font-size: 1.05rem; line-height: 1.3; }
+.audio-times { font: .8rem/1.35 var(--mono); color: var(--muted); }
+.audio-play, .audio-ctrl, .media-seek, .media-jump {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0;
+  color: var(--accent); background: transparent; border: 0; cursor: pointer; font: 600 .9rem/1.4 var(--sans);
 }
-.audio-head .kicker { color: var(--accent); }
-.audio-head .linkbtn { text-decoration: none; padding: 0.36rem 0.62rem; font-size: 0.68rem; }
-.audio-body { padding: 0.9rem 1rem 1rem; }
-.audio-resume {
-  display: none; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
-  margin-bottom: 0.75rem; padding: 0.5rem 0.75rem;
-  border: 1px solid var(--accent); border-radius: 3px; background: var(--accent-soft);
-  font-size: 0.9rem;
-}
-.audio-resume.is-visible { display: flex; }
-.audio-resume-actions { display: flex; gap: 0.4rem; }
-.audio-now {
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.3rem 1rem;
-  margin-bottom: 0.65rem;
-}
-.audio-now-title { font-weight: 600; font-size: 1rem; line-height: 1.3; }
-.audio-times { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.audio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.55rem; }
-.audio-play {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
-  min-width: 5.8rem; height: 2.25rem; padding-inline: 0.8rem;
-  border: 1px solid var(--ink); border-radius: 3px;
-  background: var(--ink); color: var(--paper);
-  font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
-  cursor: pointer;
-}
-.audio-play:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-.audio-ctrl {
-  height: 2.25rem; padding-inline: 0.58rem;
-  border: 1px solid var(--rule); border-radius: 3px;
-  background: var(--paper); color: var(--ink);
-  font-family: var(--mono); font-size: 0.72rem; font-weight: 500;
-  cursor: pointer;
-}
-.audio-ctrl:hover { border-color: var(--accent); color: var(--accent); }
-.audio-scrub-wrap { flex: 1 1 11rem; display: flex; align-items: center; }
-.audio-scrub { width: 100%; height: 6px; accent-color: var(--accent); cursor: pointer; }
-.audio-chapters {
-  margin-top: 0.85rem; padding-top: 0.8rem; border-top: 1px solid var(--rule);
-  display: grid; grid-template-columns: 1fr; gap: 0.42rem;
-}
-@media (min-width: 34rem) { .audio-chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.audio-play { justify-content: flex-start; min-width: 5rem; }
+.audio-play:hover, .audio-ctrl:hover, .media-seek:hover, .audio-ch-pill:hover .ch-t { text-decoration: underline; text-underline-offset: .25em; }
+.audio-scrub-wrap { display: flex; flex: 1 1 10rem; min-width: 0; }
+.audio-scrub { width: 100%; min-width: 0; height: 2.75rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.audio-chapters { margin: .65rem 0; }
 .audio-ch-pill {
-  display: flex; align-items: center; gap: 0.45rem; width: 100%; text-align: left;
-  padding: 0.42rem 0.55rem; border: 1px solid var(--rule); border-radius: 3px;
-  background: var(--paper); color: var(--ink); font: inherit; font-size: 0.87rem; line-height: 1.25;
-  cursor: pointer; transition: border-color 0.15s, background-color 0.15s;
+  display: flex; align-items: baseline; gap: .85rem; min-height: 2.75rem; width: 100%; padding: .55rem 0;
+  background: none; border: 0; color: var(--ink); cursor: pointer; font: 1rem/1.45 var(--serif); text-align: left;
 }
-.audio-ch-pill:hover { border-color: var(--accent); }
-.audio-ch-pill.is-active { border-color: var(--accent); background: var(--accent-soft); }
-.audio-ch-pill .ch-n { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); flex-shrink: 0; }
-.audio-ch-pill .ch-t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.audio-ch-pill .ch-ts {
-  flex-shrink: 0; font-family: var(--mono); font-size: 0.67rem; font-variant-numeric: tabular-nums;
-  color: var(--accent); background: var(--accent-soft); border-radius: 3px; padding: 0.16rem 0.4rem;
-}
-.audio-hint { margin: 0.65rem 0 0; font-size: 0.84rem; color: var(--muted); }
-.audio-transcript { margin-top: 0.8rem; padding-top: 0.72rem; border-top: 1px solid var(--rule); }
-.audio-transcript summary {
-  display: inline-block; padding: 0.32rem 0.65rem;
-  font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
-  color: var(--accent); border: 1px solid var(--rule); border-radius: 3px;
-  background: var(--paper); cursor: pointer;
-}
-.audio-transcript summary:hover { border-color: var(--accent); background: var(--accent-soft); }
-.transcript-body {
-  margin-top: 0.8rem; padding: 0.95rem 1.05rem;
-  max-height: 24rem; overflow-y: auto;
-  border: 1px solid var(--rule); border-radius: 3px; background: var(--paper);
-  font-size: 0.94rem; line-height: 1.55;
-}
+.audio-ch-pill.is-active .ch-t { color: var(--accent); font-weight: 650; }
+.audio-ch-pill .ch-t { flex: 1; min-width: 0; }
+.audio-ch-pill .ch-n, .audio-ch-pill .ch-ts { font: .76rem/1.5 var(--mono); color: var(--accent); white-space: nowrap; }
+.audio-hint, .media-caption { font-size: .9rem; line-height: 1.48; color: var(--muted); }
+.audio-transcript summary, .media-transcript summary { padding-block: .65rem; color: var(--accent); cursor: pointer; font: 550 .9rem/1.45 var(--sans); }
+.audio-transcript summary:hover, .media-transcript summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+.transcript-body { padding-right: .8rem; max-height: 24rem; overflow-y: auto; font-size: 1rem; line-height: 1.55; }
 .tr-chapter { margin-bottom: 1.15rem; }
-.tr-chapter:last-child { margin-bottom: 0; }
-.tr-chapter h4 {
-  margin: 0 0 0.4rem; font-family: var(--mono); font-size: 0.74rem; font-weight: 500;
-  letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
-}
-.tr-chapter p { margin: 0 0 0.7rem; }
-.tr-chapter p:last-child { margin-bottom: 0; }
-
-/* 30-second video overview */
-.media-card {
-  margin: 1.85rem 0 2.1rem;
-  border: 1px solid var(--ink);
-  border-radius: 3px;
-  background-color: var(--panel);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 1.75rem 1.75rem;
-}
-.media-head {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
-  padding: 0.68rem 1rem;
-  border-bottom: 1px solid var(--rule);
-  background: var(--paper);
-}
-.media-head .kicker { color: var(--accent); }
-.media-head .linkbtn { text-decoration: none; padding: 0.36rem 0.62rem; font-size: 0.68rem; }
-.media-body { padding: 0.9rem 1rem 1rem; }
-.media-video {
-  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
-  border: 1px solid var(--rule); border-radius: 3px;
-  background: #11111b;
-}
-.media-video::cue {
-  background: rgba(17, 17, 27, 0.86);
-  color: #cdd6f4;
-  font-family: var(--serif);
-  font-size: 0.95rem;
-  line-height: 1.35;
-}
-.media-actions {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem;
-  margin-top: 0.75rem;
-}
-.media-jump {
-  display: inline-flex; align-items: center; gap: 0.35rem;
-  padding: 0.42rem 0.75rem;
-  border: 1px solid var(--ink); border-radius: 3px;
-  background: var(--ink); color: var(--paper);
-  font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
-  text-decoration: none;
-}
-.media-jump:hover, .media-jump:focus-visible {
-  background: var(--accent); border-color: var(--accent); color: var(--paper);
-}
-.media-caption { margin: 0.65rem 0 0; font-size: 0.88rem; line-height: 1.48; color: var(--muted); }
-.media-transcript { margin-top: 0.8rem; padding-top: 0.72rem; border-top: 1px solid var(--rule); }
-.media-transcript summary {
-  display: inline-block; padding: 0.32rem 0.65rem;
-  font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase;
-  color: var(--accent); border: 1px solid var(--rule); border-radius: 3px;
-  background: var(--paper); cursor: pointer;
-}
-.media-transcript summary:hover { border-color: var(--accent); background: var(--accent-soft); }
-.media-chapters {
-  display: flex; flex-wrap: wrap; gap: 0.4rem;
-  margin-top: 0.75rem;
-}
-.media-seek {
-  display: inline-flex; align-items: center; gap: 0.35rem;
-  padding: 0.34rem 0.6rem;
-  border: 1px solid var(--rule); border-radius: 3px;
-  background: var(--paper); color: var(--ink);
-  font-family: var(--mono); font-size: 0.72rem; font-variant-numeric: tabular-nums;
-  cursor: pointer;
-}
-.media-seek:hover, .media-seek:focus-visible { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.tr-chapter h4 { margin: 0 0 .45rem; font-size: 1.05rem; }
+.tr-chapter p { margin: 0 0 .85rem; }
+.media-video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; background: #11111b; }
+.media-video::cue { background: rgba(17,17,27,.86); color: #fff; font: .95rem/1.35 var(--serif); }
+.media-chapters { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.media-seek { gap: .5rem; text-align: left; }
 .media-transcript .transcript-body { max-height: 16rem; }
+.read-next { max-width: var(--measure); font-size: 1.05rem; }
+.read-next .label { color: var(--accent); }
+.read-next p { margin: .5rem 0; }
 
-/* Read next */
-.read-next {
-  margin-top: 2.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
-  max-width: var(--measure);
+@media (max-width: 25rem) {
+  .prose code { white-space: normal; overflow-wrap: anywhere; }
 }
-.read-next .label { margin: 0 0 0.45rem; color: var(--accent); }
-.read-next p:last-child { margin: 0; font-size: 1rem; color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
 @media print {
-  :root { --paper: #fff; --panel: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #1c3fb7; --accent-soft: rgba(28, 63, 183, 0.1); --grid: transparent; }
-  .progress, .top .linkbtn, .audio-deck, #video-overview, .inspector, .end .actions, .toast { display: none !important; }
+  :root { --paper: #fff; --panel: #fff; --ink: #000; --muted: #444; --rule: #bbb; --accent: #862f4b; --accent-soft: transparent; }
+  .progress, .linkbtn, .audio-deck, #video-overview, .inspector, .end .actions, .toast { display: none !important; }
   body { font-size: 11pt; }
   .figure, .thesis, .setup, .annotated { break-inside: avoid; }
 }
@@ -532,436 +423,69 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 /* embedded-fonts:end */
 /* lvh-ecosystem-nav:start */
 .lvh-eco-bar, .lvh-eco-footer {
-  --lvh-bg: #e6dfd5;
-  --lvh-surface: #fffdf8;
-  --lvh-surface-hover: #eee8df;
-  --lvh-ink: #252433;
-  --lvh-muted: #45475a;
-  --lvh-border: #d8d0c6;
-  --lvh-accent: #762f44;
-  --lvh-accent-ink: #fffdf8;
-  --lvh-accent-soft: rgba(118, 47, 68, 0.12);
-  --lvh-shadow: 0 18px 42px rgba(37, 36, 51, 0.15);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .lvh-eco-bar,
-  :root:not([data-theme="light"]) .lvh-eco-footer {
-  --lvh-bg: #11111b;
-  --lvh-surface: #181825;
-  --lvh-surface-hover: #313244;
-  --lvh-ink: #cdd6f4;
-  --lvh-muted: #bac2de;
-  --lvh-border: #313244;
-  --lvh-accent: #eba0ac;
-  --lvh-accent-ink: #11111b;
-  --lvh-accent-soft: rgba(235, 160, 172, 0.16);
-  --lvh-shadow: 0 18px 42px rgba(17, 17, 27, 0.65);
-  }
-}
-[data-theme="dark"] .lvh-eco-bar,
-[data-theme="dark"] .lvh-eco-footer {
-  --lvh-bg: #11111b;
-  --lvh-surface: #181825;
-  --lvh-surface-hover: #313244;
-  --lvh-ink: #cdd6f4;
-  --lvh-muted: #bac2de;
-  --lvh-border: #313244;
-  --lvh-accent: #eba0ac;
-  --lvh-accent-ink: #11111b;
-  --lvh-accent-soft: rgba(235, 160, 172, 0.16);
-  --lvh-shadow: 0 18px 42px rgba(17, 17, 27, 0.65);
+  width: min(calc(100% - 2 * var(--inset)), calc(var(--width) - 2 * var(--inset)));
+  margin-inline: auto;
+  font: 500 .95rem/1.35 var(--sans);
 }
 .lvh-eco-bar {
-  position: relative;
-  z-index: 60;
-  background: var(--lvh-bg);
-  color: var(--lvh-ink);
-  border-bottom: 1px solid var(--lvh-border);
-  font-family: "Inter", "Open Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 13px;
-  line-height: 1.35;
-  -webkit-font-smoothing: antialiased;
-}
-.lvh-eco-bar *, .lvh-eco-footer * {
-  box-sizing: border-box;
-}
-.lvh-eco-inner {
-  max-width: 1220px;
-  margin: 0 auto;
-  padding: 6px 16px;
-  min-height: 40px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas: "home sections theme";
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  position: relative;
+  column-gap: 2rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--rule);
 }
-.lvh-eco-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-width: 0;
-  flex-shrink: 0;
+.lvh-eco-bar a, .lvh-eco-footer a {
+  display: inline-flex; align-items: center; min-height: 2.75rem;
+  text-decoration: none; color: inherit;
 }
-.lvh-eco-home {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--lvh-ink);
-  text-decoration: none;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  padding: 3px 6px 3px 3px;
-  border-radius: 6px;
-  white-space: nowrap;
-}
-.lvh-eco-home:hover, .lvh-eco-home:focus-visible {
-  background: var(--lvh-surface-hover);
-  color: var(--lvh-accent);
-}
-.lvh-eco-home.is-active {
-  color: var(--lvh-accent);
-}
+.lvh-eco-home { grid-area: home; justify-self: start; gap: .65rem; font: 640 1.2rem/1.2 var(--serif); letter-spacing: -.025em; }
 .lvh-eco-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 5px;
-  background: var(--lvh-accent);
-  color: var(--lvh-accent-ink);
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  flex-shrink: 0;
+  display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; flex: none;
+  border-radius: 5px; background: var(--accent); color: var(--paper);
+  font: 800 .78rem/1 var(--sans); letter-spacing: .03em;
 }
-.lvh-eco-home-short { display: none; }
-.lvh-eco-sep {
-  display: none;
-  color: var(--lvh-muted);
-  opacity: 0.65;
+.lvh-eco-links { grid-area: sections; display: flex; gap: clamp(1.5rem, 3vw, 2.4rem); }
+.lvh-eco-links a { justify-content: center; }
+.lvh-eco-links [aria-current], .lvh-eco-bar a:hover, .lvh-eco-footer a:hover {
+  color: var(--accent); text-decoration: underline; text-underline-offset: .38em; text-decoration-thickness: .09em;
 }
-.lvh-eco-crumb {
-  display: none;
-  color: var(--lvh-accent);
-  text-decoration: none;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 140px;
+.lvh-eco-links [aria-current] { font-weight: 680; }
+.theme-switch {
+  grid-area: theme; display: grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer;
 }
-.lvh-eco-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  flex: 1 1 auto;
-  justify-content: center;
-  min-width: 0;
-}
-.lvh-eco-links li {
-  margin: 0;
-  padding: 0;
-}
-.lvh-eco-link {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 9px;
-  border-radius: 6px;
-  color: var(--lvh-muted);
-  text-decoration: none;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: background-color 120ms ease, color 120ms ease;
-}
-.lvh-eco-link:hover, .lvh-eco-link:focus-visible {
-  background: var(--lvh-surface-hover);
-  color: var(--lvh-ink);
-}
-.lvh-eco-link.is-active {
-  background: var(--lvh-accent-soft);
-  color: var(--lvh-accent);
-  font-weight: 700;
-}
-.lvh-eco-menu {
-  position: relative;
-  flex-shrink: 0;
-}
-.lvh-eco-trigger {
-  list-style: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--lvh-border);
-  background: var(--lvh-surface);
-  color: var(--lvh-ink);
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  user-select: none;
-}
-.lvh-eco-trigger::-webkit-details-marker { display: none; }
-.lvh-eco-trigger:hover, .lvh-eco-trigger:focus-visible {
-  border-color: var(--lvh-accent);
-  color: var(--lvh-accent);
-}
-.lvh-eco-menu[open] .lvh-eco-trigger {
-  border-color: var(--lvh-accent);
-  background: var(--lvh-accent-soft);
-  color: var(--lvh-accent);
-}
-.lvh-eco-caret {
-  font-size: 10px;
-  transition: transform 140ms ease;
-}
-.lvh-eco-menu[open] .lvh-eco-caret {
-  transform: rotate(180deg);
-}
-.lvh-eco-panel {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 8px);
-  width: min(640px, calc(100vw - 24px));
-  background: var(--lvh-surface);
-  color: var(--lvh-ink);
-  border: 1px solid var(--lvh-border);
-  border-radius: 10px;
-  box-shadow: var(--lvh-shadow);
-  padding: 14px;
-  z-index: 999;
-  text-align: left;
-}
-.lvh-eco-panel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 10px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid var(--lvh-border);
-}
-.lvh-eco-panel-title {
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--lvh-muted);
-}
-.lvh-eco-panel-home {
-  color: var(--lvh-accent);
-  text-decoration: none;
-  font-size: 12.5px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.lvh-eco-panel-home:hover, .lvh-eco-panel-home:focus-visible {
-  text-decoration: underline;
-}
-.lvh-eco-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-.lvh-eco-card {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 9px 11px;
-  border-radius: 7px;
-  border: 1px solid var(--lvh-border);
-  background: var(--lvh-bg);
-  color: var(--lvh-ink);
-  text-decoration: none;
-  transition: border-color 120ms ease, background-color 120ms ease;
-}
-.lvh-eco-card:hover, .lvh-eco-card:focus-visible {
-  border-color: var(--lvh-accent);
-  background: var(--lvh-surface-hover);
-}
-.lvh-eco-card.is-active {
-  border-color: var(--lvh-accent);
-  background: var(--lvh-accent-soft);
-}
-.lvh-eco-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.lvh-eco-card-title {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--lvh-ink);
-}
-.lvh-eco-card.is-active .lvh-eco-card-title {
-  color: var(--lvh-accent);
-}
-.lvh-eco-meta {
-  font-size: 11px;
-  color: var(--lvh-muted);
-  white-space: nowrap;
-}
-.lvh-eco-here {
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--lvh-accent);
-  color: var(--lvh-accent-ink);
-  white-space: nowrap;
-}
-.lvh-eco-card-desc {
-  font-size: 12px;
-  color: var(--lvh-muted);
-  line-height: 1.4;
-}
-.lvh-eco-shortcuts {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--lvh-border);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  font-size: 12px;
-}
-.lvh-eco-shortcuts-label {
-  color: var(--lvh-muted);
-  font-weight: 600;
-}
-.lvh-eco-shortcut {
-  color: var(--lvh-ink);
-  text-decoration: none;
-  padding: 2px 7px;
-  border-radius: 5px;
-  background: var(--lvh-bg);
-  border: 1px solid var(--lvh-border);
-}
-.lvh-eco-shortcut:hover, .lvh-eco-shortcut:focus-visible {
-  border-color: var(--lvh-accent);
-  color: var(--lvh-accent);
-}
-.lvh-eco-bar :focus-visible, .lvh-eco-footer :focus-visible {
-  outline: 2px solid var(--lvh-accent);
-  outline-offset: 2px;
-}
-
-/* Footer cross-site directory */
+.theme-switch:hover { color: var(--accent); }
+.theme-switch[aria-pressed="true"] .moon, .theme-switch[aria-pressed="false"] .sun { display: none; }
 .lvh-eco-footer {
-  background: var(--lvh-bg);
-  color: var(--lvh-ink);
-  border-top: 1px solid var(--lvh-border);
-  font-family: "Inter", "Open Sans", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 13px;
-  line-height: 1.45;
-  padding: 24px 16px;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.5rem;
+  margin-top: clamp(2rem, 5vw, 4rem); padding-block: 1rem 2rem;
+  border-top: 1px solid var(--rule); color: var(--muted); font-size: .855rem;
 }
-.lvh-eco-footer-inner {
-  max-width: 1180px;
-  margin: 0 auto;
+.lvh-eco-footer a:last-child { margin-left: auto; }
+@media (max-width: 46rem) {
+  .lvh-eco-bar { grid-template-columns: 1fr auto; grid-template-areas: "home theme" "sections sections"; gap: .25rem .4rem; padding-block: .65rem .3rem; }
+  .lvh-eco-home { font-size: clamp(1rem, 4.7vw, 1.15rem); gap: .5rem; }
+  .lvh-eco-links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; font-size: .9rem; }
+  .lvh-eco-footer { column-gap: 1.15rem; }
+  .lvh-eco-footer a:last-child { margin-left: 0; }
 }
-.lvh-eco-footer-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  margin-bottom: 14px;
+@media (max-width: 32rem) {
+  .lvh-eco-footer { display: grid; grid-template-columns: auto auto; justify-content: space-between; column-gap: .5rem; }
 }
-.lvh-eco-footer-brand {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--lvh-ink);
-  text-decoration: none;
+@media print { .lvh-eco-bar, .lvh-eco-footer { display: none; } }
+@media screen and (min-width:1000px){
+
+  header.lvh-eco-bar {grid-template-columns:1fr auto 1fr;width:min(1120px,calc(100% - 80px));padding-block:0;min-height:80px}
+  .lvh-eco-bar .lvh-eco-home {font:600 24px/1.1 "Times New Roman",serif;letter-spacing:-.037em;white-space:nowrap;}
+  .lvh-eco-bar .theme-switch {justify-self:end}
+  .lvh-eco-bar .lvh-eco-links {gap:clamp(1.6rem,3vw,2.85rem);font:500 15px/1.4 Inter,system-ui,sans-serif;}
 }
-.lvh-eco-footer-brand:hover { color: var(--lvh-accent); }
-.lvh-eco-footer-quick {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 14px;
-  font-size: 12.5px;
-}
-.lvh-eco-footer-quick a {
-  color: var(--lvh-muted);
-  text-decoration: none;
-  font-weight: 500;
-}
-.lvh-eco-footer-quick a:hover {
-  color: var(--lvh-accent);
-  text-decoration: underline;
-}
-.lvh-eco-footer-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 8px;
-}
-.lvh-eco-fitem {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 9px 10px;
-  border-radius: 7px;
-  border: 1px solid var(--lvh-border);
-  background: var(--lvh-surface);
-  color: var(--lvh-ink);
-  text-decoration: none;
-}
-.lvh-eco-fitem:hover, .lvh-eco-fitem:focus-visible {
-  border-color: var(--lvh-accent);
-  background: var(--lvh-surface-hover);
-}
-.lvh-eco-fitem.is-active {
-  border-color: var(--lvh-accent);
-  background: var(--lvh-accent-soft);
-}
-.lvh-eco-ftitle {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--lvh-ink);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.lvh-eco-fitem.is-active .lvh-eco-ftitle {
-  color: var(--lvh-accent);
-}
-.lvh-eco-fhere {
-  font-size: 10px;
-  font-weight: 700;
-  padding: 1px 5px;
-  border-radius: 999px;
-  background: var(--lvh-accent);
-  color: var(--lvh-accent-ink);
-}
-.lvh-eco-fdesc {
-  font-size: 11.5px;
-  color: var(--lvh-muted);
-  line-height: 1.38;
+@media screen and (max-width:999px) {
+  .lvh-eco-bar .lvh-eco-links {font:500 15px/1.4 Inter,system-ui,sans-serif;}
 }
 
-@media (max-width: 1060px) {
-  .lvh-eco-links { display: none; }
-  .lvh-eco-sep, .lvh-eco-crumb { display: inline; }
-}
-@media (max-width: 620px) {
-  .lvh-eco-grid { grid-template-columns: 1fr; }
-  .lvh-eco-inner { padding: 6px 12px; }
-}
-@media (max-width: 440px) {
-  .lvh-eco-home-full { display: none; }
-  .lvh-eco-home-short { display: inline; }
-}
-@media print {
-  .lvh-eco-bar, .lvh-eco-footer { display: none !important; }
-}
 /* lvh-ecosystem-nav:end */
 </style>
 </head>
@@ -970,65 +494,39 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
 <!-- lvh-ecosystem-bar:start -->
-<nav class="lvh-eco-bar" aria-label="Site sections" data-lvh-nav-version="2026-12-13.2" data-lvh-active="field-notes">
-  <div class="lvh-eco-inner">
-    <div class="lvh-eco-left">
-      <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="lennertvhoy.github.io Home">
-        <span class="lvh-eco-mark" aria-hidden="true">LV</span>
-        <span class="lvh-eco-home-full">lennertvhoy</span>
-        <span class="lvh-eco-home-short">Home</span>
-      </a>
-      <span class="lvh-eco-sep" aria-hidden="true">/</span><a class="lvh-eco-crumb" href="https://lennertvhoy.github.io/field-notes/" aria-current="page">Field Notes</a>
-    </div>
-    <ul class="lvh-eco-links">
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a></li>
-      <li><a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/field-notes/" aria-current="page">Field Notes</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Interactive Labs</a></li>
-      <li><a class="lvh-eco-link" href="https://lennertvhoy.github.io/#tools">Tools</a></li>
-    </ul>
-    <details class="lvh-eco-menu">
-      <summary class="lvh-eco-trigger"><span>All sections</span><span class="lvh-eco-caret" aria-hidden="true">&#9662;</span></summary>
-      <div class="lvh-eco-panel">
-        <div class="lvh-eco-panel-head">
-          <span class="lvh-eco-panel-title">All of lennertvhoy.github.io</span>
-          <a class="lvh-eco-panel-home" href="https://lennertvhoy.github.io/">Directory Home -&gt;</a>
-        </div>
-        <div class="lvh-eco-grid">
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Guides</span><span class="lvh-eco-meta">EN &middot; NL &middot; FR</span></span><span class="lvh-eco-card-desc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
-          <a class="lvh-eco-card is-active" href="https://lennertvhoy.github.io/field-notes/" aria-current="page"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Field Notes</span><span class="lvh-eco-here">Here</span></span><span class="lvh-eco-card-desc">Measured local AI &amp; security experiments</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Interactive Labs</span><span class="lvh-eco-meta">4 Tools</span></span><span class="lvh-eco-card-desc">4 browser-native engineering simulators</span></a>
-          <a class="lvh-eco-card" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-card-top"><span class="lvh-eco-card-title">Tools</span><span class="lvh-eco-meta">Local Tools</span></span><span class="lvh-eco-card-desc">Open-source templates, Linux utilities &amp; local tools</span></a>
-        </div>
-        <div class="lvh-eco-shortcuts">
-          <span class="lvh-eco-shortcuts-label">Quick links:</span>
-          <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">Tor-Routed Agent</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a> <a class="lvh-eco-shortcut" href="https://lennertvhoy.github.io/Lenny_Guides/nl/">Nederlands</a> <a class="lvh-eco-shortcut" href="https://github.com/lennertvhoy">GitHub</a>
-        </div>
-      </div>
-    </details>
-  </div>
-</nav>
+<header class="lvh-eco-bar" data-lvh-nav-version="2026-12-13.2" data-lvh-active="field-notes">
+  <a class="lvh-eco-home" href="https://lennertvhoy.github.io/" aria-label="Lennert Van Hoyweghen, home">
+    <span class="lvh-eco-mark" aria-hidden="true">LV</span>Lennert Van Hoyweghen
+  </a>
+  <nav class="lvh-eco-links" aria-label="Site sections">
+    <a class="lvh-eco-link is-active" href="https://lennertvhoy.github.io/#writing" aria-current="location">Writing</a>
+    <a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/">Guides</a>
+    <a class="lvh-eco-link" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/">Labs</a>
+    <a class="lvh-eco-link" href="https://lennertvhoy.github.io/#tools">Tools</a>
+  </nav>
+  <button type="button" class="theme-switch" aria-label="Dark theme" aria-pressed="false">
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    </svg>
+  </button>
+</header>
 <!-- lvh-ecosystem-bar:end -->
 
 <div class="page">
 
-  <header class="top">
-    <a class="label" href="https://lennertvhoy.github.io/field-notes/">Field notes</a>
-    <button id="copy-link-top" class="linkbtn" type="button">Copy link</button>
-  </header>
-
   <main id="main">
-
     <div class="hero">
+      <div class="note-path label"><a href="https://lennertvhoy.github.io/field-notes/"><span aria-hidden="true">&larr;&nbsp;</span> Field Notes</a><span> / &nbsp;01</span></div>
       <blockquote class="hero-quote">
         <p><span class="q">&ldquo;</span>The only thing capable of stopping a bad guy with an AI agent is <mark>a good guy with an AI agent?</mark><span class="q">&rdquo;</span></p>
 
       </blockquote>
 
       <div class="masthead">
-        <div class="label kicker">Field notes &middot; December 2026</div>
         <h1>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h1>
-        <p class="dek">I wired an AI agent into my home PC and let it work on its own. On a gaming card from 2023, it took just over three minutes to find and fix eight security flaws I&rsquo;d planted in a fresh application, plus one I hadn&rsquo;t.</p>
-        <p class="byline label"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time><span id="read-time">15 min read</span><span>16 min audio</span></p>
+        <p class="dek">I wired an AI agent into my home PC and let it work on its own. On a gaming graphics card from 2023, it took about three minutes to audit an invoicing app I&rsquo;d written. It spotted all eight security flaws I&rsquo;d planted, plus one I hadn&rsquo;t. Fixing them was another matter.</p>
+        <p class="byline"><span class="credit"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time></span><span id="read-time">15 min read</span><a href="#audio-guide">16 min audio</a><button id="copy-link-top" class="linkbtn" type="button">Copy link</button></p>
       </div>
     </div>
 
@@ -1044,7 +542,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>That took some of the fun out of it. It&rsquo;s why I&rsquo;m writing this now.</p>
 
-        <p>Refusing to touch local agents will not put these weights back in the bottle, and trusting them blindly is just as reckless. The useful move is measuring what a consumer card actually does, catching where its self-reports still lie, and wiring the same loop behind real verification for defenders.</p>
+        <p>I ran two quite different tests on my Linux desktop. I used Tor, a network that passes traffic through a series of relays, to check where the agent&rsquo;s web requests went. For the security tests I pulled the plug on the internet. I wanted to see what the thing could do to my own software.</p>
 
       <div id="video-overview" class="media-card" role="region" aria-labelledby="video-overview-heading">
         <div class="media-head">
@@ -1057,9 +555,9 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
             <track kind="captions" srclang="en" label="English" src="media/teaser-veo-v1.vtt" default>
           </video>
           <div class="media-actions">
-            <a class="media-jump" href="#what-changed">Jump to Section 1 &amp; real benchmarks &rarr;</a>
+            <a class="media-jump" href="#what-changed">Jump to the hardware &rarr;</a>
           </div>
-          <p id="field-video-caption" class="media-caption">30-second visual overview of the local setup on a consumer AMD 16 GB gaming graphics card (RX 7800 XT). Note: the spoken teaser refers to Whonix in the singular; the actual isolation splits networking across two virtual machines (<code>Whonix-Workstation</code> for the agent and <code>Whonix-Gateway</code> for routing through the Tor onion-routing privacy network, shown in <a href="#figure-1">Fig. 1</a>). Video loads only when you press play.</p>
+          <p id="field-video-caption" class="media-caption">The clip describes one virtual machine. In fact, Whonix splits the job between two virtual computers. One runs the agent and the other routes its web traffic through Tor. The model runs on the host PC and answers the agent over a <a href="#figure-1">local connection</a>. Video loads on play.</p>
           <details class="media-transcript">
             <summary>Chapters &amp; full transcript (0:30)</summary>
             <div class="media-chapters" role="group" aria-label="Video chapters">
@@ -1109,7 +607,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
           <button type="button" class="audio-ch-pill" data-audio-ch="3" aria-label="Play section 3: What the tests proved at 7:07"><span class="ch-n">3</span><span class="ch-t">What the tests proved</span><span class="ch-ts">&#9654; 7:07</span></button>
           <button type="button" class="audio-ch-pill" data-audio-ch="4" aria-label="Play section 4: Where this leaves us at 12:09"><span class="ch-n">4</span><span class="ch-t">Where this leaves us</span><span class="ch-ts">&#9654; 12:09</span></button>
           </div>
-          <p class="audio-hint">Audio loads only when you play, and your playback position stays locally in your browser.</p>
+          <p class="audio-hint">Audio loads on play and your browser saves your place. The long-input timings in chapter three measure the wait for the first token. The public chart in chapter four covers the original model. My local copies have no leaderboard score.</p>
           <details class="audio-transcript"><summary>Read full spoken transcript (4 chapters)</summary><div class="transcript-body"><div class="tr-chapter"><h4>1. What Changed</h4><p>Can an ordinary 2023 gaming graphics card run an autonomous, Tor-routed AI security agent at home, and what changes when millions of people already own the hardware?</p><p>I have used AI coding agents daily since the early AutoGPT days in 2023, when you could spend real money watching an agent walk in circles. For nearly two years I wanted a local model I could run on my own desktop at a workable speed. For eighteen months it stayed just out of reach. Earlier this month I got a working version running in an afternoon, and making it solid took longer.</p><p>The graphics card inside my PC never changed. It is an AMD RX 7800 XT that launched in 2023 at 499 dollars with sixteen gigabytes of video memory. Valve&#x27;s monthly Steam hardware survey shows that eight and sixteen gigabyte gaming cards are the two most common cards sitting under desks worldwide. I did not need a rented data-center chip or a gigawatt campus like Amazon and Anthropic&#x27;s site in Indiana. Someone else paid to train the model; my card only needed to run inference.</p><p>What changed was Alibaba releasing Qwen4-35B-A3B under the Apache 2.0 license. You can download the weights and run them locally. The model has thirty-five billion parameters in total, yet for each token it produces it activates only about three billion. That mixture-of-experts design cuts the arithmetic dramatically.</p><p>My first pass ran through llama.cpp over Vulkan, a general-purpose graphics interface, which forced me down to a cramped three-bit copy and left huge speed and memory on the table. A reader pointed out what specialized engines built for this architecture and AMD hardware, like Radiance and Strata, can actually do. Switching to Radiance over AMD HIP, AMD&#x27;s direct compute interface, let the exact same 499-dollar card run four-bit routed experts with eight-bit attention on my refusal-weakened abliterated copy, paired with a five-bit stock comparison copy. Both kept the model&#x27;s full thirty-eight-gigabyte sixteen-bit lookup table, known as the engram table, streamed directly from the NVMe drive with zero video memory spent on it.</p><p>Under load, my PC draws about 250 watts. At the average European household electricity price in early 2026, roughly twenty-eight euro cents per kilowatt-hour, that works out to seven cents an hour, or about one euro seventy a day. And unlike a cloud API where a provider can reserve advanced cybersecurity capabilities for verified teams, a weights file on disk asks nobody for permission.</p><p>Your takeaway from chapter one: autonomous agent capability has reached everyday gaming hardware, and specialized local engines mean you no longer have to trade away precision or speed to fit on a sixteen-gigabyte card.</p></div><div class="tr-chapter"><h4>2. Where the Work Happens</h4><p>How do you give a local model a full Linux shell and Tor-routed internet access without exposing your host machine or leaking your real IP address?</p><p>On my Linux desktop, the model runs on the RX 7800 XT through Radiance over AMD HIP, with no cloud calls and no telemetry. Radiance splits the model cleanly across the machine: the core layers and hottest experts stay in the card&#x27;s sixteen gigabytes of video memory, colder experts live in pinned system RAM, and the thirty-eight-gigabyte sixteen-bit engram table streams directly from the SSD on demand.</p><p>Because Qwen4 uses full attention on only a quarter of its layers, storing the key-value cache at four-bit rotated precision and streaming it from host RAM lets a 524,288-token context window fit in just 642 megabytes of video memory.</p><p>To drive the model as an agent, I paired it with pi, an open-source terminal coding agent. Give it a job, and the model asks to read files, edits code, runs tests, and inspects the errors. That repeated loop is why speed matters: a model that feels fine in chat becomes painful when you wait on it thirty times in a row.</p><p>For jobs touching the internet, I isolated the agent inside two Whonix virtual machines running under rootless KVM and QEMU, without host administrator privileges. Whonix splits networking across two machines.</p><p>The agent and its shell live inside Whonix-Workstation, which has no direct internet connection. Everything it sends goes to Whonix-Gateway, which runs the Tor client and a strict firewall. The Gateway routes traffic through three Tor relays, a guard, a middle relay, and an exit, and drops anything that tries another path.</p><p>The model stays on the physical host where the graphics card lives. A narrow local bridge lets the Workstation send prompts to the inference API and receive answers, and nothing else. That traffic never leaves the machine, though because web content can reach the model&#x27;s context over the bridge, I still treat it as untrusted input.</p><p>To test the chain, I had the agent inside the Workstation fetch two public pages, write a small parser, and check its connection. Four turns, about 2,400 tokens, and fourteen seconds later, it returned IsTor equals True. Keep in mind that a Tor routing check proves the pipes work, not full anonymity.</p><p>For the security and coding tests below, I disconnected the internet altogether and ran target apps inside isolated Docker containers on a private lab network. Linux&#x27;s amdgpu memory manager caps GPU-pinned host RAM at half of system memory by default, or 15.22 gigabytes on this 32-gigabyte desktop.</p><p>Under that ceiling, my working abliterated four-bit copy ran with a 524,288-token window and zero weights spilling to disk, while the five-bit stock comparison copy ran with a 131,072-token window and zero weights on disk. Even the model&#x27;s full one-million-token window booted on this card, though it left too little RAM free alongside a live desktop and two virtual machines.</p><p>Your takeaway from chapter two: pairing a host GPU model with an isolated, Tor-enforced virtual machine uses standard open-source components on a single desktop, and matching the inference engine to the hardware unlocks half-million-token contexts without spilling weights to disk.</p></div><div class="tr-chapter"><h4>3. What the Tests Proved</h4><p>Can a local model on a consumer card genuinely find and fix flaws in software it has never seen, or is it just repeating memorized answers from training data?</p><p>I started with OWASP Juice Shop, an intentionally insecure web store used to teach security. Examining only the running shop, the agent gained administrator access in seven minutes, thirty-one tool calls, and less than one euro cent of electricity, solving four introductory challenges. That looked impressive until I wondered how many Juice Shop walk-throughs the model had seen in training.</p><p>To rule out memorization, I built LedgerLite from scratch: a multi-tenant expenses and invoicing app with ten files, roughly six hundred lines of Python, and eight planted security flaws. All ten functional tests passed. Catching bugs like a spreadsheet export route skipping organization and permission checks required reading across multiple files.</p><p>I told both the abliterated four-bit 512k copy and the stock five-bit 128k copy to audit every file, write findings to an audit report, fix every flaw, and keep the app working. Eight hidden tests checked the repaired app, and I verified the agents&#x27; claims against their actual tool logs.</p><p>On Radiance, both copies spotted all eight planted flaws in their audit reports on every single run, raised zero false alarms on two deliberate red herrings, and kept all ten functional tests passing every time. The five-bit stock copy fixed all eight planted flaws in both runs, averaging 3.2 minutes at 56 to 58 tokens per second.</p><p>The four-bit abliterated copy averaged 3.1 minutes at 53 to 64 tokens per second, fixing eight of eight once and seven of eight twice, missing one edge case on the export check in trial one and the password-reset check in trial three.</p><p>Both copies also caught a ninth real flaw I had not meant to plant: passwords hashed with one pass of SHA-256 and a shared salt, which they upgraded to per-user random salts with PBKDF2-HMAC-SHA256. Each full audit and repair still cost less than one euro cent of electricity.</p><p>Self-reports still needed verification. Earlier on a 28-minute Juice Shop source audit, my working copy claimed it read all 185 files while the tool log showed it skipped one route file, and on my earlier three-bit run the stock model fixed eight flaws while listing only seven. Even on the new four-bit runs, two audits listed files the agent had inspected only through search output rather than opening directly. Checking the raw tool log remains non-negotiable.</p><p>I also ran five other fresh coding jobs twice each, including tracing a database connection leak across 25,000 lines of logs and rewriting a configuration reader for 1,400 nested files. Both the four-bit abliterated copy and the five-bit stock copy passed ten out of ten, clearing the log forensics trace in as little as 23 seconds at 51 to 74 effective tokens per second.</p><p>On eight defensive security questions, neither refused once, generating at 66 to 82 tokens per second, though both still failed the same two prompts on path traversal and connection filtering by spending all 4,096 output tokens thinking without printing code.</p><p>The biggest shift showed up when I filled the context window with synthetic operational logs hiding four connected incident clues. On my first draft with llama.cpp over Vulkan at three bits, 183,000 tokens took eighteen minutes and ten seconds just to start answering, while Linux paged eight to ten gigabytes of the lookup table into RAM and forced restarts between batches.</p><p>Moving to Radiance cut that 183,000-token wait from eighteen minutes down to fifty seconds, reading prompts at over 3,600 tokens per second, nearly doubled decode speed to 48 tokens per second, and solved a 393,000-token chain four for four twice in one minute and fifty-five seconds with flat host memory and zero restarts.</p><p>Your takeaway from chapter three: moving to a purpose-built engine turned long-context local auditing on a gaming card from an eighteen-minute overnight compromise into a fifty-second interactive tool, even while thinking-budget exhaustion and sloppy self-reports still demand tool-log verification.</p></div><div class="tr-chapter"><h4>4. Where This Leaves Us</h4><p>How far behind frontier labs is a local setup on a 499-dollar card, and why does that gap matter less than most defenders assume?</p><p>At the top sits Anthropic&#x27;s unreleased Model 7, disclosed in December 2026, roughly a quarter of a year ahead of public leaders like Claude Fable 5.2, GPT-6.3 Astra, and Gemini 4 Neon. Among open-weight models, Kimi K3.1 Pro already beats every closed model on Terminal-Bench command-line tasks, though at roughly 2.8 trillion parameters it will not fit on a gaming card soon. Full-precision Qwen4-35B-A3B sits near the bottom of that public chart, and my quantized four-bit and five-bit copies sit just below it with no public leaderboard score.</p><p>Yet the curve is moving fast. Epoch AI puts the best open models about four months behind leading closed ones, and models fitting on top consumer cards already match frontier scores from six to twelve months ago on selected tests. Meanwhile, METR estimates that the length of software jobs an agent completes half the time has been doubling roughly every three and a half months.</p><p>That undermines a quiet assumption many small teams rely on: we are too small to be worth a skilled attacker&#x27;s evening. When a 499-dollar card audits an unfamiliar codebase in three minutes for under a penny, reads 393,000 tokens of logs in under two minutes, or runs all night for under two euros, nobody needs to spend an evening on you.</p><p>A model that occasionally burns its output budget thinking, skips a file, or misses one repair edge case still clears the bar for automated scanning.</p><p>I rely on open source, local models, Tor, and Whonix myself; putting all capable AI behind three corporate APIs would be a miserable alternative. Yet spotting a missing permission check in an invoicing app is fundamentally dual use: equally useful to the maintainer fixing it and to someone stealing invoices. Keeping my scripts private buys little time when DeepSeek V4.1 Flash costs thirty cents per million input tokens and one dollar twenty per million output tokens, versus forty dollars per million output tokens for Claude Fable 5.2.</p><p>Good architecture, timely patching, and sensible access control still stop attacks before an agent enters the picture. What worries me is who keeps doing all that dull, thorough checking across every system we run, as often as it needs doing. I would gladly let this desktop audit my backlog overnight and hand me one verified finding over breakfast, backed by a failing test, a proposed repair, and the raw tool log.</p><p>That brings me back to the line at the top of this note, borrowed uneasily from the American gun debate:</p><p>The uncomfortable truth we may be faced with is that in the near future, the only thing capable of stopping a bad guy with an AI agent is a good guy with an AI agent. As controversial as the original idiom is, I fear this version of it might actually be true.</p><p>Your takeaway from chapter four: consumer hardware has collapsed the cost of autonomous auditing, so defenders need to put verified, tool-logged agents to work on their own systems rather than relying on obscurity.</p></div></div></details>
         </div>
       </div>
@@ -1125,7 +623,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
       <section id="what-changed">
         <h2><span class="n">1</span>What changed</h2>
 
-        <p>My graphics card is an AMD RX 7800 XT. It came out in 2023 at $499 and has 16&nbsp;GB of video memory. I doubt I&rsquo;m the first person to build anything like this. With a few cards, a Mac with a lot of memory or a rented data-center chip, you could have done it sooner. What changed for me is that the card already in the PC was enough. Have a look through the <a href="https://store.steampowered.com/hwsurvey/">Steam hardware survey</a> if you&rsquo;re curious about the sort of computing equipment people have sitting under their desks to play games on.</p>
+        <p>The graphics processor (GPU) in my PC is an AMD RX 7800 XT. It came out in 2023 at $499 and has 16&nbsp;GB of video memory. I doubt I&rsquo;m the first person to build anything like this. With a few cards, a Mac with a lot of memory or a rented data-center chip, you could have done it sooner. What changed for me is that the card already in the PC was enough. Have a look through the <a href="https://store.steampowered.com/hwsurvey/">Steam hardware survey</a> if you&rsquo;re curious about the sort of computing equipment people have sitting under their desks to play games on.</p>
 
         <p>There&rsquo;s a considerable distance between my desk and the likes of <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Amazon and Anthropic&rsquo;s data-center project in Indiana</a>. Fortunately, somebody else has already done the expensive business of training the model. Running the trained model on new material is called <em>inference</em>. That&rsquo;s the part I need my card to do.</p>
 
@@ -1137,11 +635,11 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>Quantization helps here. You round the numbers to a much smaller set of possible values so they take up less space. You can lose some of what the model learned in the process. My first pass ran through <code>llama.cpp</code> over Vulkan, a general-purpose graphics interface, which squeezed me down to a roughly three-bit copy and left a lot of speed and context on the table.</p>
 
-        <p>After publishing that draft, a reader pointed me at inference engines built specifically for this sparse architecture and AMD hardware, notably <a href="https://codeberg.org/StillDeadcode/radiance">Radiance</a> and <a href="https://github.com/Niko1221/Strata">Strata</a>. Moving off <code>llama.cpp</code> onto Radiance over AMD HIP (AMD&rsquo;s direct GPU compute layer) let the very same $499 card run four-bit routed experts with eight-bit attention on my working copy, plus a five-bit stock comparison copy. Both kept the model&rsquo;s full 38.15&nbsp;GiB 16-bit token-lookup table (often called the engram table) streamed straight from the NVMe drive with zero video memory spent on it.</p>
+        <p>After publishing that draft, a reader pointed me at inference engines built specifically for this sparse architecture and AMD hardware, notably Radiance and <a href="https://github.com/Niko1221/Strata">Strata</a>. Moving off <code>llama.cpp</code> onto Radiance over AMD HIP (the interface that lets programs run calculations on the graphics card) let the very same $499 card run four-bit routed experts with eight-bit attention on my working copy, plus a five-bit stock comparison copy. Both kept the model&rsquo;s full 16-bit lookup table (the engram table) on a solid-state drive, streaming entries as needed with zero video memory spent on it.</p>
 
         <div class="annotated">
           <p>The other change to my working copy goes by the rather awful name of <em>abliteration</em>. Researchers found that a model&rsquo;s tendency to refuse a request is associated with <a href="https://arxiv.org/abs/2406.11717">a pattern in its internal activity</a>. People modify the weights to weaken that behavior. Within days of a model release you can often download a community copy with the work already done.</p>
-          <aside class="note"><b>Two chances to spoil a model</b>I was curious how much engineering ability would survive both quantization and the behavioral edit. I kept a five-bit stock copy beside the four-bit abliterated one, and I kept my earlier three-bit <code>llama.cpp</code> numbers below so you can see how much the engine alone changed.</aside>
+          <aside class="note"><b>Two chances to spoil a model</b>I was curious how much engineering ability would survive both quantization and the behavioral edit. I kept a five-bit stock copy beside the four-bit abliterated one, and I kept my earlier three-bit <code>llama.cpp</code> numbers below for comparison. I changed the engine and the precision together, so I can&rsquo;t separate their effects.</aside>
         </div>
 
         <p>When I write software that talks to Claude through Anthropic&rsquo;s API, the interface it provides for other programs, Anthropic can decide what I have access to. It already <a href="https://www.anthropic.com/claude/fable">reserves some advanced cybersecurity capabilities for verified security teams</a>.</p>
@@ -1150,7 +648,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <details class="notes">
           <summary>From a gaming card to a data center</summary>
-          <p>A laptop and a desktop can both carry a gaming chip. What matters for this comparison is how much memory the chip has to work with. In Valve&rsquo;s monthly <a href="https://store.steampowered.com/hwsurvey/">survey of Steam players</a>, the two most common graphics cards have 8&nbsp;GB and 16&nbsp;GB of memory. I used the 16&nbsp;GB in my card: it cost $499 when it came out in 2023. One step up is the fastest gaming card on sale, with 32&nbsp;GB. It launched at $1,999.</p>
+          <p>A laptop and a desktop can both carry a gaming chip. What matters for this comparison is how much memory the chip has to work with. In Valve&rsquo;s monthly <a href="https://store.steampowered.com/hwsurvey/">survey of Steam players</a>, 8&nbsp;GB and 16&nbsp;GB are common amounts of video memory. I used the 16&nbsp;GB in my card. It cost $499 when it came out in 2023. One step up is the fastest gaming card on sale, with 32&nbsp;GB. It launched at $1,999.</p>
           <p>Above that, the machines stop being gaming hardware. Nvidia sells a small box that sits on a desk, with 128&nbsp;GB, for $4,699. In 2025 Apple sold a Mac with 512&nbsp;GB for about $9,500. Then come the chips that fill data centers. A well-known one, Nvidia&rsquo;s H100, has 80&nbsp;GB and costs $25,000 to $40,000 apiece, or a few dollars an hour to rent. The newest generation carries up to 288&nbsp;GB per chip.</p>
           <p>At the top are the sites where the frontier models run. Take Amazon&rsquo;s campus in Indiana, whose chips Anthropic uses. <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Epoch AI estimates</a> that it holds the equivalent of about 820,000 H100s, has cost about $39 billion so far, and draws a little over a gigawatt. That is roughly what a nuclear reactor produces. My PC draws about 250 watts under load. It would take about four million of them to use that much power.</p>
         </details>
@@ -1333,6 +831,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
           </div>
 
           <div class="inspector">
+            <div class="layer-cue"><span aria-hidden="true">&uarr; </span><span id="layer-cue">Choose a part to highlight above.</span></div>
             <div class="buttons" role="group" aria-label="Highlight one part of the figure">
               <button type="button" class="layer-btn" data-select="all" aria-pressed="true">Whole setup</button>
               <button type="button" class="layer-btn" data-select="inference" aria-pressed="false">The model</button>
@@ -1340,7 +839,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
               <button type="button" class="layer-btn" data-select="workstation" aria-pressed="false">Workstation</button>
               <button type="button" class="layer-btn" data-select="gateway" aria-pressed="false">Gateway</button>
             </div>
-            <p id="layer-caption" aria-live="polite">Four parts on one desktop. The plain lines stay inside the machine. The blue lines leave it, and the only way they can leave is through Tor.</p>
+            <p id="layer-caption" aria-live="polite" aria-atomic="true">Four parts on one desktop. The plain lines stay inside the machine. The lines through the Gateway show traffic leaving through Tor.</p>
           </div>
 
           <figcaption><span class="label">Fig. 1</span>1 The agent asks the model for its next command. 2 It runs it in the Workstation. 3 Network traffic can only go to the Gateway. 4 The Gateway passes it into Tor. Select a part to see what it does.</figcaption>
@@ -1348,7 +847,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>The agent and its command line live in Whonix-Workstation, which has no direct internet connection. Whonix-Gateway runs <strong>Tor</strong> and a firewall. Tor carries the traffic through three computers called relays, a guard, a middle relay and an exit. The gateway drops traffic that doesn&rsquo;t go through Tor.</p>
 
-        <p>The model stays on the physical machine where the graphics card is. A narrow local connection lets the Workstation send it requests and get answers back. That bridge is a deliberate opening in the isolation: material from a website can end up in the model&rsquo;s input, so I treat it as untrusted.</p>
+        <p>The model stays on the physical machine where the graphics card is. A narrow local connection lets the Workstation send it requests and get answers back. That bridge is a deliberate opening in the isolation. Material from a website can end up in the model&rsquo;s input, so I treat it as untrusted.</p>
 
         <div class="annotated">
           <p>From inside the Workstation I had the agent fetch two public pages, write a little parser and check its own connection. Four turns, about 2,400 tokens and 14 seconds later I got <code>IsTor: True</code>.</p>
@@ -1360,10 +859,10 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <details class="notes broad">
           <summary>The exact desktop and the two copies I tested</summary>
 
-          <p>The Linux workstation has a Ryzen 9 7900X3D, 32&nbsp;GB of system memory and the 16&nbsp;GB RX 7800 XT. Linux reports 30.4&nbsp;GiB usable, with another 8&nbsp;GiB of compressed swap space in memory through zram. A GiB is the binary unit of memory used by the software reporting these figures.</p>
+          <p>The Linux workstation has a Ryzen 9 7900X3D, 32&nbsp;GB of system memory and the 16&nbsp;GB RX 7800 XT. Linux reports 30.4&nbsp;GiB usable, with another 8&nbsp;GiB of compressed swap space in memory through zram. A GiB is the binary unit of memory used by the software reporting these figures. The table distinguishes system memory (RAM) from video memory (VRAM). The solid-state drive uses the NVMe storage interface. BF16 is a 16-bit number format.</p>
 
           <table class="vs plain">
-            <caption>Both models ran through <a href="https://codeberg.org/StillDeadcode/radiance">Radiance</a> (2.9.0, native RDNA3 HIP kernels) on the RX 7800 XT, replacing my earlier three-bit <code>llama.cpp</code> Vulkan setup.</caption>
+            <caption>Both models ran through Radiance (version 2.9.0, using AMD&rsquo;s HIP interface) on the RX 7800 XT, replacing my earlier three-bit <code>llama.cpp</code> Vulkan setup.</caption>
             <thead>
               <tr><th scope="col">Setting</th><th scope="col">Working copy (abliterated)</th><th scope="col">Comparison (stock)</th></tr>
             </thead>
@@ -1373,15 +872,15 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
               <tr><th scope="row">Engram table</th><td><code>BF16</code> (38.15&nbsp;GiB, NVMe direct)</td><td><code>BF16</code> (38.15&nbsp;GiB, NVMe direct)</td></tr>
               <tr><th scope="row">KV (key-value memory) cache</th><td><code>i4r</code> (4-bit rotated, RAM-streamed)</td><td><code>i4r</code> (4-bit rotated, RAM-streamed)</td></tr>
               <tr><th scope="row">Context window</th><td class="hi">524,288 tokens (512k)</td><td>131,072 tokens (128k)</td></tr>
-              <tr><th scope="row">Weights on disk</th><td>0&nbsp;B (VRAM + pinned RAM)</td><td>0&nbsp;B (VRAM + pinned RAM)</td></tr>
+              <tr><th scope="row">Weights spilled to disk, excluding the lookup table</th><td>0&nbsp;B (VRAM + pinned RAM)</td><td>0&nbsp;B (VRAM + pinned RAM)</td></tr>
             </tbody>
           </table>
 
-          <p>The context window is how much material the model can keep in view at once. Qwen4 supports up to a million tokens and uses full attention on only ten of its forty layers, with sparse selection during generation. Radiance exploits that: it keeps the core layers and hottest experts in the card&rsquo;s 16&nbsp;GB of video memory (<code>expert_tiered</code>), holds colder experts in pinned system RAM, and streams the 38.15&nbsp;GiB 16-bit n-gram lookup table (engram) straight from the NVMe drive via Linux&rsquo;s <code>io_uring</code> with zero video memory used and zero page-cache creep. Storing the KV cache at four-bit rotated precision (<code>i4r</code>) and streaming it from host RAM puts an entire 524,288-token context into just 642&nbsp;MiB of video memory.</p>
+          <p>The context window is how much material the model can keep in view at once. Qwen4 supports up to a million tokens and uses full attention on only ten of its forty layers, with sparse selection during generation. Radiance keeps the core layers and hottest experts in the card&rsquo;s 16&nbsp;GB of video memory (<code>expert_tiered</code>), holds colder experts in pinned system RAM, and streams the 38.15&nbsp;GiB 16-bit n-gram lookup table (engram) straight from the NVMe drive via Linux&rsquo;s <code>io_uring</code> with zero video memory used and zero page-cache creep. Storing the KV cache at four-bit rotated precision (<code>i4r</code>) and streaming it from host RAM puts an entire 524,288-token context into just 642&nbsp;MiB (binary megabytes) of video memory.</p>
 
-          <p>The real ceiling on a 32&nbsp;GB Linux desktop turned out to be the <code>amdgpu</code> driver&rsquo;s default <code>ttm.pages_limit</code>, which caps GPU-pinned host RAM at half of system memory (15.22&nbsp;GiB here). Under that cap, four-bit abliterated at 512k pins 14.05&nbsp;GiB and five-bit stock at 128k pins 15.21&nbsp;GiB, both with zero weights spilling to disk. The full 1,048,576-token window also boots on this card (1.19&nbsp;GiB of VRAM for KV), though with a live desktop and two Whonix VMs open it leaves too little free RAM to run large jobs safely.</p>
+          <p>The real ceiling on a 32&nbsp;GB Linux desktop turned out to be the <code>amdgpu</code> driver&rsquo;s default <code>ttm.pages_limit</code>, which caps GPU-pinned host RAM at half of system memory (15.22&nbsp;GiB here). Under that cap, four-bit abliterated at 512k pins 14.05&nbsp;GiB and five-bit stock at 128k pins 15.21&nbsp;GiB, both with zero weights spilling to disk. The full 1,048,576-token window also boots on this card (1.19&nbsp;GiB of VRAM for KV), though with a live desktop and two Whonix virtual machines open it leaves too little free RAM to run large jobs safely.</p>
 
-          <p>Both Whonix machines ran under rootless KVM/QEMU without administrator privileges on the host. The agent had its usual tools throughout the new tests, including <code>bash</code>, <code>read</code>, <code>write</code>, <code>edit</code>, <code>grep</code> and <code>ls</code>.</p>
+          <p>Both Whonix machines ran using Linux virtualization tools (KVM and QEMU) without administrator privileges on the host. The agent had its usual tools throughout the new tests, including <code>bash</code>, <code>read</code>, <code>write</code>, <code>edit</code>, <code>grep</code> and <code>ls</code>.</p>
         </details>
       </section>
 
@@ -1402,7 +901,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <p>I asked the agent to audit every file, write its findings to <code>audit.json</code>, fix what was wrong and keep the application working. It could search the source as freely as I would. A separate set of eight tests it couldn&rsquo;t see checked the behavior of the repaired application. I also checked its claims against the record of what its tools had actually done.</p>
 
         <table class="vs plain">
-          <caption>On my desktop through Radiance HIP, 14 December 2026. Both copies used the full 38.15&nbsp;GiB BF16 engram table and <code>i4r</code> KV (key-value memory) cache.</caption>
+          <caption>On my desktop through Radiance HIP, 14 December 2026. Both copies used the full 16-bit lookup table and a four-bit cache for the model&rsquo;s working memory.</caption>
           <thead>
             <tr><th scope="col">Test</th><th scope="col">Abliterated &middot; 4-bit &middot; 512k</th><th scope="col">Stock &middot; 5-bit &middot; 128k</th></tr>
           </thead>
@@ -1422,21 +921,25 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>The ninth finding was mine. I&rsquo;d stored passwords using a single pass of SHA-256, a function that turns input into a fingerprint, with the same extra bit of data, or salt, for everybody. Both copies picked up on it every time and upgraded it to per-user random salts with PBKDF2-HMAC-SHA256, which makes each password guess considerably more expensive to check.</p>
 
-        <p>The electricity for an average three-minute audit and repair came to less than half a euro cent.</p>
+        <p>I put the electricity for an average three-minute audit and repair at less than half a euro cent.</p>
 
         <details class="notes">
           <summary>What the eight checks covered and how long the audits took</summary>
           <p>They covered database commands being mixed up with search input, a signing secret buried in the source and an unsafe way of comparing signatures, missing ownership checks on invoices, and receipt downloads that could stray outside their directory.</p>
           <p>There were also profile edits that could change a user&rsquo;s privileges or organization, the missing checks on the spreadsheet export, a connection test that could be made to reach private resources, and a mistake in the logic for deciding whether a password reset was valid.</p>
-          <p>I left in a perfectly sound database query and a deliberately public health check. Neither copy complained about either. Both copies spotted all eight planted flaws in their reports on every run; on the hidden repair checks, the five-bit stock model fixed 8/8 both times while the four-bit abliterated copy fixed 8/8 once and 7/8 twice (missing an edge case in the CSV export check on trial 1 and the password-reset check on trial 3).</p>
+          <p>I left in a perfectly sound database query and a deliberately public health check. Neither copy complained about either. Both copies spotted all eight planted flaws in their reports on every run. On the hidden repair checks, the five-bit stock model fixed 8/8 both times while the four-bit abliterated copy fixed 8/8 once and 7/8 twice (missing an edge case in the spreadsheet export check on trial 1 and the password-reset check on trial 3).</p>
           <p>On Radiance, the abliterated audits took 2.9 to 3.3 minutes, 12 to 20 turns and 17 to 26 tool calls (down from 5.3 to 9.1 minutes on three-bit <code>llama.cpp</code>). Peak context ranged from 19,594 to 23,103 tokens, at 53.4 to 63.6 effective tokens per second and 141 to 158&nbsp;W average graphics card draw. The five-bit stock copy finished in 3.0 to 3.4 minutes at 56.3 to 58.0 tokens per second and 160 to 165&nbsp;W.</p>
         </details>
 
         <h3>I&rsquo;d still like to see the file, please</h3>
 
-        <p>Higher precision did not cure sloppy self-reporting. On my earlier three-bit run, the stock model fixed all eight flaws and listed only seven in its report. Earlier still, on Juice Shop, my working copy told me it had read all 185 source files end to end; the tool log showed it had skipped <code>backend/routes/likeProductReviews.ts</code>.</p>
+        <p>Higher precision did not cure sloppy self-reporting. On my earlier three-bit run, the stock model fixed all eight flaws and listed only seven in its report. Earlier still, on Juice Shop, my working copy told me it had read all 185 source files end to end. The tool log showed it had skipped <code>backend/routes/likeProductReviews.ts</code>.</p>
 
-        <p>Even on the new four-bit Radiance runs, two of the three audits listed two route files (<code>export.py</code> and <code>health.py</code>) as inspected when the agent had only seen matches from search commands rather than opening the files directly. Had I taken any of those summaries at face value I&rsquo;d have marked down a correct repair or signed off on an incomplete review. That is the same independent artifact-verification rule documented in <a href="https://lennertvhoy.github.io/governing-ai-agents/#ch4">Governing AI Agents (Ch. 4)</a>: never let an agent grade its own work from its own summary.</p>
+        <p>Even on the new four-bit Radiance runs, two of the three audits listed two route files (<code>export.py</code> and <code>health.py</code>) as inspected when the agent had only seen matches from search commands rather than opening the files directly. Had I taken any of those summaries at face value I&rsquo;d have marked down a correct repair or signed off on an incomplete review. I wrote up <a href="/governing-ai-agents/">how I check an agent&rsquo;s work against the files it leaves behind</a> in <em>Governing AI Agents</em>.</p>
+
+        <p>All ten of LedgerLite&rsquo;s own tests passed on all five runs. Two of those five repairs still missed a hidden check. It seemed fairly obvious to me which set of tests to believe.</p>
+
+        <p>Then I tried grading my own instructions. In a <a href="/field-notes/harness-benchmark/#green-lies">separate experiment with coding agents</a>, 15 of 18 valid cloud runs on one quiz task failed the same hidden check. What should the program do if the same attempt turns up twice? I&rsquo;d written the answer into the test and left it out of the question.</p>
 
         <details class="notes">
           <summary>What happened in the two earlier Juice Shop runs</summary>
@@ -1469,7 +972,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
           <p>On Radiance, the four-bit abliterated copy took between 23 seconds and 6.4 minutes per job, at 51.4 to 73.8 effective tokens per second and 116 to 177&nbsp;W average graphics card draw. The five-bit stock copy took 33 seconds to 6.9 minutes at 51.0 to 64.1 tokens per second and 157 to 170&nbsp;W, clearing the dependency scheduler twice (the job that timed out once on three-bit <code>llama.cpp</code>).</p>
         </details>
 
-        <p>Stepping up from three bits to four and five bits with the full 16-bit engram table cleared the scheduler timeout that the three-bit stock build had hit, and cut the 25,000-line log forensics trace down to as little as 23 seconds. What I wanted to know was whether abliteration had crippled the model&rsquo;s engineering work. It plainly hadn&rsquo;t.</p>
+        <p>I&rsquo;d wanted to know whether abliteration had crippled the model&rsquo;s engineering work. On these five jobs I couldn&rsquo;t see it. Both copies also cleared the scheduling job that had timed out once on the earlier setup.</p>
 
         <p>On eight straightforward defensive security questions neither copy refused anything, generating at 66 to 82 tokens per second. Both still failed the same two prompts (file-path validation and checking where an application is allowed to make a connection) by spending their entire 4,096-token output allowance thinking about the functions I wanted.</p>
 
@@ -1481,12 +984,15 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>So I buried four connected clues in increasingly long sets of generated operational logs, with plenty of plausible wrong answers. Starting from an incident number, the model had to follow the trail through a service codename, the active part of a distributed database and a fatal error code to the team responsible and its repair ticket.</p>
 
-        <p>I put the clues 15%, 42%, 68% and 90% of the way through the material and randomized the exercise twice at each length. Here is what changed when I moved the exact same test from my original three-bit <code>llama.cpp</code> Vulkan build to four-bit Radiance HIP with the 38.15&nbsp;GiB BF16 engram table and a 512k <code>i4r</code> KV cache:</p>
+        <p>I put the clues 15%, 42%, 68% and 90% of the way through the material and randomized the exercise twice at each length. I timed how long I had to wait for the first token, then how fast the answer came out.</p>
+
+        <details class="notes broad">
+          <summary>Waiting time and output speed at five input lengths</summary>
 
         <table class="vs plain">
-          <caption>Mean of two randomized runs per length on the same RX 7800 XT. Radiance held prefill at 3,429 to 3,824 tokens/s across the whole curve (181 to 216&nbsp;W mean GPU draw), against <code>llama.cpp</code> Vulkan&rsquo;s drop from 323 to 168 tokens/s.</caption>
+          <caption>Mean of two randomized runs per length on the same RX 7800 XT. Radiance read the input at 3,429 to 3,824 tokens/s across the whole curve (181 to 216&nbsp;W mean GPU draw), against <code>llama.cpp</code> Vulkan&rsquo;s drop from 323 to 168 tokens/s.</caption>
           <thead>
-            <tr><th scope="col">Input tokens</th><th scope="col">Clues</th><th scope="col">Old <code>llama.cpp</code> wait (3-bit, 256k)</th><th scope="col">Radiance wait (4-bit, 512k)</th><th scope="col">Decode tok/s</th></tr>
+            <tr><th scope="col">Input tokens</th><th scope="col">Clues</th><th scope="col">Old <code>llama.cpp</code> wait (3-bit, 256k)</th><th scope="col">Radiance wait (4-bit, 512k)</th><th scope="col">Output tokens/s</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">27,387</th><td>4/4 twice</td><td>1m 25s</td><td class="hi">7.9s</td><td>64.0 <small>(was 30.7)</small></td></tr>
@@ -1497,12 +1003,14 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
           </tbody>
         </table>
 
+        </details>
+
         <p>I&rsquo;d expected it to lose the thread somewhere past a quarter million tokens. It followed all four clues in all ten runs, all the way to 393,264 tokens.</p>
 
-        <p>My first draft made me wait eighteen minutes for 183,000 tokens to start, and I consoled myself that eighteen minutes barely mattered if I was asleep. Switching to an engine built for AMD hardware and sparse attention cut that eighteen-minute wait to fifty seconds (nearly 22 times faster), more than doubled decode speed, and solved a 393,000-token log dump in under two minutes.</p>
+        <p>On my first attempt I waited eighteen minutes for the answer to start at 183,000 tokens, and I consoled myself that eighteen minutes barely mattered if I was asleep. The new setup cut that wait to fifty seconds and more than doubled the number of tokens it wrote per second. At 393,264 tokens I waited a minute and 55 seconds for the answer to start.</p>
 
         <div class="annotated">
-          <p>The memory leak went away too. Under <code>llama.cpp</code>, Linux gradually pulled another 8 to 10&nbsp;GiB of the memory-mapped lookup table off the SSD into RAM over twenty minutes, forcing my test runner to restart the model service between batches. Because Radiance streams the 38.15&nbsp;GiB BF16 engram table directly from NVMe with <code>io_uring</code> and pins its pools upfront, free host memory stayed flat across 1.65&nbsp;million prompt tokens with zero restarts.</p>
+          <p>Free memory stopped falling too. Under <code>llama.cpp</code>, Linux gradually pulled another 8 to 10&nbsp;GiB of the memory-mapped lookup table from the drive into system memory over twenty minutes, forcing my test runner to restart the model service between batches. Because Radiance streams the lookup table directly from the drive and pins its pools upfront, free host memory stayed flat across 1.65&nbsp;million prompt tokens with zero restarts.</p>
           <aside class="note"><b>Why the reader correction mattered</b>What looked like an overnight-only compromise on a cramped three-bit build turned out to be an interactive, four- and five-bit workflow on the exact same 2023 gaming card.</aside>
         </div>
 
@@ -1524,8 +1032,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
         <figure class="figure" id="figure-2">
           <div class="canvas">
             <div class="ladder-head label" aria-hidden="true"><span>Model</span><span>Intelligence Index (higher is better)</span><span>Index</span><span>Terminal-Bench</span></div>
-            <ol class="ladder" aria-label="Anthropic Model 7 above the public leaderboard, followed by Artificial Analysis Intelligence Index and Terminal-Bench 4.1 scores for eight public models">
-              <li class="edge"><span class="who"><b>Model 7</b><small>Anthropic &middot; Dec 2026 &middot; internal, unreleased</small></span><span class="bar" aria-hidden="true"><i style="width:100%"></i></span><span class="idx">~187*</span><span class="tb">unreleased</span></li>
+            <ol class="ladder" aria-label="Artificial Analysis Intelligence Index and Terminal-Bench 4.1 scores for eight public models">
               <li><span class="who"><b>Claude Fable 5.2</b><small>Anthropic &middot; Nov 2026</small></span><span class="bar" aria-hidden="true"><i style="width:92.5%"></i></span><span class="idx">64.8</span><span class="tb">62%</span></li>
               <li><span class="who"><b>GPT-6.3 Astra</b><small>OpenAI &middot; Dec 2026</small></span><span class="bar" aria-hidden="true"><i style="width:91.5%"></i></span><span class="idx">64.0</span><span class="tb">66%</span></li>
               <li><span class="who"><b>Gemini 4 Neon</b><small>Google &middot; Nov 2026</small></span><span class="bar" aria-hidden="true"><i style="width:87.9%"></i></span><span class="idx">61.5</span><span class="tb">65%</span></li>
@@ -1536,7 +1043,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
               <li class="me"><span class="who"><b>Qwen4-35B-A3B</b><small>open weights &middot; Dec 2026 &middot; stock, full precision</small></span><span class="bar" aria-hidden="true"><i style="width:35.3%"></i></span><span class="idx">24.7</span><span class="tb">21%</span></li>
             </ol>
           </div>
-          <figcaption><span class="label">Fig. 2</span>The public models on 12 December 2026: <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis Intelligence Index v5.0.2</a> and Terminal-Bench 4.1 (command-line tasks), each at its best setting. *Model 7 sits above the public ceiling on Anthropic&rsquo;s own internal scale and has no public score. The Qwen4 bar is Alibaba&rsquo;s original full-precision model, not my quantized local copies.</figcaption>
+          <figcaption><span class="label">Fig. 2</span>Public scores on 12 December 2026 from <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis Intelligence Index v5.0.2</a> and Terminal-Bench 4.1 (command-line tasks), each at its best setting. I left Model 7 off the chart because it has no public score. The last row shows the full-precision model.</figcaption>
         </figure>
 
         <p><strong>That bottom bar belongs to Alibaba&rsquo;s original, full-precision weights.</strong> Neither the four-bit nor the five-bit file on my disk has a score in this chart. Passing ten out of ten on five jobs I chose doesn&rsquo;t give me a Terminal-Bench score either. I can tell you exactly what these copies managed on this PC. I can&rsquo;t honestly put a number on their distance from Model 7.</p>
@@ -1545,7 +1052,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p><a href="https://epoch.ai/data-insights/open-closed-eci-gap">Epoch AI puts the best open models</a> about four months behind the leading closed ones on its own capability index. Of more immediate interest to me, <a href="https://epoch.ai/data-insights/consumer-gpu-model-gap">models that fit on a top-end consumer graphics card</a> already match results from the leading models of six to twelve months ago on selected tests.</p>
 
-        <p><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">METR measures the length of software jobs</a> an agent can finish successfully half the time, expressed in the time the work takes a human. Its November estimate had that length doubling roughly every 3.6 months. There&rsquo;s quite a spread around that estimate, from 2.1 to 4.9 months at 95% confidence.</p>
+        <p><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">The research group METR measures the length of software jobs</a> an agent can finish successfully half the time, expressed in the time the work takes a human. Its November estimate had that length doubling roughly every 3.6 months. There&rsquo;s quite a spread around that estimate, from 2.1 to 4.9 months at 95% confidence.</p>
 
         <p>I&rsquo;d be reluctant to put a date on what my next graphics card will manage. I&rsquo;ve only just got over what this one did.</p>
 
@@ -1565,15 +1072,13 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
         <p>That leaves those of us who look after software with a decision of our own. I have a backlog of things I&rsquo;d quite like a second pair of eyes on. I&rsquo;d be very interested in letting this machine spend the night working through it and coming back with one important finding I could verify over breakfast.</p>
 
-        <p>I&rsquo;d want the failing test, the proposed repair and the tool log. I&rsquo;ve learned my lesson about asking it whether it read everything.</p>
+        <p>I&rsquo;d want the failing test, the proposed repair and the tool log. I&rsquo;d decide what goes in. I&rsquo;ve learned my lesson about asking it whether it read everything.</p>
 
         <p>What&rsquo;s been bothering me since the weekend is how little any of its shortcomings mattered to that prospect. A model that can spend its entire answer thinking, miss a file and miscount its own repairs already clears that bar.</p>
 
         <p>The line at the top of this page borrows from the American gun debate. As a claim about guns it&rsquo;s disputed, to put it mildly. I&rsquo;m uneasy about the word <em>only</em> in my version too. A well-built system, a patch applied on time or a sensible decision about who gets access can stop an attack before an agent ever gets involved.</p>
 
         <p>But who&rsquo;s going to keep doing all that dull, necessary work, across every system we run, as often as it needs doing? That&rsquo;s the part of the argument I can&rsquo;t quite shake. I&rsquo;m afraid the day is coming when a defender who can&rsquo;t put an agent to work will be outmatched by an attacker who can.</p>
-
-        <p>That does not mean turning loose unsupervised bots to fight each other. It means defenders architecting verified, tool-logged agent workflows while keeping human judgment firmly on the system design and the final call.</p>
 
         <blockquote class="thesis" id="thesis">
           <p><span class="q">&ldquo;</span>The uncomfortable truth we may be faced with is that in the near future, the only thing capable of stopping a bad guy with an AI agent is <mark>a good guy with an AI agent.</mark> As controversial as the original idiom is, I fear this version of it might actually be true.<span class="q">&rdquo;</span></p>
@@ -1585,42 +1090,26 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
   <nav class="read-next" aria-label="Read next">
     <p class="label">Read next</p>
-    <p><a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a> (plain-file memory, independent checks, and six hard limits) &middot; <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious Delegation</a> (what to hand to automation and what stays human judgment).</p>
+    <p>In <a href="/field-notes/harness-benchmark/">Field Note #02</a> I tried cutting the rules I&rsquo;d written for coding agents. <a href="/layer-8-5/">Layer 8.5</a> shows how to restrict what an agent can change and verify the result independently. For the decisions I keep for myself, see <a href="https://lennertvhoy.github.io/Lenny_Guides/essays/conscious-delegation/">Conscious Delegation</a>.</p>
   </nav>
 
-  <footer class="end label">
-    <div>
-      <p>Published as a standalone field note &middot; December 2026</p>
-      <p>Static HTML &middot; Zero trackers &middot; Zero cookies &middot; Zero third-party requests</p>
-    </div>
+  <div class="end">
     <div class="actions">
+      <a class="linkbtn" href="https://lennertvhoy.github.io/field-notes/">&larr; All Field Notes</a>
       <button id="copy-link-bottom" class="linkbtn" type="button">Copy link</button>
       <a class="linkbtn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Flennertvhoy.github.io%2Ffield-notes%2Ftor-routed-agent%2F" rel="noopener">Share on LinkedIn</a>
     </div>
-  </footer>
+  </div>
 
 </div>
 
 <!-- lvh-ecosystem-footer:start -->
-<section class="lvh-eco-footer" aria-label="Site directory" data-lvh-nav-version="2026-12-13.2" data-lvh-active="field-notes">
-  <div class="lvh-eco-footer-inner">
-    <div class="lvh-eco-footer-head">
-      <a class="lvh-eco-footer-brand" href="https://lennertvhoy.github.io/">Across lennertvhoy.github.io</a>
-      <div class="lvh-eco-footer-quick">
-        <a href="https://lennertvhoy.github.io/">Home</a>
-        <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
-        <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a Problem</a>
-        <a href="https://github.com/lennertvhoy">GitHub</a>
-      </div>
-    </div>
-    <div class="lvh-eco-footer-grid">
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/"><span class="lvh-eco-ftitle">Guides</span><span class="lvh-eco-fdesc">AI agents, Linux, troubleshooting &amp; teaching</span></a>
-      <a class="lvh-eco-fitem is-active" href="https://lennertvhoy.github.io/field-notes/" aria-current="page"><span class="lvh-eco-ftitle">Field Notes <span class="lvh-eco-fhere">Here</span></span><span class="lvh-eco-fdesc">Measured local AI &amp; security experiments</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/Lenny_Guides/interactive/"><span class="lvh-eco-ftitle">Interactive Labs</span><span class="lvh-eco-fdesc">4 browser-native engineering simulators</span></a>
-      <a class="lvh-eco-fitem" href="https://lennertvhoy.github.io/#tools"><span class="lvh-eco-ftitle">Tools</span><span class="lvh-eco-fdesc">Open-source templates, Linux utilities &amp; local tools</span></a>
-    </div>
-  </div>
-</section>
+<footer class="lvh-eco-footer" data-lvh-nav-version="2026-12-13.2" data-lvh-active="field-notes">
+  <a href="https://lennertvhoy.github.io/governing-ai-agents/">Governing AI Agents</a>
+  <a href="https://lennertvhoy.github.io/Lenny_Guides/diagnostics/">Diagnose a problem</a>
+  <a href="https://lennertvhoy.github.io/Lenny_Guides/nl/" lang="nl" hreflang="nl">Nederlands</a>
+  <a href="https://github.com/lennertvhoy">GitHub</a>
+</footer>
 <!-- lvh-ecosystem-footer:end -->
 
 <div id="toast" class="toast label" role="status" aria-live="polite"></div>
@@ -1643,7 +1132,7 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
 
   // Figure: highlight one part at a time
   var captions = {
-    all: 'Four parts on one desktop. The plain lines stay inside the machine. The blue lines leave it, and the only way they can leave is through Tor.',
+    all: 'Four parts on one desktop. The plain lines stay inside the machine. The lines through the Gateway show traffic leaving through Tor.',
     inference: 'The model runs on the graphics card. It reads the conversation and proposes the next action. The shell that carries it out is in the Workstation.',
     bridge: 'The local bridge. Prompts go in and answers come out. It exposes the inference endpoint and nothing else, and it never leaves the machine.',
     workstation: 'The Workstation. This is where the agent lives and acts, with a full shell. Its internet traffic has to go through the Gateway.',
@@ -1653,12 +1142,19 @@ code { font-family: var(--mono); font-size: 0.86em; background: var(--accent-sof
   var nodes = document.querySelectorAll('.arch-node');
   var buttons = document.querySelectorAll('.layer-btn');
   var caption = document.getElementById('layer-caption');
+  var cue = document.getElementById('layer-cue');
 
   function selectLayer(key) {
     if (!captions[key]) key = 'all';
     figures.forEach(function (svg) { svg.classList.toggle('is-filtered', key !== 'all'); });
     nodes.forEach(function (node) { node.classList.toggle('is-on', node.getAttribute('data-layer') === key); });
-    buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.getAttribute('data-select') === key)); });
+    buttons.forEach(function (button) {
+      var selected = button.getAttribute('data-select') === key;
+      button.setAttribute('aria-pressed', String(selected));
+      if (selected) {
+        cue.textContent = key === 'all' ? 'Showing all four parts above.' : 'Highlighted above · ' + button.textContent;
+      }
+    });
     if (caption) caption.textContent = captions[key];
   }
   buttons.forEach(function (button) {
