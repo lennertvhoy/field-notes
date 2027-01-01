@@ -1,0 +1,13 @@
+title: Field Notes
+summary: An AI assistant says it fixed a problem. What would convince you? Compare the instructions, the work it did
+  and the checks that could still fail. Both studies are free to read in a browser.
+out: reference
+home: ../
+back_label: ← Field Notes
+palette: pastel
+nav:
+  Test results: ../harness-benchmark/
+  Local AI: ../tor-routed-agent/
+  Home: https://lennertvhoy.github.io/
+canonical_url: https://lennertvhoy.github.io/field-notes/reference/
+source_base: https://github.com/lennertvhoy/field-notes/blob/main/

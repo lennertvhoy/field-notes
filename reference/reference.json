@@ -1,41 +1,60 @@
 {
-  "schema": "pedc-tier1-reference/v1",
+  "schema": "pedc-tier1-reference/v2",
   "site_title": "Field Notes",
-  "built_at_utc": "2027-01-01 02:58 UTC",
   "quadrant": "reference",
   "tier": 1,
-  "llm_prose": false,
   "counts": {
-    "claims": 1,
-    "general_claims": 1,
+    "claims": 2,
+    "general_claims": 2,
     "local_glue_claims": 0,
-    "concepts": 3,
+    "concepts": 4,
     "adrs": 1,
     "stale_claims": 0,
     "tier2_rebuild_count": 0
   },
   "ordered_concepts": [
     "fn-essays",
+    "fn-tests",
     "fn-reference",
     "fn-tor"
   ],
-  "dag_cycles": [],
-  "missing_prerequisites": [],
   "claims": [
     {
       "id": "clm-fn-001",
-      "statement": "Field notes publishes standalone HTML case studies covering Tor-routed agents and scaffolding benchmarks.",
+      "statement": "In 36 of 138 completed cloud runs, the code passed the tests the assistant could see and failed at least one hidden check. Some checks required a rule the assignment left out.",
       "kind": "fact",
       "transferability": "general",
-      "reliability": "ast_verified",
+      "reliability": "manual_note",
       "source_refs": [
         {
-          "path": "README.md",
-          "selector": "headings",
-          "sha256": "b550f2ff2bcd5ae992a406302d09c5ddfddb46cc7ad1f7475bcd4e1162c0bd75"
+          "path": "harness-benchmark/index.html",
+          "selector": "36 of 138</strong> valid cloud runs|All 15 hit the duplicate attempt ID check",
+          "sha256": "dbf8bf6af4fe3970ed9639a7177c9b700b83c86e0e1fad074f9e8d54d159c437",
+          "selection": "The reported total for the cloud runs and the count of failures involving repeated quiz attempts.",
+          "observed_sha256": "dbf8bf6af4fe3970ed9639a7177c9b700b83c86e0e1fad074f9e8d54d159c437",
+          "href": "https://github.com/lennertvhoy/field-notes/blob/main/harness-benchmark/index.html"
         }
       ],
       "adr_ref": "docs/adr/0001-field-notes-provenance.yaml",
+      "last_verified": "2027-01-01",
+      "status": "fresh"
+    },
+    {
+      "id": "clm-fn-002",
+      "statement": "The assistant found all eight planted flaws in each of five offline trials. Only three of the five repairs passed all eight hidden checks.",
+      "kind": "fact",
+      "transferability": "general",
+      "reliability": "manual_note",
+      "source_refs": [
+        {
+          "path": "tor-routed-agent/index.html",
+          "selector": "Planted flaws spotted in audit|Planted flaws fixed \\(hidden tests\\)",
+          "sha256": "8eeab40fdf679ac19d5daeff3ff18364e15cce2bb01e21d597e074771ddec078",
+          "selection": "The two table rows showing how many planted flaws the assistant found and how many it fixed.",
+          "observed_sha256": "8eeab40fdf679ac19d5daeff3ff18364e15cce2bb01e21d597e074771ddec078",
+          "href": "https://github.com/lennertvhoy/field-notes/blob/main/tor-routed-agent/index.html"
+        }
+      ],
       "last_verified": "2027-01-01",
       "status": "fresh"
     }
@@ -43,12 +62,84 @@
   "adrs": [
     {
       "id": "0001-field-notes-provenance",
-      "decision": "Keep long-form field notes readable while attaching deterministic claim provenance in a separate reference/ view.",
-      "rejected_alternative": "Appending raw benchmark hashes and tooling metadata into essay openings.",
-      "failure_prevented": "Cold-reader overload on narrative essays.",
+      "decision": "Each experiment keeps its methods, results and limitations together.",
+      "rejected_alternative": "A single pass rate would hide the difference between finding a bug and fixing it.",
+      "failure_prevented": "The links here let you check the figures against the reported trials.",
       "transferable": true,
-      "date": "2027-01-01"
+      "date": "2027-01-01",
+      "affects_claims": [
+        "clm-fn-001",
+        "clm-fn-002"
+      ]
     }
   ],
-  "taste_constraints_count": 3
+  "fingerprints": {
+    "claims": {
+      "clm-fn-001": "d6e17363ec21ce44ae6834fcc4fb130cc62fab668ba08a4f4fcd4913a00d3ba3",
+      "clm-fn-002": "36a0df9e60ac419394d868085ce08bf98ed344f51e9eae4a5475141f7a7cac02"
+    },
+    "concepts": {
+      "fn-essays": "82d0a11523600a1e88903233c3624077f025beb413a9dcfaacf0611d5cdd6e94",
+      "fn-reference": "dc130571b4683aa33200b2df5f2dfacf8bd87519f037b8b9352189c8895b98f0",
+      "fn-tests": "e9e355da13b55c1c709e81dfe3a2db3ab5d704fe0f1ed0edb60cf1d6a400b016",
+      "fn-tor": "fad271575fa99f19efa965b8b4daca385a67ae1de73568305662efee7c52c91a"
+    },
+    "adrs": {
+      "0001-field-notes-provenance": "dda5f15d74a2c949aceeaad13b3fb25c81cc3a4aedaa87af08b5806f7b97ddcc"
+    }
+  },
+  "topics": [
+    {
+      "id": "fn-essays",
+      "title": "Choose a study",
+      "objective": "Compare the limits of a test with the limits of what a local assistant can see.",
+      "link": "../",
+      "mode": "explanation",
+      "prerequisites": [],
+      "claim_ids": [
+        "clm-fn-001",
+        "clm-fn-002"
+      ]
+    },
+    {
+      "id": "fn-tests",
+      "title": "Did the test ask for more?",
+      "objective": "Find the rule for repeated quiz attempts in the hidden check, then look for it in the assignment.",
+      "link": "../harness-benchmark/#green-lies",
+      "mode": "explanation",
+      "prerequisites": [
+        "fn-essays"
+      ],
+      "claim_ids": [
+        "clm-fn-001"
+      ]
+    },
+    {
+      "id": "fn-reference",
+      "title": "Check the figures",
+      "objective": "Find the passages behind the results and see what the numbers count.",
+      "link": "index.html#claims",
+      "mode": "reference",
+      "prerequisites": [
+        "fn-tests"
+      ],
+      "claim_ids": [
+        "clm-fn-001",
+        "clm-fn-002"
+      ]
+    },
+    {
+      "id": "fn-tor",
+      "title": "Did the repair work?",
+      "objective": "Compare the five offline repairs. A report that spots every problem can still leave one unfixed.",
+      "link": "../tor-routed-agent/#repair-results",
+      "mode": "explanation",
+      "prerequisites": [
+        "fn-essays"
+      ],
+      "claim_ids": [
+        "clm-fn-002"
+      ]
+    }
+  ]
 }

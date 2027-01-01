@@ -1,10 +1,9 @@
 id: 0001-field-notes-provenance
 date: '2027-01-01'
-decision: Keep long-form field notes readable while attaching deterministic claim
-  provenance in a separate reference/ view.
-rejected_alternative: Appending raw benchmark hashes and tooling metadata into essay
-  openings.
-failure_prevented: Cold-reader overload on narrative essays.
+decision: Each experiment keeps its methods, results and limitations together.
+rejected_alternative: A single pass rate would hide the difference between finding a bug and fixing it.
+failure_prevented: The links here let you check the figures against the reported trials.
 transferable: true
 affects_claims:
 - clm-fn-001
+- clm-fn-002

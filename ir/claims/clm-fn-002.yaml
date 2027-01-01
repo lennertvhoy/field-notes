@@ -1,0 +1,12 @@
+id: clm-fn-002
+transferability: general
+statement: The assistant found all eight planted flaws in each of five offline trials. Only three of the five repairs
+  passed all eight hidden checks.
+kind: fact
+reliability: manual_note
+source_refs:
+- path: tor-routed-agent/index.html
+  selector: Planted flaws spotted in audit|Planted flaws fixed \(hidden tests\)
+  sha256: 8eeab40fdf679ac19d5daeff3ff18364e15cce2bb01e21d597e074771ddec078
+  selection: The two table rows showing how many planted flaws the assistant found and how many it fixed.
+last_verified: '2027-01-01'

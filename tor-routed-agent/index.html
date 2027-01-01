@@ -307,10 +307,10 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 .figure .canvas { padding-block: .5rem; }
 .arch { display: block; width: 100%; height: auto; }
 .arch-narrow { display: none; max-width: 25rem; margin-inline: auto; }
-@media (max-width: 55.99rem) { .arch-wide { display: none; } .arch-narrow { display: block; } }
+@media (max-width: 61.99rem) { .arch-wide { display: none; } .arch-narrow { display: block; } }
 
 .arch.arch-narrow .d-label, .arch.arch-narrow .d-mono { font-size: 14px; }
-.arch.arch-narrow .d-small { font-size: 13px; }
+.arch.arch-narrow .d-small { font-size: 14px; }
 .arch.arch-narrow .d-note { font-size: 15px; }
 .arch text { font-family: var(--serif); fill: var(--ink); }
 .arch .d-label { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; }
@@ -328,10 +328,21 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 .arch .d-fill-ink { fill: var(--ink); }
 .arch .d-fill-tor { fill: var(--accent); }
 .arch .d-step circle { fill: var(--ink); }
+.arch.arch-narrow .d-step text { font-size: 14px; }
 .arch .d-step text { font-family: var(--mono); font-size: 11.5px; font-weight: 500; fill: var(--paper); text-anchor: middle; }
 .arch .mid { text-anchor: middle; }
 .arch .arch-node { cursor: pointer; transition: opacity 0.2s; }
-.arch.is-filtered .arch-node:not(.is-on) { opacity: 0.2; }
+.arch.is-filtered .arch-node:not(.is-on) { opacity: .25; }
+/* Show the route associated with the selected component, including the arrows and numbered stops. */
+.arch.is-filtered:has(.is-on[data-layer="inference"]) [data-layer="bridge"],
+.arch.is-filtered:has(.is-on[data-layer="bridge"]) [data-layer="inference"] { opacity: 1; }
+.arch.is-filtered:has(.is-on:is([data-layer="inference"],[data-layer="bridge"])) .web-path,
+.arch.is-filtered:has(.is-on[data-layer="gateway"]) .model-path { opacity: .2; }
+.arch.is-filtered:has(.is-on[data-layer="workstation"]) [data-layer="gateway"],
+.arch.is-filtered:has(.is-on[data-layer="workstation"]) [data-layer="bridge"],
+.arch.is-filtered:has(.is-on[data-layer="gateway"]) [data-layer="workstation"],
+.arch.is-filtered:has(.is-on:is([data-layer="inference"],[data-layer="bridge"])) [data-layer="workstation"] { opacity: .72; }
+.arch.is-filtered .arch-node.is-on .d-box { stroke: var(--accent); stroke-width: 2.5; }
 .inspector { padding-block: 1rem .75rem; }
 .inspector .buttons { display: flex; flex-wrap: wrap; gap: .25rem 1.3rem; }
 .layer-btn {
@@ -340,7 +351,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 }
 .layer-btn:hover, .layer-btn[aria-pressed="true"] { color: var(--accent); text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; }
 .layer-cue { display: none; }
-@media (max-width: 55.99rem) {
+@media (max-width: 61.99rem) {
   .inspector { padding-top: 0.375rem; }
   .layer-cue { display: block; margin-bottom: 0.375rem; color: var(--accent); font-size: 0.875rem; line-height: 1.25; font-weight: 600; }
   .inspector .buttons { gap: .2rem 1.2rem; }
@@ -911,37 +922,43 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
                 <text class="d-note" x="432" y="389">no direct internet</text>
               </g>
 
-              <line class="d-tor" x1="532" y1="304" x2="532" y2="250" marker-end="url(#w-tor)"/>
-              <text class="d-small" x="546" y="282">web traffic</text>
+              <g class="web-path">
+                <line class="d-tor" x1="532" y1="304" x2="532" y2="250" marker-end="url(#w-tor)"/>
+                <text class="d-small" x="546" y="282">web traffic</text>
 
-              <line class="d-tor" x1="650" y1="191" x2="756" y2="191" marker-end="url(#w-tor)"/>
-              <text class="d-label" x="694" y="212">TOR ONLY</text>
+                <line class="d-tor" x1="650" y1="191" x2="756" y2="191" marker-end="url(#w-tor)"/>
+                <text class="d-label" x="694" y="212">TOR ONLY</text>
 
-              <line class="d-tor" x1="790" y1="191" x2="822" y2="191"/>
-              <line class="d-tor" x1="850" y1="191" x2="882" y2="191"/>
-              <circle class="d-relay" cx="776" cy="191" r="14"/>
-              <circle class="d-relay" cx="836" cy="191" r="14"/>
-              <circle class="d-relay" cx="896" cy="191" r="14"/>
-              <text class="d-small mid" x="776" y="165">guard</text>
-              <text class="d-small mid" x="836" y="165">middle</text>
-              <text class="d-small mid" x="896" y="165">exit</text>
-              <text class="d-note mid" x="820" y="232">three Tor relays</text>
+                <line class="d-tor" x1="790" y1="191" x2="822" y2="191"/>
+                <line class="d-tor" x1="850" y1="191" x2="882" y2="191"/>
+                <circle class="d-relay" cx="776" cy="191" r="14"/>
+                <circle class="d-relay" cx="836" cy="191" r="14"/>
+                <circle class="d-relay" cx="896" cy="191" r="14"/>
+                <text class="d-small mid" x="776" y="165">guard</text>
+                <text class="d-small mid" x="836" y="165">middle</text>
+                <text class="d-small mid" x="896" y="165">exit</text>
+                <text class="d-note mid" x="820" y="232">three Tor relays</text>
 
-              <line class="d-tor" x1="896" y1="207" x2="896" y2="276" marker-end="url(#w-tor)"/>
-              <rect class="d-box" x="764" y="282" width="180" height="84" rx="3"/>
-              <text class="d-label" x="780" y="311">THE INTERNET</text>
-              <text class="d-note" x="780" y="336">sees a Tor exit address,</text>
-              <text class="d-note" x="780" y="354">for this request</text>
+                <line class="d-tor" x1="896" y1="207" x2="896" y2="276" marker-end="url(#w-tor)"/>
+                <rect class="d-box" x="764" y="282" width="180" height="84" rx="3"/>
+                <text class="d-label" x="780" y="311">THE INTERNET</text>
+                <text class="d-note" x="780" y="333">sees a Tor exit address</text>
+                <text class="d-note" x="780" y="355">for this request</text>
+              </g>
 
+              <g class="model-path">
               <line class="d-local" x1="712" y1="412" x2="748" y2="412"/>
               <text class="d-note" x="758" y="416">stays on this machine</text>
+              </g>
+              <g class="web-path">
               <line class="d-tor" x1="712" y1="438" x2="748" y2="438"/>
               <text class="d-note" x="758" y="442">leaves through Tor</text>
+              </g>
 
-              <g class="d-step"><circle cx="340" cy="304" r="10"/><text x="340" y="308">1</text></g>
-              <g class="d-step"><circle cx="626" cy="328" r="10"/><text x="626" y="332">2</text></g>
-              <g class="d-step"><circle cx="510" cy="278" r="10"/><text x="510" y="282">3</text></g>
-              <g class="d-step"><circle cx="722" cy="168" r="10"/><text x="722" y="172">4</text></g>
+              <g class="d-step model-path"><circle cx="340" cy="304" r="10"/><text x="340" y="308">1</text></g>
+              <g class="d-step model-path"><circle cx="626" cy="328" r="10"/><text x="626" y="332">2</text></g>
+              <g class="d-step web-path"><circle cx="510" cy="278" r="10"/><text x="510" y="282">3</text></g>
+              <g class="d-step web-path"><circle cx="722" cy="168" r="10"/><text x="722" y="172">4</text></g>
             </svg>
 
             <!-- Narrow layout, same content top to bottom -->
@@ -982,8 +999,10 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
                 <text class="d-note" x="48" y="397">no direct internet</text>
               </g>
 
-              <line class="d-tor" x1="190" y1="414" x2="190" y2="460" marker-end="url(#n-tor)"/>
-              <text class="d-small" x="206" y="442">web traffic</text>
+              <g class="web-path">
+                <line class="d-tor" x1="190" y1="414" x2="190" y2="460" marker-end="url(#n-tor)"/>
+                <text class="d-small" x="206" y="442">web traffic</text>
+              </g>
 
               <g class="arch-node" data-layer="gateway">
                 <rect class="d-box" x="32" y="466" width="316" height="92" rx="3"/>
@@ -992,28 +1011,30 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
                 <text class="d-note" x="48" y="543">drops whatever is not Tor</text>
               </g>
 
-              <line class="d-tor" x1="190" y1="560" x2="190" y2="606" marker-end="url(#n-tor)"/>
-              <text class="d-label" x="206" y="598">TOR ONLY</text>
+              <g class="web-path">
+                <line class="d-tor" x1="190" y1="560" x2="190" y2="606" marker-end="url(#n-tor)"/>
+                <text class="d-label" x="206" y="598">TOR ONLY</text>
 
-              <line class="d-tor" x1="190" y1="634" x2="190" y2="652"/>
-              <line class="d-tor" x1="190" y1="676" x2="190" y2="694"/>
-              <circle class="d-relay" cx="190" cy="622" r="12"/>
-              <circle class="d-relay" cx="190" cy="664" r="12"/>
-              <circle class="d-relay" cx="190" cy="706" r="12"/>
-              <text class="d-small" x="212" y="626">guard</text>
-              <text class="d-small" x="212" y="668">middle</text>
-              <text class="d-small" x="212" y="710">exit</text>
-              <text class="d-note" x="166" y="668" text-anchor="end">three Tor relays</text>
+                <line class="d-tor" x1="190" y1="634" x2="190" y2="652"/>
+                <line class="d-tor" x1="190" y1="676" x2="190" y2="694"/>
+                <circle class="d-relay" cx="190" cy="622" r="12"/>
+                <circle class="d-relay" cx="190" cy="664" r="12"/>
+                <circle class="d-relay" cx="190" cy="706" r="12"/>
+                <text class="d-small" x="212" y="626">guard</text>
+                <text class="d-small" x="212" y="668">middle</text>
+                <text class="d-small" x="212" y="710">exit</text>
+                <text class="d-note" x="166" y="668" text-anchor="end">three Tor relays</text>
 
-              <line class="d-tor" x1="190" y1="718" x2="190" y2="742" marker-end="url(#n-tor)"/>
-              <rect class="d-box" x="50" y="748" width="280" height="52" rx="3"/>
-              <text class="d-label mid" x="190" y="769">THE INTERNET</text>
-              <text class="d-note mid" x="190" y="789">sees the Tor exit address</text>
+                <line class="d-tor" x1="190" y1="718" x2="190" y2="742" marker-end="url(#n-tor)"/>
+                <rect class="d-box" x="50" y="748" width="280" height="52" rx="3"/>
+                <text class="d-label mid" x="190" y="769">THE INTERNET</text>
+                <text class="d-note mid" x="190" y="789">sees the Tor exit address</text>
+              </g>
 
-              <g class="d-step"><circle cx="84" cy="246" r="10"/><text x="84" y="250">1</text></g>
-              <g class="d-step"><circle cx="324" cy="344" r="10"/><text x="324" y="348">2</text></g>
-              <g class="d-step"><circle cx="166" cy="438" r="10"/><text x="166" y="442">3</text></g>
-              <g class="d-step"><circle cx="166" cy="586" r="10"/><text x="166" y="590">4</text></g>
+              <g class="d-step model-path"><circle cx="84" cy="246" r="10"/><text x="84" y="250">1</text></g>
+              <g class="d-step model-path"><circle cx="324" cy="344" r="10"/><text x="324" y="348">2</text></g>
+              <g class="d-step web-path"><circle cx="166" cy="438" r="10"/><text x="166" y="442">3</text></g>
+              <g class="d-step web-path"><circle cx="166" cy="586" r="10"/><text x="166" y="590">4</text></g>
             </svg>
 
           </div>

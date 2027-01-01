@@ -1,12 +1,13 @@
 id: clm-fn-001
-statement: Field notes publishes standalone HTML case studies covering Tor-routed
-  agents and scaffolding benchmarks.
+statement: In 36 of 138 completed cloud runs, the code passed the tests the assistant could see and failed at least
+  one hidden check. Some checks required a rule the assignment left out.
 kind: fact
 transferability: general
-reliability: ast_verified
+reliability: manual_note
 source_refs:
-- path: README.md
-  selector: headings
-  sha256: b550f2ff2bcd5ae992a406302d09c5ddfddb46cc7ad1f7475bcd4e1162c0bd75
+- path: harness-benchmark/index.html
+  selector: 36 of 138</strong> valid cloud runs|All 15 hit the duplicate attempt ID check
+  sha256: dbf8bf6af4fe3970ed9639a7177c9b700b83c86e0e1fad074f9e8d54d159c437
+  selection: The reported total for the cloud runs and the count of failures involving repeated quiz attempts.
 last_verified: '2027-01-01'
 adr_ref: docs/adr/0001-field-notes-provenance.yaml

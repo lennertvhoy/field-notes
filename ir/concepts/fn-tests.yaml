@@ -1,0 +1,26 @@
+id: fn-tests
+title: Did the test ask for more?
+quadrant: explanation
+audience: first_time_reader
+prerequisites:
+- fn-essays
+canonical_terms:
+- term: repeated attempt
+  aliases_banned: []
+- term: completed run
+  aliases_banned: []
+claim_ids:
+- clm-fn-001
+learning_objective: Find the rule for repeated quiz attempts in the hidden check, then look for it in the assignment.
+page_path: ../harness-benchmark/#green-lies
+visual_plan:
+  engine: graphviz
+  purpose: Show which reading prepares you for this topic.
+  must_represent_claims:
+  - clm-fn-001
+assessment_probes:
+- q: What result did the test expect for a repeated attempt number?
+  expected_concept_edge:
+  - hidden_check
+  - expects
+  - error
