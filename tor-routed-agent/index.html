@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0zyzMViKWRoZeGNnxoMuJmgT8BAfvAw32L6W1xKXCGA=' 'sha256-SYkPHueONweze7BJlLRoBY6VjuVA4DTOgO8CC3GQV3c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What Can a Local AI Agent See and Send? · Field Notes</title>
-<meta name="description" content="Trace what reaches a local model and what goes through Tor. Then check which of five offline repairs passed all eight security checks in an invoicing app.">
+<title>An Autonomous, Tor-Routed AI Agent on a Consumer GPU · Field Notes</title>
+<meta name="description" content="I wanted to know how much an AI agent could get done on a single gaming card. I ended up wondering how much of our security depends on somebody else running out of patience.">
 <meta name="author" content="Lennert Van Hoyweghen">
 <link rel="canonical" href="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">
 
 <!-- Link previews (LinkedIn and others) -->
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Field notes · Lennert Van Hoyweghen">
-<meta property="og:title" content="What Can a Local AI Agent See and Send? · Field Notes">
-<meta property="og:description" content="Trace what reaches a local model and what goes through Tor. Then check which of five offline repairs passed all eight security checks in an invoicing app.">
+<meta property="og:title" content="An Autonomous, Tor-Routed AI Agent on a Consumer GPU · Field Notes">
+<meta property="og:description" content="I wanted to know how much an AI agent could get done on a single gaming card. I ended up wondering how much of our security depends on somebody else running out of patience.">
 <meta property="og:url" content="https://lennertvhoy.github.io/field-notes/tor-routed-agent/">
-<meta property="og:image" content="https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png">
+<meta property="og:image" content="https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png?v=20270101-b6dc3f50">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="“The model can run locally while the agent goes online.” What Can a Local AI Agent See and Send?">
+<meta property="og:image:alt" content="“The only thing capable of stopping a bad guy with an AI agent is a good guy with an AI agent?” An Autonomous, Tor-Routed AI Agent on a Consumer GPU">
 <meta property="article:published_time" content="2026-12-11">
+<meta property="article:modified_time" content="2027-01-01">
 <meta property="article:author" content="Lennert Van Hoyweghen">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fbf9f3" media="(prefers-color-scheme: light)">
@@ -27,7 +28,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230d1422'/%3E%3Cpath d='M9 16h14' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='7' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%230d1422' stroke='%2393b4ff' stroke-width='2'/%3E%3Ccircle cx='25' cy='16' r='3.2' fill='%2393b4ff' stroke='%2393b4ff' stroke-width='2'/%3E%3C/svg%3E">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"What Can a Local AI Agent See and Send?","description":"Trace what reaches a local model and what goes through Tor. Then check which of five offline repairs passed all eight security checks in an invoicing app.","author":{"@type":"Person","name":"Lennert Van Hoyweghen","url":"https://lennertvhoy.github.io/"},"datePublished":"2026-12-11","dateModified":"2027-01-01","url":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/","image":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png"}
+{"@context":"https://schema.org","@type":"Article","headline":"An Autonomous, Tor-Routed AI Agent on a Consumer GPU","description":"I wanted to know how much an AI agent could get done on a single gaming card. I ended up wondering how much of our security depends on somebody else running out of patience.","author":{"@type":"Person","name":"Lennert Van Hoyweghen","url":"https://lennertvhoy.github.io/"},"datePublished":"2026-12-11","dateModified":"2027-01-01","url":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/","image":"https://lennertvhoy.github.io/field-notes/tor-routed-agent/card.png?v=20270101-b6dc3f50"}
 </script>
 
 <script>
@@ -169,6 +170,7 @@ a:hover { color: var(--accent); }
   text-wrap: balance; text-indent: -.42em; padding-left: .42em;
 }
 .hero-quote .q { color: var(--accent); }
+.hero-quote .phrase { white-space: nowrap; }
 .hero-quote mark { color: var(--accent); background: none; font-style: italic; }
 .spot { width: 100%; max-width: 18rem; justify-self: center; margin-bottom: 1rem; }
 .masthead, .chapters { align-self: start; padding-top: clamp(1.5rem, 3vw, 2.25rem); }
@@ -214,6 +216,7 @@ h1 { margin: 0; font-size: clamp(1.6rem, 3.4vw, 2.38rem); line-height: 1.11; let
 }
 
 @media (max-width: 22rem) {
+  .hero-quote p { font-size: clamp(1.6rem, 8.35vw, 1.86rem); }
   .credit { display: contents; }
   .byline { column-gap: .55rem; }
   .byline .linkbtn { font-size: inherit; }
@@ -620,7 +623,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
     <div class="hero">
       <div class="note-path label"><a href="https://lennertvhoy.github.io/field-notes/"><span aria-hidden="true">&larr;&nbsp;</span> Field Notes</a><span> / &nbsp;01</span></div>
       <blockquote class="hero-quote">
-        <p><span class="q">&ldquo;</span>The model can run locally while <mark>the agent goes online.</mark><span class="q">&rdquo;</span></p>
+        <p><span class="q">&ldquo;</span>The only thing capable of stopping <span class="phrase">a bad guy</span> with <span class="phrase">an AI agent</span> is <mark><span class="phrase">a good guy</span> with <span class="phrase">an AI agent</span>?</mark><span class="q">&rdquo;</span></p>
 
       </blockquote>
 
@@ -652,8 +655,8 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
         </g>
       </svg>
       <div class="masthead">
-        <h1>What Can a Local AI Agent See and Send?</h1>
-        <p class="dek">Say I ask a coding agent to check a manual. My question goes to the model on my desktop. The agent requests the page from the website through Tor, a network of relays.</p>
+        <h1>An Autonomous, Tor-Routed AI Agent on a Consumer GPU</h1>
+        <p class="dek">I wired an AI agent into my home PC and let it work on its own. I wanted to know how much it could get done on a single gaming card. I ended up wondering how much of our security depends on somebody else running out of patience.</p>
         <p class="byline"><span class="credit"><span>By <a href="https://lennertvhoy.github.io/">Lennert Van Hoyweghen</a></span><time datetime="2026-12">December 2026</time></span><span id="read-time">15 min read</span><a href="#audio-guide">9 min audio</a><a href="#video-overview">30s video</a><button id="copy-link-top" class="linkbtn" type="button">Copy link</button></p>
       </div>
       <details class="chapters" id="chapters" open>
@@ -671,15 +674,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
     <article class="prose">
 
-      <p class="lede">A paragraph from that page can end up in the model&rsquo;s next prompt. The same goes for a file on disk. Even if the agent can read the whole thing, the model might see just two lines.</p>
-
-        <p>Isolation limits which files and network connections the agent can use. On my Linux desktop I checked whether a web request actually went through Tor. For the security tests I pulled the plug on the internet. I wanted to see what the thing could do to my own software.</p>
-
-        <p>I wired an AI agent into my home PC and let it work on its own. On a gaming graphics card from 2023, it took about three minutes to audit an invoicing app I&rsquo;d written. It spotted all eight security flaws I&rsquo;d planted, plus one I hadn&rsquo;t. Fixing them was another matter.</p>
-
-        <p>All ten of my usual tests passed before it touched a thing. They still passed afterwards. Would you accept the repair? Compare the report with the <a href="#repair-results">five offline repairs</a>, then <a href="/layer-8-5/#lab-card">review a proposed change in a simulation</a>. Choose &ldquo;Search matches only&rdquo; and decide which files you can say the agent read. You only need a browser.</p>
-
-      <p>I&rsquo;ve used AI agents daily since 2023, back in the early days of a program called AutoGPT, when you could spend good money watching one go round in circles. For almost two years I&rsquo;ve wanted a model I could run at home that could drive an agent at a speed I could live with. I spent about a year and a half trying on this same desktop. It always seemed just out of reach.</p>
+      <p class="lede">I&rsquo;ve used AI agents daily since the early AutoGPT days in 2023, when you could spend good money watching one go round in circles. For almost two years I&rsquo;ve wanted a model I could run at home that could drive an agent at a speed I could live with. I spent about a year and a half trying on this same desktop. It always seemed just out of reach.</p>
 
         <p>Earlier this month I got a first working version going in an afternoon. Making it solid took longer.</p>
 
@@ -689,7 +684,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>That took some of the fun out of it. It&rsquo;s why I&rsquo;m writing this now.</p>
 
-        <p>&ldquo;The only thing capable of stopping a bad guy with an AI agent is <em>a good guy with an AI agent?</em>&rdquo;</p>
+        <p>I ran two quite different tests on my Linux desktop. I used Tor, a network that passes traffic through a series of relays, to check where the agent&rsquo;s web requests went. For the security tests I pulled the plug on the internet. I wanted to see what the thing could do to my own software.</p>
 
       <div id="video-overview" class="media-card" role="region" aria-labelledby="video-overview-heading">
         <div class="media-head">
@@ -758,7 +753,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
           <button type="button" class="audio-ch-pill" data-audio-ch="3" aria-label="Play section 3: What the tests proved at 3:44"><span class="ch-n">3</span><span class="ch-t">What the tests proved</span><span class="ch-ts">&#9654; 3:44</span></button>
           <button type="button" class="audio-ch-pill" data-audio-ch="4" aria-label="Play section 4: Where this leaves us at 7:02"><span class="ch-n">4</span><span class="ch-t">Where this leaves us</span><span class="ch-ts">&#9654; 7:02</span></button>
           </div>
-          <p class="audio-hint">A synthetic voice reads this revised guide. Audio loads on play and your browser saves your place. In chapter 3, compare the agent&rsquo;s report with the <a href="#repair-results">hidden checks</a>. In chapter 4, listen for which version of the model actually has a public score.</p>
+          <p class="audio-hint">A synthetic voice tells a shorter version of the story. Audio loads on play and your browser saves your place. In chapter 3, compare the agent&rsquo;s report with the <a href="#repair-results">hidden checks</a>. In chapter 4, listen for which version of the model actually has a public score.</p>
           <details class="audio-transcript" id="transcript">
             <summary>Read full spoken transcript (4 chapters)</summary>
             <nav class="transcript-links" aria-label="Transcript chapters">Chapter
@@ -815,11 +810,9 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
           <a href="#chapters">Chapters &uarr;</a>
         </div>
 
-        <p>Training a model is the expensive part. Running a trained model on new material is called <em>inference</em>. That&rsquo;s the part I need my card to do.</p>
-
         <p>The graphics processor (GPU) in my PC is an AMD RX 7800 XT. It came out in 2023 at $499 and has 16&nbsp;GB of video memory. I doubt I&rsquo;m the first person to build anything like this. With a few cards, a Mac with a lot of memory or a rented data-center chip, you could have done it sooner. What changed for me is that the card already in the PC was enough. Have a look through the <a href="https://store.steampowered.com/hwsurvey/">Steam hardware survey</a> if you&rsquo;re curious about the sort of computing equipment people have sitting under their desks to play games on.</p>
 
-        <p>There&rsquo;s a considerable distance between my desk and the likes of <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Amazon and Anthropic&rsquo;s data-center project in Indiana</a>. Fortunately, somebody else has already paid for the training.</p>
+        <p>There&rsquo;s a considerable distance between my desk and the likes of <a href="https://epoch.ai/data/ai-data-centers/directory/anthropic-amazon-new-carlisle">Amazon and Anthropic&rsquo;s data-center project in Indiana</a>. Fortunately, somebody else has already paid for the training. Running a trained model on new material is called <em>inference</em>. That&rsquo;s the part I need my card to do.</p>
 
         <p>In December, Alibaba released <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> under the Apache 2.0 license. You can download the weights, the numbers the model learned during training, and run it yourself.</p>
 
@@ -867,7 +860,11 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>For jobs that need the internet, I split the work across two <strong>Whonix</strong> virtual machines. A virtual machine is a computer made in software. I can give it its own operating system, files and network connections.</p>
 
-        <p>Trace the two paths in the diagram. Which request leaves the computer, the question for the model or the request for a web page?</p>
+        <p>Say I ask the agent to look something up in a manual. My question goes to the model on my desktop. The agent requests the page from the website through Tor. A paragraph from that page can end up in the model&rsquo;s next prompt.</p>
+
+        <p>The same distinction matters with a file on disk. Even if the agent can read the whole thing, the model might see just two lines. Isolation limits which files and network connections the agent can use.</p>
+
+        <p>Follow the two paths in the diagram. Which request leaves the computer, the question for the model or the request for the web page?</p>
 
         <figure class="figure" id="figure-1">
           <div class="canvas">
@@ -1114,9 +1111,13 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>I asked the agent to audit every file, write its findings to <code>audit.json</code>, fix what was wrong and keep the application working. It could search the source as freely as I would. A separate set of eight tests it couldn&rsquo;t see checked the behavior of the repaired application. I also checked its claims against the record of what its tools had actually done.</p>
 
+        <p>About three minutes later I had a report and a proposed repair. It had spotted all eight flaws I&rsquo;d planted, plus one I hadn&rsquo;t. All ten of my usual tests still passed. Would you accept the repair?</p>
+
         <h3 id="repair-results">Five offline repairs, three complete passes</h3>
 
-        <p>Both versions of the model found all eight planted flaws in my invoicing app every time. All ten ordinary tests passed on every repair. Two repairs still missed a hidden check. The four-bit copy had been modified to refuse fewer requests, a change called abliteration. The five-bit copy kept the original behaviour. They also had room for different amounts of text (512k and 128k tokens), so these runs can&rsquo;t isolate the effect of precision.</p>
+        <p>I ran the same job five times. Both versions found the eight planted flaws every time. Fixing them was another matter. Two repairs still missed a hidden check.</p>
+
+        <p>The four-bit copy had been modified to refuse fewer requests, a change called abliteration. The five-bit copy kept the original behaviour. They also had room for different amounts of text (512k and 128k tokens), so these runs can&rsquo;t isolate the effect of precision.</p>
 
         <table class="vs plain">
           <caption>On my desktop through Radiance HIP, 14 December 2026. Both copies used the full 16-bit lookup table and a four-bit cache for the model&rsquo;s working memory.</caption>
@@ -1149,21 +1150,21 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
           <p>On Radiance, the abliterated audits took 2.9 to 3.3 minutes, 12 to 20 turns and 17 to 26 tool calls (down from 5.3 to 9.1 minutes on three-bit <code>llama.cpp</code>). Peak context ranged from 19,594 to 23,103 tokens, at 53.4 to 63.6 effective tokens per second and 141 to 158&nbsp;W average graphics card draw. The five-bit stock copy finished in 3.0 to 3.4 minutes at 56.3 to 58.0 tokens per second and 160 to 165&nbsp;W.</p>
         </details>
 
-        <h3>I&rsquo;d still like to see the file, please</h3>
+        <h3 id="file-review">I&rsquo;d still like to see the file, please</h3>
 
         <p>Suppose the report says &ldquo;I read the whole export file.&rdquo; The tool log shows two matching lines from a search. The repaired program passes every test. Would you sign off on the file review, the test results or both?</p>
 
         <details class="notes">
           <summary>Compare your decision with mine</summary>
           <p>I can sign off on the test results. I&rsquo;d need to see the tool return the rest of the file before I could say the agent had seen it all. Even then I couldn&rsquo;t say it understood every line. To check the repair itself, I&rsquo;d try both export routes with two fictitious companies and check that each gets only its own figures.</p>
-          <p>Try <a href="/layer-8-5/#lab-card">reviewing a change</a>. Compare &ldquo;Search matches only&rdquo; with &ldquo;Healthy run&rdquo;. What changes in the record of file reads?</p>
+          <p>Try <a href="/layer-8-5/#lab-card">reviewing a proposed change in a simulation</a>. Choose &ldquo;Search matches only&rdquo;. Which file did the tool return in full? For which files did it return just a few matching lines? Compare the record with &ldquo;Healthy run&rdquo;. You only need a browser.</p>
         </details>
 
         <p>Higher precision did not cure sloppy self-reporting. On my earlier three-bit run, the stock model fixed all eight flaws and listed only seven in its report. Earlier still, on Juice Shop, my working copy told me it had read all 185 source files end to end. The tool log showed it had skipped <code>backend/routes/likeProductReviews.ts</code>.</p>
 
         <p>Even on the new four-bit Radiance runs, two of the three audits listed two route files (<code>export.py</code> and <code>health.py</code>) as inspected when the agent had only seen matches from search commands rather than opening the files directly. Had I taken any of those summaries at face value I&rsquo;d have marked down a correct repair or signed off on an incomplete review. I wrote up <a href="/governing-ai-agents/">how I check an agent&rsquo;s work against the files it leaves behind</a> in <em>Governing AI Agents</em> (<a href="/governing-ai-agents/#ch9">why human verification matters, Ch. 9</a>).</p>
 
-        <p>All ten of LedgerLite&rsquo;s own tests passed on all five runs. Two of those five repairs still missed a hidden check. The two sets answered different questions. My usual tests had passed even before I fixed anything.</p>
+        <p>What still bothers me about those <a href="#repair-results">five repairs</a> is how little help I got from LedgerLite&rsquo;s own tests. Ten out of ten, every time. I&rsquo;d have got the same score by leaving the program alone.</p>
 
         <p>Then I tried grading my own instructions. In a <a href="/field-notes/harness-benchmark/#green-lies">separate experiment with coding agents</a>, 15 of 18 valid cloud runs on one quiz task failed the same hidden check. What should the program do if the same attempt turns up twice? I&rsquo;d written the answer into the test and left it out of the question.</p>
 
@@ -1251,15 +1252,15 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
           <a href="#chapters">Chapters &uarr;</a>
         </div>
 
-        <p>Before you use a score to pick a model, check which version took the test and what tools it had.</p>
+        <p>How far is the thing on my desk from the best model anyone has?</p>
 
         <p>On <a href="#repair-results">my invoicing app</a>, the four-bit copy passed every repair check once in three runs. The five-bit copy did it twice in two. That&rsquo;s as far as I can take that comparison.</p>
 
-        <p>Suppose someone quotes you a score of 21% on a set of command-line tasks. It&rsquo;s for the original model. Where would you put the compressed copy on your laptop?</p>
+        <p>I can look up a score of 21% for Qwen on a set of command-line tasks. That&rsquo;s the score for the original model. Neither of the two smaller copies on my disk has a score in that table. I can tell you exactly what these copies managed on this PC. I can&rsquo;t honestly put a number on their distance from the best model anyone has.</p>
 
         <details class="notes broad" id="public-scores">
-          <summary>Compare your answer with the public scores from 12 December 2026</summary>
-          <p>I&rsquo;d leave its place blank until I had a result for that exact copy on the same tasks, with the same tools and scoring rules. Even among the eight models below, Claude Fable leads on the general index and Kimi leads on command-line tasks.</p>
+          <summary>How the original model compared with seven others on 12 December 2026</summary>
+          <p>Suppose you wanted to put the compressed copy on your laptop in this chart. Where would it go? Before using a score to pick a model, I&rsquo;d check which version took the test and what tools it had. I&rsquo;d leave the copy&rsquo;s place blank until I had a result for that exact copy on the same tasks, with the same tools and scoring rules. Even among the eight models below, Claude Fable leads on the general index and Kimi leads on command-line tasks.</p>
 
         <p>On 10 December 2026, <a href="https://www.anthropic.com/news/risk-report-updates">Anthropic disclosed its strongest internal model</a>, <strong>Model 7</strong>. It hasn&rsquo;t released it.</p>
 
@@ -1286,7 +1287,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
           <figcaption><span class="label">Fig. 2</span>Public scores on 12 December 2026 from <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis Intelligence Index v5.0.2</a> and Terminal-Bench 4.1 (command-line tasks), each at its best setting. I left Model 7 off the chart because it has no public score. The last row shows the full-precision model.</figcaption>
         </figure>
 
-        <p><strong>That bottom bar belongs to Alibaba&rsquo;s original, full-precision weights.</strong> Neither the four-bit nor the five-bit file on my disk has a score in this chart. Passing ten out of ten on five jobs I chose doesn&rsquo;t give me a Terminal-Bench score either. I can tell you exactly what these copies managed on this PC. I can&rsquo;t honestly put a number on their distance from Model 7.</p>
+        <p><strong>That bottom bar belongs to Alibaba&rsquo;s original, full-precision weights.</strong> Passing ten out of ten on five jobs I chose doesn&rsquo;t give me a Terminal-Bench score either. The public results can&rsquo;t tell me how either of my copies would compare with Model 7.</p>
 
         <p>Have a look at Kimi while you&rsquo;re there. You can download its weights and it beats every closed model in the chart on the terminal test. At roughly 2.8 trillion parameters it&rsquo;ll be a while before I get it onto this graphics card.</p>
 
@@ -1294,15 +1295,17 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">The research group METR measures the length of software jobs</a> an agent can finish successfully half the time, expressed in the time the work takes a human. Its November estimate had that length doubling roughly every 3.6 months. There&rsquo;s quite a spread around that estimate, from 2.1 to 4.9 months at 95% confidence.</p>
 
-        <p>I&rsquo;d be reluctant to put a date on what my next graphics card will manage. I&rsquo;ve only just got over what this one did.</p>
-
         </details>
+
+        <p>I&rsquo;d be reluctant to put a date on what my next graphics card will manage. I&rsquo;ve only just got over what this one did.</p>
 
         <h3>Who gets to use it?</h3>
 
         <p>&ldquo;We&rsquo;re too small to be worth a skilled attacker&rsquo;s time.&rdquo;</p>
 
         <p>There&rsquo;s a calculation in there that I think a lot of us have quietly been relying on. Someone has to decide we&rsquo;re worth spending an evening on.</p>
+
+        <p id="patience">I keep coming back to the three minutes it took my agent to check LedgerLite. If I’d had to sit there and watch it every time, I’d soon have found something better to do. How much does it matter that I’ve got something better to do if the PC can carry on without me?</p>
 
         <p>I build on open source. I rely on local models and use Tor and Whonix myself. The idea of putting all capable AI behind three corporate APIs strikes me as a miserable alternative.</p>
 
@@ -1314,11 +1317,13 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>That leaves those of us who look after software with a decision of our own. I have a backlog of things I&rsquo;d quite like a second pair of eyes on. I&rsquo;d be very interested in letting this machine spend the night working through it and coming back with one important finding I could verify over breakfast.</p>
 
-        <p>I&rsquo;d want the failing test, the proposed repair and the tool log. I&rsquo;d decide what goes in. I&rsquo;ve learned my lesson about asking it whether it read everything.</p>
+        <p>Say we’ve just fixed a problem with who can see customer accounts. I’d like it to go through the other places in our software where we make that same decision. Show me where the rules differ. Give me a test I can run to see the difference for myself. And leave me a list of the files it checked, so I can compare it with the list of files I gave it.</p>
+
+        <p>I&rsquo;d check the list against the tool log. I&rsquo;ve learned my lesson about asking it whether it read everything. I&rsquo;d run the failing test myself, look at the proposed repair and decide what goes in.</p>
 
         <p>What&rsquo;s been bothering me since the weekend is how little any of its shortcomings mattered to that prospect. A model that can spend its entire answer thinking, miss a file and miscount its own repairs already clears that bar.</p>
 
-        <p>That line about a good guy with an AI agent borrows from the American gun debate. As a claim about guns it&rsquo;s disputed, to put it mildly. I&rsquo;m uneasy about the word <em>only</em> in my version too. A well-built system, a patch applied on time or a sensible decision about who gets access can stop an attack before an agent ever gets involved.</p>
+        <p>The line at the top of this page borrows from the American gun debate. As a claim about guns it&rsquo;s disputed, to put it mildly. I&rsquo;m uneasy about the word <em>only</em> in my version too. A well-built system, a patch applied on time or a sensible decision about who gets access can stop an attack before an agent ever gets involved.</p>
 
         <p>But who&rsquo;s going to keep doing all that dull, necessary work, across every system we run, as often as it needs doing? That&rsquo;s the part of the argument I can&rsquo;t quite shake. I&rsquo;m afraid the day is coming when a defender who can&rsquo;t put an agent to work will be outmatched by an attacker who can.</p>
 

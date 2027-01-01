@@ -9,12 +9,13 @@ without an account. Each includes a chaptered recording and a transcript.
   covers 242 main runs, 56 probes and 18 template comparisons. Fifteen runs
   failed the same hidden check for a duplicate quiz attempt. I had left the
   rule out of the prompt. [Listen to the 9-minute companion](harness-benchmark/harness-benchmark-audio.mp3).
-- [#01 · What Can a Local AI Agent See and Send?](tor-routed-agent/index.html)
-  follows an agent running on a 2023 gaming graphics card. I checked whether
-  web requests routed through Tor (a network of relays) separately from five
-  offline audits of my invoicing app. The agent spotted all eight planted flaws
-  plus one unexpected flaw every time while all ten normal tests passed; three
-  of five repairs passed all eight hidden checks. [Listen to the 9-minute companion](tor-routed-agent/tor-routed-agent-audio-v2.mp3).
+- [#01 · An Autonomous, Tor-Routed AI Agent on a Consumer GPU](tor-routed-agent/index.html)
+  asks how much of our security depends on somebody else running out of
+  patience. On my 2023 gaming card, an agent took about three minutes to
+  check an invoicing app I wrote. I tested web requests through Tor, a
+  network of relays, separately. In all five offline runs the agent found
+  the eight flaws I planted and one I missed. All ten ordinary tests passed.
+  Three of the five repairs passed all eight hidden checks. [Listen to the 9-minute companion](tor-routed-agent/tor-routed-agent-audio-v2.mp3).
 
 Styles, scripts, figures and fonts are embedded in each page. Audio and video
 are separate files. The pages load no third-party resources and use no
