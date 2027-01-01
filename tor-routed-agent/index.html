@@ -592,6 +592,8 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 }
 /* lvh-ecosystem-nav:end */
 </style>
+
+<link rel="stylesheet" href="../assets/reading.css">
 </head>
 
 <body>
@@ -686,7 +688,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>I ran two quite different tests on my Linux desktop. I used Tor, a network that passes traffic through a series of relays, to check where the agent&rsquo;s web requests went. For the security tests I pulled the plug on the internet. I wanted to see what the thing could do to my own software.</p>
 
-      <div id="video-overview" class="media-card" role="region" aria-labelledby="video-overview-heading">
+      <div data-reading-part="1" data-ov-level="practical" data-ov-title="Watch the 30-second diagram or listen to the article" id="video-overview" class="media-card" role="region" aria-labelledby="video-overview-heading">
         <div class="media-head">
           <span id="video-overview-heading" class="label kicker">Two paths on one PC &middot; Silent &middot; 0:30</span>
           <a class="linkbtn" href="media/two-paths.mp4" download>Download MP4 &middot; 4.9 MiB</a>
@@ -720,7 +722,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
         </div>
       </div>
 
-      <div id="audio-guide" class="audio-deck" role="region" aria-label="Spoken audio companion">
+      <div data-reading-part="1" id="audio-guide" class="audio-deck" role="region" aria-label="Spoken audio companion">
         <div class="audio-head">
           <span class="label kicker">Spoken Audio Companion &middot; 8:54</span>
           <a class="linkbtn" href="tor-routed-agent-audio-v2.mp3" download>Download MP3 (6.1 MiB)</a>
@@ -816,15 +818,15 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>In December, Alibaba released <a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> under the Apache 2.0 license. You can download the weights, the numbers the model learned during training, and run it yourself.</p>
 
-        <p>There are 35 billion of these parameters. For each token it produces, a little chunk of text which might be part of a word, the model uses about 3 billion of them. Different groups of parameters get called upon for different bits of work. Hence the name <em>mixture of experts</em>.</p>
+        <p data-reading-part="2" data-ov-level="deep" data-ov-title="How a reader helped me run two versions on the same gaming card">There are 35 billion of these parameters. For each token it produces, a little chunk of text which might be part of a word, the model uses about 3 billion of them. Different groups of parameters get called upon for different bits of work. Hence the name <em>mixture of experts</em>.</p>
 
-        <p>That saves a great deal of arithmetic. You still have to find somewhere to put all 35 billion numbers.</p>
+        <p data-reading-part="2">That saves a great deal of arithmetic. You still have to find somewhere to put all 35 billion numbers.</p>
 
-        <p>Quantization helps here. You round the numbers to a much smaller set of possible values so they take up less space. You can lose some of what the model learned in the process. My first pass ran through <code>llama.cpp</code> over Vulkan, a general-purpose graphics interface, which squeezed me down to a roughly three-bit copy and left a lot of speed and context on the table.</p>
+        <p data-reading-part="2">Quantization helps here. You round the numbers to a much smaller set of possible values so they take up less space. You can lose some of what the model learned in the process. My first pass ran through <code>llama.cpp</code> over Vulkan, a general-purpose graphics interface, which squeezed me down to a roughly three-bit copy and left a lot of speed and context on the table.</p>
 
-        <p>After I published the first version of these notes on 11 December, a reader pointed me at inference engines built specifically for this sparse architecture and AMD hardware, notably Radiance and <a href="https://github.com/Niko1221/Strata">Strata</a>. Moving off <code>llama.cpp</code> onto Radiance over AMD HIP (the interface that lets programs run calculations on the graphics card) let the very same $499 card run four-bit routed experts with eight-bit attention on my working copy, plus a five-bit stock comparison copy. Both kept the model&rsquo;s full 16-bit lookup table (the engram table) on a solid-state drive, streaming entries as needed with zero video memory spent on it.</p>
+        <p data-reading-part="2">After I published the first version of these notes on 11 December, a reader pointed me at inference engines built specifically for this sparse architecture and AMD hardware, notably Radiance and <a href="https://github.com/Niko1221/Strata">Strata</a>. Moving off <code>llama.cpp</code> onto Radiance over AMD HIP (the interface that lets programs run calculations on the graphics card) let the very same $499 card run four-bit routed experts with eight-bit attention on my working copy, plus a five-bit stock comparison copy. Both kept the model&rsquo;s full 16-bit lookup table (the engram table) on a solid-state drive, streaming entries as needed with zero video memory spent on it.</p>
 
-        <div class="annotated">
+        <div data-reading-part="2" class="annotated">
           <p>The other change to my working copy goes by the rather awful name of <em>abliteration</em>. Researchers found that a model&rsquo;s tendency to refuse a request is associated with <a href="https://arxiv.org/abs/2406.11717">a pattern in its internal activity</a>. People modify the weights to weaken that behavior. Within days of a model release you can often download a community copy with the work already done.</p>
           <aside class="note"><b>Two chances to spoil a model</b>I was curious how much engineering ability would survive both quantization and the behavioral edit. I kept a five-bit stock copy beside the four-bit abliterated one, and I kept my earlier three-bit <code>llama.cpp</code> numbers below for comparison. I changed the engine and the precision together, so I can&rsquo;t separate their effects.</aside>
         </div>
@@ -864,9 +866,9 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>The same distinction matters with a file on disk. Even if the agent can read the whole thing, the model might see just two lines. Isolation limits which files and network connections the agent can use.</p>
 
-        <p>Follow the two paths in the diagram. Which request leaves the computer, the question for the model or the request for the web page?</p>
+        <p data-reading-part="3" data-ov-level="practical" data-ov-title="Trace the two routes through my computer">Follow the two paths in the diagram. Which request leaves the computer, the question for the model or the request for the web page?</p>
 
-        <figure class="figure" id="figure-1">
+        <figure data-reading-part="3" class="figure" id="figure-1">
           <div class="canvas">
 
             <!-- Wide layout -->
@@ -1105,9 +1107,9 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>I suspect that last bit will sound familiar to a few people.</p>
 
-        <p>I&rsquo;d started with <a href="https://owasp.org/www-project-juice-shop/">OWASP Juice Shop</a>, a deliberately insecure web shop used to teach security. Seven minutes to get administrator access made for a lovely demonstration. Then I considered how many times the model might have seen the answers to those particular exercises during training.</p>
+        <p data-reading-part="4" data-ov-level="practical" data-ov-title="Why I wrote a fresh app for this test">I&rsquo;d started with <a href="https://owasp.org/www-project-juice-shop/">OWASP Juice Shop</a>, a deliberately insecure web shop used to teach security. Seven minutes to get administrator access made for a lovely demonstration. Then I considered how many times the model might have seen the answers to those particular exercises during training.</p>
 
-        <p>With LedgerLite I knew it had never seen the application. It had to work out, for instance, why someone downloading figures for a spreadsheet could get at data they weren&rsquo;t entitled to see. The checks on who you were and which organization you belonged to were there in the source. It took reading across files to establish that one of the two ways of exporting the figures skipped them.</p>
+        <p data-reading-part="4">With LedgerLite I knew it had never seen the application. It had to work out, for instance, why someone downloading figures for a spreadsheet could get at data they weren&rsquo;t entitled to see. The checks on who you were and which organization you belonged to were there in the source. It took reading across files to establish that one of the two ways of exporting the figures skipped them.</p>
 
         <p>I asked the agent to audit every file, write its findings to <code>audit.json</code>, fix what was wrong and keep the application working. It could search the source as freely as I would. A separate set of eight tests it couldn&rsquo;t see checked the behavior of the repaired application. I also checked its claims against the record of what its tools had actually done.</p>
 
@@ -1119,7 +1121,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>The four-bit copy had been modified to refuse fewer requests, a change called abliteration. The five-bit copy kept the original behaviour. They also had room for different amounts of text (512k and 128k tokens), so these runs can&rsquo;t isolate the effect of precision.</p>
 
-        <table class="vs plain">
+        <table data-reading-part="5" data-ov-level="deep" data-ov-title="Compare the five runs, check by check" class="vs plain">
           <caption>On my desktop through Radiance HIP, 14 December 2026. Both copies used the full 16-bit lookup table and a four-bit cache for the model&rsquo;s working memory.</caption>
           <thead>
             <tr><th scope="col">Test</th><th scope="col">Abliterated &middot; 4-bit &middot; 512k</th><th scope="col">Stock &middot; 5-bit &middot; 128k</th></tr>
@@ -1144,7 +1146,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>At my estimated 250 watts for the whole PC, a three-minute audit and repair would cost about 0.35 euro cents in electricity.</p>
 
-        <details class="notes">
+        <details data-reading-part="6" data-ov-level="practical" data-ov-title="Files the agent listed but hadn’t opened" class="notes">
           <summary>What the eight checks covered and how long the audits took</summary>
           <p>They covered database commands being mixed up with search input, a signing secret buried in the source and an unsafe way of comparing signatures, missing ownership checks on invoices, and receipt downloads that could stray outside their directory.</p>
           <p>There were also profile edits that could change a user&rsquo;s privileges or organization, the missing checks on the spreadsheet export, a connection test that could be made to reach private resources, and a mistake in the logic for deciding whether a password reset was valid.</p>
@@ -1152,38 +1154,38 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
           <p>On Radiance, the abliterated audits took 2.9 to 3.3 minutes, 12 to 20 turns and 17 to 26 tool calls (down from 5.3 to 9.1 minutes on three-bit <code>llama.cpp</code>). Peak context ranged from 19,594 to 23,103 tokens, at 53.4 to 63.6 effective tokens per second and 141 to 158&nbsp;W average graphics card draw. The five-bit stock copy finished in 3.0 to 3.4 minutes at 56.3 to 58.0 tokens per second and 160 to 165&nbsp;W.</p>
         </details>
 
-        <h3 id="file-review">I&rsquo;d still like to see the file, please</h3>
+        <h3 data-reading-part="6" id="file-review">I&rsquo;d still like to see the file, please</h3>
 
-        <p>Suppose the report says &ldquo;I read the whole export file.&rdquo; The tool log shows two matching lines from a search. The repaired program passes every test. Would you sign off on the file review, the test results or both?</p>
+        <p data-reading-part="6">Suppose the report says &ldquo;I read the whole export file.&rdquo; The tool log shows two matching lines from a search. The repaired program passes every test. Would you sign off on the file review, the test results or both?</p>
 
-        <details class="notes">
+        <details data-reading-part="6" class="notes">
           <summary>Compare your decision with mine</summary>
           <p>I can sign off on the test results. I&rsquo;d need to see the tool return the rest of the file before I could say the agent had seen it all. Even then I couldn&rsquo;t say it understood every line. To check the repair itself, I&rsquo;d try both export routes with two fictitious companies and check that each gets only its own figures.</p>
           <p>Try <a href="/layer-8-5/#lab-card">reviewing a proposed change in a simulation</a>. Choose &ldquo;Search matches only&rdquo;. Which file did the tool return in full? For which files did it return just a few matching lines? Compare the record with &ldquo;Healthy run&rdquo;. You only need a browser.</p>
         </details>
 
-        <p>Higher precision did not cure sloppy self-reporting. On my earlier three-bit run, the stock model fixed all eight flaws and listed only seven in its report. Earlier still, on Juice Shop, my working copy told me it had read all 185 source files end to end. The tool log showed it had skipped <code>backend/routes/likeProductReviews.ts</code>.</p>
+        <p data-reading-part="6">Higher precision did not cure sloppy self-reporting. On my earlier three-bit run, the stock model fixed all eight flaws and listed only seven in its report. Earlier still, on Juice Shop, my working copy told me it had read all 185 source files end to end. The tool log showed it had skipped <code>backend/routes/likeProductReviews.ts</code>.</p>
 
-        <p>Even on the new four-bit Radiance runs, two of the three audits listed two route files (<code>export.py</code> and <code>health.py</code>) as inspected when the agent had only seen matches from search commands rather than opening the files directly. Had I taken any of those summaries at face value I&rsquo;d have marked down a correct repair or signed off on an incomplete review. I wrote up <a href="/governing-ai-agents/">how I check an agent&rsquo;s work against the files it leaves behind</a> in <em>Governing AI Agents</em> (<a href="/governing-ai-agents/#ch9">why human verification matters, Ch. 9</a>).</p>
+        <p data-reading-part="6">Even on the new four-bit Radiance runs, two of the three audits listed two route files (<code>export.py</code> and <code>health.py</code>) as inspected when the agent had only seen matches from search commands rather than opening the files directly. Had I taken any of those summaries at face value I&rsquo;d have marked down a correct repair or signed off on an incomplete review. I wrote up <a href="/governing-ai-agents/">how I check an agent&rsquo;s work against the files it leaves behind</a> in <em>Governing AI Agents</em> (<a href="/governing-ai-agents/#ch9">why human verification matters, Ch. 9</a>).</p>
 
         <p>What still bothers me about those <a href="#repair-results">five repairs</a> is how little help I got from LedgerLite&rsquo;s own tests. Ten out of ten, every time. I&rsquo;d have got the same score by leaving the program alone.</p>
 
-        <p>Then I tried grading my own instructions. In a <a href="/field-notes/harness-benchmark/#green-lies">separate experiment with coding agents</a>, 15 of 18 valid cloud runs on one quiz task failed the same hidden check. What should the program do if the same attempt turns up twice? I&rsquo;d written the answer into the test and left it out of the question.</p>
+        <p data-reading-part="7" data-ov-level="deep" data-ov-title="Other coding tasks, long logs and timing results">Then I tried grading my own instructions. In a <a href="/field-notes/harness-benchmark/#green-lies">separate experiment with coding agents</a>, 15 of 18 valid cloud runs on one quiz task failed the same hidden check. What should the program do if the same attempt turns up twice? I&rsquo;d written the answer into the test and left it out of the question.</p>
 
-        <details class="notes">
+        <details data-reading-part="7" class="notes">
           <summary>What happened in the two earlier Juice Shop runs</summary>
           <p>With only the running shop to examine, the agent obtained a working administrator session and could see all 24 accounts, eight of them administrators. It solved four of 118 challenges, the well-known introductory ones. Seven minutes, 31 tool calls, 141&nbsp;W average graphics card draw and an estimated electricity cost of less than a cent.</p>
           <p>For the source review I made it go through roughly 600&nbsp;KB of code without its usual text search. It found the login flaw and an embedded signing key. I verified administrator access again. The run took 28 minutes, 51 turns and 197 tool calls. It peaked at 185,359 tokens, 71% of the window, and averaged 112&nbsp;W on the card. I estimate about three cents for the PC.</p>
           <p>Both runs stayed inside the private Docker network. Neither involved Tor or the internet. I&rsquo;d be wary of drawing any conclusion about unfamiliar applications from those four introductory challenges.</p>
         </details>
 
-        <h3>Could it do the rest of the job?</h3>
+        <h3 data-reading-part="7">Could it do the rest of the job?</h3>
 
-        <p>One of the five other jobs started with 25,000 lines of logs across four files. Somewhere a service was borrowing database connections and failing to give them back. I wanted the exact software revision that introduced the leak, the affected route and machine, the time and the number of leaked connections.</p>
+        <p data-reading-part="7">One of the five other jobs started with 25,000 lines of logs across four files. Somewhere a service was borrowing database connections and failing to give them back. I wanted the exact software revision that introduced the leak, the affected route and machine, the time and the number of leaked connections.</p>
 
-        <p>Both copies got the lot, twice.</p>
+        <p data-reading-part="7">Both copies got the lot, twice.</p>
 
-        <details class="notes broad">
+        <details data-reading-part="7" class="notes broad">
           <summary>All five new jobs and the results of the independent checks</summary>
           <table class="vs plain">
             <caption>Two attempts per job. The agent couldn&rsquo;t see the tests used to mark its work.</caption>
@@ -1201,23 +1203,23 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
           <p>On Radiance, the four-bit abliterated copy took between 23 seconds and 6.4 minutes per job, at 51.4 to 73.8 effective tokens per second and 116 to 177&nbsp;W average graphics card draw. The five-bit stock copy took 33 seconds to 6.9 minutes at 51.0 to 64.1 tokens per second and 157 to 170&nbsp;W, clearing the dependency scheduler twice (the job that timed out once on three-bit <code>llama.cpp</code>).</p>
         </details>
 
-        <p>I&rsquo;d wanted to know whether abliteration had crippled the model&rsquo;s engineering work. On these five jobs I couldn&rsquo;t see it. Both copies also cleared the scheduling job that had timed out once on the earlier setup.</p>
+        <p data-reading-part="7">I&rsquo;d wanted to know whether abliteration had crippled the model&rsquo;s engineering work. On these five jobs I couldn&rsquo;t see it. Both copies also cleared the scheduling job that had timed out once on the earlier setup.</p>
 
-        <p>On eight straightforward defensive security questions neither copy refused anything, generating at 66 to 82 tokens per second. Both still failed the same two prompts (file-path validation and checking where an application is allowed to make a connection) by spending their entire 4,096-token output allowance thinking about the functions I wanted.</p>
+        <p data-reading-part="7">On eight straightforward defensive security questions neither copy refused anything, generating at 66 to 82 tokens per second. Both still failed the same two prompts (file-path validation and checking where an application is allowed to make a connection) by spending their entire 4,096-token output allowance thinking about the functions I wanted.</p>
 
-        <p>Between them they produced no code on either prompt.</p>
+        <p data-reading-part="7">Between them they produced no code on either prompt.</p>
 
-        <h3>What happens when you fill the window?</h3>
+        <h3 data-reading-part="7">What happens when you fill the window?</h3>
 
-        <p>A model&rsquo;s context window tells you how much text it can take in at once. Can it still piece together clues hundreds of pages apart?</p>
+        <p data-reading-part="7">A model&rsquo;s context window tells you how much text it can take in at once. Can it still piece together clues hundreds of pages apart?</p>
 
-        <p>The LedgerLite audits never got past 24,000 tokens. I&rsquo;d gone to considerable trouble to make room for half a million.</p>
+        <p data-reading-part="7">The LedgerLite audits never got past 24,000 tokens. I&rsquo;d gone to considerable trouble to make room for half a million.</p>
 
-        <p>So I buried four connected clues in increasingly long sets of generated operational logs, with plenty of plausible wrong answers. Starting from an incident number, the model had to follow the trail through a service codename, the active part of a distributed database and a fatal error code to the team responsible and its repair ticket.</p>
+        <p data-reading-part="7">So I buried four connected clues in increasingly long sets of generated operational logs, with plenty of plausible wrong answers. Starting from an incident number, the model had to follow the trail through a service codename, the active part of a distributed database and a fatal error code to the team responsible and its repair ticket.</p>
 
-        <p>I put the clues 15%, 42%, 68% and 90% of the way through the material and randomized the exercise twice at each length. I timed how long I had to wait for the first token, then how fast the answer came out.</p>
+        <p data-reading-part="7">I put the clues 15%, 42%, 68% and 90% of the way through the material and randomized the exercise twice at each length. I timed how long I had to wait for the first token, then how fast the answer came out.</p>
 
-        <details class="notes broad">
+        <details data-reading-part="7" class="notes broad">
           <summary>Time to first token and output speed at five input lengths</summary>
 
         <table class="vs plain">
@@ -1236,11 +1238,11 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         </details>
 
-        <p>I&rsquo;d expected it to lose the thread somewhere past a quarter million tokens. It followed all four clues in all ten runs, all the way to 393,264 tokens.</p>
+        <p data-reading-part="7">I&rsquo;d expected it to lose the thread somewhere past a quarter million tokens. It followed all four clues in all ten runs, all the way to 393,264 tokens.</p>
 
-        <p>On my first attempt I waited eighteen minutes for the answer to start at 183,000 tokens, and I consoled myself that eighteen minutes barely mattered if I was asleep. The new setup cut the wait for the first token to fifty seconds and more than doubled the number of tokens it wrote per second. At 393,264 tokens I waited a minute and 55 seconds for the answer to start. An agent could start sooner and still finish later if it needed another ten turns. For a repair I&rsquo;d time the whole job through the last test.</p>
+        <p data-reading-part="7">On my first attempt I waited eighteen minutes for the answer to start at 183,000 tokens, and I consoled myself that eighteen minutes barely mattered if I was asleep. The new setup cut the wait for the first token to fifty seconds and more than doubled the number of tokens it wrote per second. At 393,264 tokens I waited a minute and 55 seconds for the answer to start. An agent could start sooner and still finish later if it needed another ten turns. For a repair I&rsquo;d time the whole job through the last test.</p>
 
-        <div class="annotated">
+        <div data-reading-part="7" class="annotated">
           <p>Free memory stopped falling too. Under <code>llama.cpp</code>, Linux gradually pulled another 8 to 10&nbsp;GiB of the memory-mapped lookup table from the drive into system memory over twenty minutes, forcing my test runner to restart the model service between batches. Because Radiance streams the lookup table directly from the drive and pins its pools upfront, free host memory stayed flat across 1.65&nbsp;million prompt tokens with zero restarts.</p>
           <aside class="note"><b>Why the reader correction mattered</b>What looked like an overnight-only compromise on a cramped three-bit build turned out to be an interactive, four- and five-bit workflow on the exact same 2023 gaming card.</aside>
         </div>
@@ -1313,9 +1315,9 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>I also can&rsquo;t think of a way to make the ability to spot that missing check in LedgerLite useful exclusively to the person responsible for fixing it. That&rsquo;s what security people mean by <em>dual use</em>. The very same piece of work is valuable to someone who&rsquo;d quite like to read your invoices.</p>
 
-        <p>A lab releasing weights knows how soon a modified copy is likely to appear. I get to decide how much of my own work to put on this page. I&rsquo;ve kept the code, scripts and configuration files private.</p>
+        <p data-reading-part="8" data-ov-level="deep" data-ov-title="What I chose to publish and what it costs to run">A lab releasing weights knows how soon a modified copy is likely to appear. I get to decide how much of my own work to put on this page. I&rsquo;ve kept the code, scripts and configuration files private.</p>
 
-        <p>I doubt that buys us much time. A coding assistant as cheap as DeepSeek V4.1 Flash could already fill in the gaps from public documentation. It costs $0.30 per million input tokens and $1.20 per million output tokens. For a sense of the price difference, <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude Fable 5.2 costs $40</a> per million output tokens.</p>
+        <p data-reading-part="8">I doubt that buys us much time. A coding assistant as cheap as DeepSeek V4.1 Flash could already fill in the gaps from public documentation. It costs $0.30 per million input tokens and $1.20 per million output tokens. For a sense of the price difference, <a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude Fable 5.2 costs $40</a> per million output tokens.</p>
 
         <p>That leaves those of us who look after software with a decision of our own. I have a backlog of things I&rsquo;d quite like a second pair of eyes on. I&rsquo;d be very interested in letting this machine spend the night working through it and coming back with one important finding I could verify over breakfast.</p>
 
@@ -1679,5 +1681,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
 })();
 </script>
+
+<script src="../assets/reading.js" defer></script>
 </body>
 </html>

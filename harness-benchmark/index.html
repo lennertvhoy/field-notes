@@ -531,6 +531,8 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
 }
 /* lvh-ecosystem-nav:end */
 </style>
+
+<link rel="stylesheet" href="../assets/reading.css">
 </head>
 
 <body>
@@ -625,7 +627,7 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
 
         <p><strong>The review history.</strong> I changed a rating from &ldquo;Good&rdquo; to &ldquo;Easy&rdquo; and left the record&rsquo;s original fingerprint (a recalculated checksum used to detect tampering) in place. The program loaded the altered history without complaint.</p>
 
-        <div class="decision">
+        <div data-reading-part="1" data-ov-level="practical" data-ov-title="Decide which failure to send back" class="decision">
           <p id="who-decides"><strong>Which failure would you send back to the programmer?</strong> Make a call before you read the tasks.</p>
           <div class="choices" role="group" aria-labelledby="who-decides" hidden>
             <button type="button" class="layer-btn" data-pick="quiz">Quiz only</button>
@@ -650,7 +652,7 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
 
         <p>So I tried leaving the rules out. The experiment grew to 316 runs with 11 model variants on short tasks, mostly involving Python. Two failures sent me back to very different files. The templates and the tests are public. You can read the results here without installing anything. If you write instructions for a coding agent, there&rsquo;s a <a href="#worktree-test">small version you can try on your own project</a>.</p>
 
-      <div id="audio-guide" class="audio-deck" role="region" aria-label="Spoken audio companion">
+      <div data-reading-part="2" data-ov-level="practical" data-ov-title="Listen to the nine-minute companion" id="audio-guide" class="audio-deck" role="region" aria-label="Spoken audio companion">
         <div class="audio-head">
           <span class="label kicker">Spoken companion &middot; 9:24</span>
           <a class="linkbtn" href="harness-benchmark-audio.mp3" download>Download MP3 (6.5 MiB)</a>
@@ -703,19 +705,19 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
 
         <p>If an agent takes longer to fix a bug with a thick rulebook, how much time did it spend just wading through the files? Try giving it the same amount of reading without the rules.</p>
 
-        <p>I used <a href="/StatePort-Site/">StatePort</a>, a tool I built to keep an agent&rsquo;s changes separate on Linux until I can look them over. For each repair the agent could run the starter tests in the project. I kept a second set of tests outside its working folder and ran those on the result.</p>
+        <p data-reading-part="3" data-ov-level="deep" data-ov-title="How I divided up the 316 runs">I used <a href="/StatePort-Site/">StatePort</a>, a tool I built to keep an agent&rsquo;s changes separate on Linux until I can look them over. For each repair the agent could run the starter tests in the project. I kept a second set of tests outside its working folder and ran those on the result.</p>
 
-        <p>Of the 316 runs, <strong>242 were confirmatory</strong>. Those were the ones I planned to use for my main comparisons. Seven cloud models worked through a graphical user interface (GUI) in 146 runs. Four local model variants took part in 96 runs through an automated repair loop. I&rsquo;ll keep those two sets of results separate.</p>
+        <p data-reading-part="3">Of the 316 runs, <strong>242 were confirmatory</strong>. Those were the ones I planned to use for my main comparisons. Seven cloud models worked through a graphical user interface (GUI) in 146 runs. Four local model variants took part in 96 runs through an automated repair loop. I&rsquo;ll keep those two sets of results separate.</p>
 
-        <p>The other runs answered different questions. I used <strong>56 probes</strong> to try things like asking for a change to a file I&rsquo;d expressly forbidden the agent to edit. Then I spent <strong>18 runs</strong> comparing versions of the two templates.</p>
+        <p data-reading-part="3">The other runs answered different questions. I used <strong>56 probes</strong> to try things like asking for a change to a file I&rsquo;d expressly forbidden the agent to edit. Then I spent <strong>18 runs</strong> comparing versions of the two templates.</p>
 
         <p>On ProjectState I tried a bare project, an early 11-file version, the full 89 files and a smaller version with seven files, including two Python programs that check the work. But if it took longer to get through the big one, how much of that was simply down to having more stuff lying about?</p>
 
         <p>So I made another set of 89 files. I filled them with harmless reference material until I had exactly 1,076,606 bytes, the size of the big template. No instructions. Just as much to read.</p>
 
-        <p>The figure shows four of those setups. A pass means every hidden check passed. I added the four runs by Gemini 4 Neon to the four by Gemini Helium for each bar. That grouping is just for this figure. Pick a setup to see the counts. I also measured tokens, the chunks of text the model takes in and produces.</p>
+        <p><span data-reading-part="4" data-ov-level="practical" data-ov-title="Compare the four setups in the interactive chart">The figure shows four of those setups. A pass means every hidden check passed. I added the four runs by Gemini 4 Neon to the four by Gemini Helium for each bar. That grouping is just for this figure. Pick a setup to see the counts. </span>I also measured tokens, the chunks of text the model takes in and produces.</p>
 
-        <figure class="figure" id="figure-1">
+        <figure data-reading-part="4" class="figure" id="figure-1">
           <div class="canvas">
 
             <!-- Wide layout -->
@@ -902,18 +904,18 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
           <figcaption><span class="label">Fig. 1</span>The bars count full passes on ProjectState. The score comparison below (C2) uses Neon alone as its reference. Token use is relative to the bare project across paired cloud runs. <a href="#cloud-counts">Compare all cloud models</a>.</figcaption>
         </figure>
 
-        <details class="notes">
+        <details data-reading-part="4" class="notes">
           <summary>You want to test a long style guide. What would you hold steady?</summary>
           <p>I&rsquo;d give one copy the guide and the other neutral reference text in the same number of files, matched byte for byte in length. Keep the revision, model, tools, task and time limit the same. Pick a result in advance, such as the number of runs passing every hidden check. Record tokens separately. Equal file sizes don&rsquo;t guarantee equal reading.</p>
         </details>
 
-        <p>I keep coming back to the middle two setups. With reference material, GLM-5.3 Flash passed three times out of three. With my instructions it passed once. DeepSeek V4.1 Flash went from four passes on the bare project to three with the rules. Gemini 4 Neon and Gemini Helium passed every time on these four setups.</p>
+        <p data-reading-part="4">I keep coming back to the middle two setups. With reference material, GLM-5.3 Flash passed three times out of three. With my instructions it passed once. DeepSeek V4.1 Flash went from four passes on the bare project to three with the rules. Gemini 4 Neon and Gemini Helium passed every time on these four setups.</p>
 
         <p>You can also ask how much of the job each model got right. A run that passes eleven checks out of twelve scores 91.7% that way, even though it fails the job. Across 20 paired ProjectState cloud comparisons, the big template scored <strong>1.8 percentage points lower</strong> on average than the bare project and used <strong>22% more tokens</strong>.</p>
 
         <p>Against the equally bulky reference files, the estimated extra token use was 11% on ProjectState and 8% on StudyState. Both estimates have enough uncertainty to include no difference at all. I can&rsquo;t tell you which paragraph, if any, got in the way.</p>
 
-        <p>The seven-file version drew level with the bare project on average. Look at that last GLM bar before you give the credit to my scripts. One run out of one makes a splendid bar.</p>
+        <p data-reading-part="4">The seven-file version drew level with the bare project on average. Look at that last GLM bar before you give the credit to my scripts. One run out of one makes a splendid bar.</p>
 
         <details class="notes broad" id="cloud-counts">
           <summary>Pass counts by cloud model and how much the estimates vary</summary>
@@ -988,24 +990,24 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
 
         <p>That fraction measures disagreement with my hidden expectations. It can&rsquo;t tell you who made the mistake. On <a href="/field-notes/tor-routed-agent/#tension">the invoicing app I built for Field Note #01</a>, a missed permission check could let one company read another&rsquo;s figures. Here I had to start by fixing the question.</p>
 
-        <p>Back to the name field. The brief says &ldquo;The name is text.&rdquo; A hidden test rejects three spaces. Decide what counts as blank and write the sentence you&rsquo;d put in the brief.</p>
+        <p data-reading-part="5" data-ov-level="deep" data-ov-title="More test cases and the local model results">Back to the name field. The brief says &ldquo;The name is text.&rdquo; A hidden test rejects three spaces. Decide what counts as blank and write the sentence you&rsquo;d put in the brief.</p>
 
-        <details class="notes">
+        <details data-reading-part="5" class="notes">
           <summary>Compare your rule with mine</summary>
           <p>&ldquo;Remove leading and trailing whitespace. If no characters remain, reject the name with a validation error. Otherwise save the trimmed name.&rdquo; Now I can test an empty string, three spaces and &ldquo; Oak &rdquo;. The last one should save as &ldquo;Oak&rdquo;. The word &ldquo;text&rdquo; alone settles none of those choices.</p>
         </details>
 
-        <p>There&rsquo;s a good reason to keep the names of the failing tests too. I found one switch in 219 pairs of runs with identical scores. GLM-5.3 Flash scored 11 out of 12 twice on a program that stores several versions of a value. One version had trouble recovering after a crash. The other threw away data a reader might still need.</p>
+        <p data-reading-part="5">There&rsquo;s a good reason to keep the names of the failing tests too. I found one switch in 219 pairs of runs with identical scores. GLM-5.3 Flash scored 11 out of 12 twice on a program that stores several versions of a value. One version had trouble recovering after a crash. The other threw away data a reader might still need.</p>
 
-        <h3>What happened on my own graphics card?</h3>
+        <h3 data-reading-part="5">What happened on my own graphics card?</h3>
 
-        <p>I tried four local variants with roughly seven billion parameters each. Three were copies of Qwen2.5-Coder-7B compressed to different levels of precision (two, four and eight bits). The fourth was a four-bit copy of DeepSeek-Coder-6.7B.</p>
+        <p data-reading-part="5">I tried four local variants with roughly seven billion parameters each. Three were copies of Qwen2.5-Coder-7B compressed to different levels of precision (two, four and eight bits). The fourth was a four-bit copy of DeepSeek-Coder-6.7B.</p>
 
-        <p>The cloud agents worked through a graphical interface. For the 96 local runs, a program sent requests over HTTP, the protocol browsers use. It fed the test failures back into the next attempt. I allowed up to twelve attempts per run. Both the models and the way they worked changed. I can&rsquo;t attribute the difference to where the models ran.</p>
+        <p data-reading-part="5">The cloud agents worked through a graphical interface. For the 96 local runs, a program sent requests over HTTP, the protocol browsers use. It fed the test failures back into the next attempt. I allowed up to twelve attempts per run. Both the models and the way they worked changed. I can&rsquo;t attribute the difference to where the models ran.</p>
 
-        <p>Only one of the <strong>96 local runs</strong> finished and passed the visible tests. It passed one of six hidden checks (16.7%). <strong>None passed the whole suite.</strong> In 65 runs the model kept alternating between two answers. In 40 it ran out of room for the answer. A run could do both.</p>
+        <p data-reading-part="5">Only one of the <strong>96 local runs</strong> finished and passed the visible tests. It passed one of six hidden checks (16.7%). <strong>None passed the whole suite.</strong> In 65 runs the model kept alternating between two answers. In 40 it ran out of room for the answer. A run could do both.</p>
 
-        <details class="notes broad">
+        <details data-reading-part="5" class="notes broad">
           <summary>Results by local model and precision</summary>
           <p>Each model had 16 ProjectState runs and 8 StudyState runs. I counted a visible pass only when the run finished and passed the starter tests. A full pass also required every hidden check to pass.</p>
           <p>I scored each completed run by the fraction of hidden checks it passed. I gave unfinished runs zero when calculating the mean. For four-bit Qwen, that left one score of 1/6 and 23 zeros. Dividing by 24 gives 0.694%, or 0.7% rounded.</p>
@@ -1036,9 +1038,9 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
 
         <p>I can usually remember what an agent did last Tuesday in embarrassing detail. Ask me how often it does that and I&rsquo;m in trouble. I wrote down ten hunches and checked them against the runs.</p>
 
-        <p>Predict what I found before you see the counts. <strong>Held here</strong> means it happened every time I tried it. <strong>Counterexample</strong> means I saw it go wrong. <strong>Open</strong> means the results were mixed or the comparison couldn&rsquo;t settle it. Choose <strong>All 10</strong> to read all the results or filter them by verdict.</p>
+        <p data-reading-part="6" data-ov-level="practical" data-ov-title="Test your predictions against mine">Predict what I found before you see the counts. <strong>Held here</strong> means it happened every time I tried it. <strong>Counterexample</strong> means I saw it go wrong. <strong>Open</strong> means the results were mixed or the comparison couldn&rsquo;t settle it. Choose <strong>All 10</strong> to read all the results or filter them by verdict.</p>
 
-        <div class="gf-wrap">
+        <div data-reading-part="6" class="gf-wrap">
           <div class="gf-controls">
             <div class="gf-buttons" role="group" aria-label="Filter the ten developer gut feelings by verdict">
               <button type="button" class="layer-btn gf-btn" data-filter="predict" aria-pressed="true">Predict</button>
@@ -1151,7 +1153,7 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
 
         <p>According to the technical report, on the quiz all three variants hit the duplicate attempt ID check. On the review log, all three hit the changed rating check. I could keep cutting paragraphs all afternoon and still leave the most useful sentence out.</p>
 
-        <details class="notes broad">
+        <details data-reading-part="7" data-ov-level="deep" data-ov-title="What stayed in the templates" class="notes broad">
           <summary>The cuts, checker counts and combined scores</summary>
           <p>Lower loss is better. The prose cut measures bytes of Markdown and YAML text across the template. The last two columns show the change in loss on the selection tasks and on the one comparison held back for each template.</p>
           <div class="table-scroll">
@@ -1170,23 +1172,23 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
           <p>Overall loss went from 0.0444 to 0.0254 for ProjectState and from 0.4364 to 0.3203 for StudyState.</p>
         </details>
 
-        <p>What survived? In ProjectState, the order in which to read three files, the two commands that check the work and a short list of things the agent must leave alone.</p>
+        <p data-reading-part="7">What survived? In ProjectState, the order in which to read three files, the two commands that check the work and a short list of things the agent must leave alone.</p>
 
-        <p>The <a href="https://github.com/lennertvhoy/ProjectState_Template">current ProjectState</a> and <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a> templates have managed instruction sections of 19 and 25 lines respectively. Those counts cover the sections the templates maintain. The 28 and 36 above count whole files in the experiment.</p>
+        <p data-reading-part="7">The <a href="https://github.com/lennertvhoy/ProjectState_Template">current ProjectState</a> and <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a> templates have managed instruction sections of 19 and 25 lines respectively. Those counts cover the sections the templates maintain. The 28 and 36 above count whole files in the experiment.</p>
 
         <!-- NEW_TEMPLATES_SLOT_START -->
-        <div class="slot-card">
+        <div data-reading-part="7" class="slot-card">
           <span class="label">Outside these 316 runs</span>
         <p>Three more templates cover other kinds of work. RunbookState checks operating procedures, CourseState checks lessons and ResearchState checks analyses and citations. None contributed to the results here.</p>
 
         </div>
         <!-- NEW_TEMPLATES_SLOT_END -->
 
-        <h3 id="worktree-test">Try it on one bug</h3>
+        <h3 data-reading-part="8" data-ov-level="practical" data-ov-title="Try the comparison on a bug of your own" id="worktree-test">Try it on one bug</h3>
 
-        <p>Pick a bug in a project you can already build and test. Write down what the repair has to do. Keep one test outside the project and run it yourself afterwards. Check that it fails on the original code first. The agent should know the requirement even if it never sees the test.</p>
+        <p data-reading-part="8">Pick a bug in a project you can already build and test. Write down what the repair has to do. Keep one test outside the project and run it yourself afterwards. Check that it fails on the original code first. The agent should know the requirement even if it never sees the test.</p>
 
-        <div class="try-box">
+        <div data-reading-part="8" class="try-box">
           <div class="try-head">
             <span class="label kicker">Two working copies with Git</span>
             <button id="copy-worktree-prompt" class="linkbtn" type="button">Copy prompt</button>
@@ -1226,9 +1228,9 @@ Report the exact files changed and the exact test command output.</pre>
           </div>
         </div>
 
-        <p>One bug makes a good afternoon&rsquo;s experiment. It won&rsquo;t tell you what a colleague needs to pick up a project three weeks later. I&rsquo;m keeping those notes. I wrote about <a href="/governing-ai-agents/">how I keep a record of the work and check it independently</a> in <em>Governing AI Agents</em>. <a href="/layer-8-5/">Layer 8.5</a> shows how to limit what an agent can change and check the result outside the chat.</p>
+        <p data-reading-part="8">One bug makes a good afternoon&rsquo;s experiment. It won&rsquo;t tell you what a colleague needs to pick up a project three weeks later. I&rsquo;m keeping those notes. I wrote about <a href="/governing-ai-agents/">how I keep a record of the work and check it independently</a> in <em>Governing AI Agents</em>. <a href="/layer-8-5/">Layer 8.5</a> shows how to limit what an agent can change and check the result outside the chat.</p>
 
-        <p>For the details, see the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">runs, tasks and analysis scripts</a> or read the <a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">technical report</a> (<a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.pdf">PDF</a>).</p>
+        <p data-reading-part="8">For the details, see the <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench">runs, tasks and analysis scripts</a> or read the <a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">technical report</a> (<a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.pdf">PDF</a>).</p>
 
         <p>As for the quiz, there&rsquo;s one sentence I&rsquo;d put back.</p>
 
@@ -1646,5 +1648,7 @@ Report the exact files changed and the exact test command output.</pre>
   }
 })();
 </script>
+
+<script src="../assets/reading.js" defer></script>
 </body>
 </html>
