@@ -621,7 +621,7 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
 
         <p>I gave a coding agent two jobs. It passed every test it could see. When I ran my hidden checks, <strong>both jobs failed.</strong></p>
 
-        <p><strong>The quiz.</strong> I recorded a perfect score under attempt number <code>a1</code>. Two days later I used <code>a1</code> again, this time with 90%. My test expected an error and didn&rsquo;t get one.</p>
+        <p><strong>The quiz.</strong> My test submitted two scores under the same attempt number, <code>a1</code>. The first was 100%, the second 90%. The <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-02_assessment_guard/grader/test_hidden.py#L280-L300">dates in the test data</a> were two days apart. I expected an error on the second submission. None came.</p>
 
         <p><strong>The review history.</strong> I changed a rating from &ldquo;Good&rdquo; to &ldquo;Easy&rdquo; and left the record&rsquo;s original fingerprint (a recalculated checksum used to detect tampering) in place. The program loaded the altered history without complaint.</p>
 
@@ -642,13 +642,13 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
           </details>
         </div>
 
-        <p>I spent a year adding rules for the agents that edit my code. Then I tried leaving the rules out. Two failures sent me back to very different files.</p>
+        <p>Over the course of a year I kept adding instructions for the agents that edit my code. Each rule made sense with the mistake that prompted it still on the screen. What was I getting for making the next agent read the lot?</p>
 
-        <p>Every time a coding agent did something careless in one of my projects, I wrote another rule. Put it in <code>AGENTS.md</code>, the file an agent reads before it starts work. Add a checklist. Give the checklist a name. Write down when to use it.</p>
+        <p>I&rsquo;d put a reminder in <code>AGENTS.md</code>, the file an agent reads before it starts work. Sometimes the reminder grew into a checklist. Then I had to tell the agent when to use the checklist.</p>
 
-        <p>It felt like careful engineering. My template for software projects, <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a>, grew to 89 files. <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a>, my template for scheduling reviews and tracking what someone has learnt, reached 281. The instruction file alone ran to 551 lines.</p>
+        <p>It felt like careful engineering. By the time I ran this comparison, my template for software projects, <a href="https://github.com/lennertvhoy/ProjectState_Template">ProjectState</a>, had grown to 89 files. <a href="https://github.com/lennertvhoy/StudyState_Template">StudyState</a>, my template for scheduling reviews and tracking what someone has learnt, had reached 281. The instruction file alone ran to 551 lines.</p>
 
-        <p>I wanted to know what I was getting for all that typing. Across 316 runs I tried 11 model variants on short tasks, mostly involving Python. The templates and the tests are public. You can read the results here without installing anything. If you write instructions for a coding agent, there&rsquo;s a <a href="#worktree-test">small version you can try on your own project</a>.</p>
+        <p>So I tried leaving the rules out. The experiment grew to 316 runs with 11 model variants on short tasks, mostly involving Python. Two failures sent me back to very different files. The templates and the tests are public. You can read the results here without installing anything. If you write instructions for a coding agent, there&rsquo;s a <a href="#worktree-test">small version you can try on your own project</a>.</p>
 
       <div id="audio-guide" class="audio-deck" role="region" aria-label="Spoken audio companion">
         <div class="audio-head">
@@ -977,7 +977,7 @@ code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); white-spa
 
         <p><strong>It wasn&rsquo;t there.</strong></p>
 
-        <p>On that assessment task, 18 valid cloud runs passed the starter tests. Of those, 15 failed the hidden suite. <strong>All 15 hit the duplicate attempt ID check.</strong> I&rsquo;d repeated the same omission across models and templates. The <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/measurements/ss_conv.jsonl">run records</a> give the same failure line, 298, for all fifteen. I can&rsquo;t tell how many would have passed with a clearer prompt.</p>
+        <p>On that assessment task, 18 valid cloud runs passed the starter tests. Of those, 15 failed the hidden suite. <strong>All 15 hit the duplicate attempt ID check.</strong> I&rsquo;d left one decision out of the assignment. Each time I reused it with a different model or template, the same gap went with it. The <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/measurements/ss_conv.jsonl">run records</a> give the same failure line, 298, for all fifteen. I can&rsquo;t tell how many would have passed with a clearer prompt.</p>
 
         <p>All 16 valid runs on the other study task failed at least one hidden check. This time <a href="https://github.com/lennertvhoy/stateport-scaffolding-bench/blob/main/tasks/studystate/ss-01_fsrs_scheduler/task.json">the instructions</a> expressly required the program to detect changes to a review history. Each record carries a hash, a fingerprint of its contents. Change a rating and leave the old fingerprint in place. Does the program notice? The <a href="https://lennertvhoy.github.io/StatePort-Site/papers/stateport-empirical-benchmark-v1.0.html">technical report</a> puts <strong>14 of the 16 failures</strong> at this step. The downloadable records group it with other checks on damaged histories, so I can&rsquo;t recover that breakdown from the test name alone.</p>
 
@@ -1244,7 +1244,7 @@ Report the exact files changed and the exact test command output.</pre>
   <nav class="read-next" aria-label="Read next">
     <p class="label">Read next &middot; Field Note #01</p>
     <a class="next-story" href="/field-notes/tor-routed-agent/">An Autonomous, Tor-Routed AI Agent on a Consumer GPU &rarr;</a>
-    <p>My gaming PC took about three minutes to check an invoicing app I&rsquo;d written. The agent found a flaw I hadn&rsquo;t planted. What happens when checking someone else&rsquo;s software gets that cheap?</p>
+    <p>An agent on my gaming PC took about three minutes to check an invoicing app I wrote for the test. It found the eight flaws I&rsquo;d planted and one I hadn&rsquo;t. What happens when checking someone else&rsquo;s software gets that cheap?</p>
   </nav>
 
   <div class="end">

@@ -674,9 +674,9 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
     <article class="prose">
 
-      <p class="lede">I&rsquo;ve used AI agents daily since the early AutoGPT days in 2023, when you could spend good money watching one go round in circles. For almost two years I&rsquo;ve wanted a model I could run at home that could drive an agent at a speed I could live with. I spent about a year and a half trying on this same desktop. It always seemed just out of reach.</p>
+      <p class="lede">I&rsquo;ve used AI agents daily since the early AutoGPT days in 2023, when you could spend good money watching one go round in circles. I&rsquo;d wanted to run one at home for almost two years. For about eighteen months I kept trying different models on this same desktop. I could wait a while for a single reply. Could I put up with that wait every time the agent opened a file or ran a test?</p>
 
-        <p>Earlier this month I got a first working version going in an afternoon. Making it solid took longer.</p>
+        <p>One afternoon in December 2026 I got a first version working. Making it solid took longer.</p>
 
         <p>The graphics card hadn&rsquo;t changed.</p>
 
@@ -822,7 +822,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>Quantization helps here. You round the numbers to a much smaller set of possible values so they take up less space. You can lose some of what the model learned in the process. My first pass ran through <code>llama.cpp</code> over Vulkan, a general-purpose graphics interface, which squeezed me down to a roughly three-bit copy and left a lot of speed and context on the table.</p>
 
-        <p>After publishing that draft, a reader pointed me at inference engines built specifically for this sparse architecture and AMD hardware, notably Radiance and <a href="https://github.com/Niko1221/Strata">Strata</a>. Moving off <code>llama.cpp</code> onto Radiance over AMD HIP (the interface that lets programs run calculations on the graphics card) let the very same $499 card run four-bit routed experts with eight-bit attention on my working copy, plus a five-bit stock comparison copy. Both kept the model&rsquo;s full 16-bit lookup table (the engram table) on a solid-state drive, streaming entries as needed with zero video memory spent on it.</p>
+        <p>After I published the first version of these notes on 11 December, a reader pointed me at inference engines built specifically for this sparse architecture and AMD hardware, notably Radiance and <a href="https://github.com/Niko1221/Strata">Strata</a>. Moving off <code>llama.cpp</code> onto Radiance over AMD HIP (the interface that lets programs run calculations on the graphics card) let the very same $499 card run four-bit routed experts with eight-bit attention on my working copy, plus a five-bit stock comparison copy. Both kept the model&rsquo;s full 16-bit lookup table (the engram table) on a solid-state drive, streaming entries as needed with zero video memory spent on it.</p>
 
         <div class="annotated">
           <p>The other change to my working copy goes by the rather awful name of <em>abliteration</em>. Researchers found that a model&rsquo;s tendency to refuse a request is associated with <a href="https://arxiv.org/abs/2406.11717">a pattern in its internal activity</a>. People modify the weights to weaken that behavior. Within days of a model release you can often download a community copy with the work already done.</p>
@@ -1099,7 +1099,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>A test can tell you that the spreadsheet downloaded and still miss the most important question. Whose figures are in it?</p>
 
-        <p>For the test I put most stock in, I built a little expenses and invoicing application from scratch. I called it LedgerLite. Ten files, about 600 lines of Python, several organizations sharing the same application.</p>
+        <p>For the test I put most stock in, I wrote a little expenses and invoicing app specifically for this experiment. I called it LedgerLite. Ten files, about 600 lines of Python, several organizations sharing the same application.</p>
 
         <p>I&rsquo;d put eight security flaws in it. All ten of its functional tests passed.</p>
 
@@ -1111,11 +1111,11 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>I asked the agent to audit every file, write its findings to <code>audit.json</code>, fix what was wrong and keep the application working. It could search the source as freely as I would. A separate set of eight tests it couldn&rsquo;t see checked the behavior of the repaired application. I also checked its claims against the record of what its tools had actually done.</p>
 
-        <p>About three minutes later I had a report and a proposed repair. It had spotted all eight flaws I&rsquo;d planted, plus one I hadn&rsquo;t. All ten of my usual tests still passed. Would you accept the repair?</p>
+        <p>On the newer setup the agent took about three minutes on average to produce a report and a proposed repair. It spotted all eight flaws I&rsquo;d planted, plus one I hadn&rsquo;t. All ten of my usual tests still passed. Would you accept the repair?</p>
 
         <h3 id="repair-results">Five offline repairs, three complete passes</h3>
 
-        <p>I ran the same job five times. Both versions found the eight planted flaws every time. Fixing them was another matter. Two repairs still missed a hidden check.</p>
+        <p>On 14 December I ran the same job five times, three times with one copy of the model and twice with the other. Both found the eight planted flaws every time. Fixing them was another matter. Two repairs still missed a hidden check.</p>
 
         <p>The four-bit copy had been modified to refuse fewer requests, a change called abliteration. The five-bit copy kept the original behaviour. They also had room for different amounts of text (512k and 128k tokens), so these runs can&rsquo;t isolate the effect of precision.</p>
 
@@ -1138,7 +1138,9 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
           </tbody>
         </table>
 
-        <p>The ninth finding was mine. I&rsquo;d stored passwords using a single pass of SHA-256, a function that turns input into a fingerprint, with the same extra bit of data, or salt, for everybody. Both copies picked up on it every time and upgraded it to per-user random salts with PBKDF2-HMAC-SHA256, which makes each password guess considerably more expensive to check.</p>
+        <p id="ninth-finding">The ninth mistake was mine. When I wrote the login for the test app, I stored passwords using a single pass of SHA-256, a function that turns input into a fingerprint, with the same extra bit of data, or salt, for everybody. Both copies picked up on it every time and upgraded it to per-user random salts with PBKDF2-HMAC-SHA256, which makes each password guess considerably more expensive to check.</p>
+
+        <p>I&rsquo;d written a check for each of the eight mistakes I meant to make. The one I made by accident was missing from my answer key too.</p>
 
         <p>At my estimated 250 watts for the whole PC, a three-minute audit and repair would cost about 0.35 euro cents in electricity.</p>
 
@@ -1321,7 +1323,7 @@ code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); white-spa
 
         <p>I&rsquo;d check the list against the tool log. I&rsquo;ve learned my lesson about asking it whether it read everything. I&rsquo;d run the failing test myself, look at the proposed repair and decide what goes in.</p>
 
-        <p>What&rsquo;s been bothering me since the weekend is how little any of its shortcomings mattered to that prospect. A model that can spend its entire answer thinking, miss a file and miscount its own repairs already clears that bar.</p>
+        <p>What still bothers me is how little any of its shortcomings mattered to that prospect. A model that can spend its entire answer thinking, miss a file and miscount its own repairs already clears that bar.</p>
 
         <p>The line at the top of this page borrows from the American gun debate. As a claim about guns it&rsquo;s disputed, to put it mildly. I&rsquo;m uneasy about the word <em>only</em> in my version too. A well-built system, a patch applied on time or a sensible decision about who gets access can stop an attack before an agent ever gets involved.</p>
 
