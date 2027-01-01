@@ -1,0 +1,12 @@
+id: clm-fn-001
+statement: Field notes publishes standalone HTML case studies covering Tor-routed
+  agents and scaffolding benchmarks.
+kind: fact
+transferability: general
+reliability: ast_verified
+source_refs:
+- path: README.md
+  selector: headings
+  sha256: b550f2ff2bcd5ae992a406302d09c5ddfddb46cc7ad1f7475bcd4e1162c0bd75
+last_verified: '2027-01-01'
+adr_ref: docs/adr/0001-field-notes-provenance.yaml

@@ -1,0 +1,23 @@
+id: fn-essays
+title: Field Note Essays
+quadrant: explanation
+audience: cold_student
+prerequisites: []
+canonical_terms:
+- term: field note
+  aliases_banned:
+  - raw dump
+claim_ids: &id001
+- clm-fn-001
+learning_objective: Explain measured agent experiments concept-first for cold readers.
+page_path: ../
+visual_plan:
+  engine: graphviz
+  purpose: Show Field Note Essays
+  must_represent_claims: *id001
+assessment_probes:
+- q: What role does Field Note Essays serve in this site?
+  expected_concept_edge:
+  - fn_essays
+  - supports
+  - cold_reader

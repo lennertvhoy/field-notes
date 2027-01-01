@@ -1,0 +1,24 @@
+id: fn-reference
+title: Tier-1 Reference & Provenance
+quadrant: reference
+audience: cold_student
+prerequisites:
+- fn-essays
+canonical_terms:
+- term: provenance record
+  aliases_banned:
+  - wiki note
+claim_ids: &id001
+- clm-fn-001
+learning_objective: Inspect selector hashes and design rationale backing these essays.
+page_path: ./
+visual_plan:
+  engine: graphviz
+  purpose: Show Tier-1 Reference & Provenance
+  must_represent_claims: *id001
+assessment_probes:
+- q: What role does Tier-1 Reference & Provenance serve in this site?
+  expected_concept_edge:
+  - fn_reference
+  - supports
+  - cold_reader

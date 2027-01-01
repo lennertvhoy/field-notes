@@ -1,0 +1,54 @@
+{
+  "schema": "pedc-tier1-reference/v1",
+  "site_title": "Field Notes",
+  "built_at_utc": "2027-01-01 02:33 UTC",
+  "quadrant": "reference",
+  "tier": 1,
+  "llm_prose": false,
+  "counts": {
+    "claims": 1,
+    "general_claims": 1,
+    "local_glue_claims": 0,
+    "concepts": 3,
+    "adrs": 1,
+    "stale_claims": 0,
+    "tier2_rebuild_count": 0
+  },
+  "ordered_concepts": [
+    "fn-essays",
+    "fn-reference",
+    "fn-tor"
+  ],
+  "dag_cycles": [],
+  "missing_prerequisites": [],
+  "claims": [
+    {
+      "id": "clm-fn-001",
+      "statement": "Field notes publishes standalone HTML case studies covering Tor-routed agents and scaffolding benchmarks.",
+      "kind": "fact",
+      "transferability": "general",
+      "reliability": "ast_verified",
+      "source_refs": [
+        {
+          "path": "README.md",
+          "selector": "headings",
+          "sha256": "b550f2ff2bcd5ae992a406302d09c5ddfddb46cc7ad1f7475bcd4e1162c0bd75"
+        }
+      ],
+      "adr_ref": "docs/adr/0001-field-notes-provenance.yaml",
+      "last_verified": "2027-01-01",
+      "status": "fresh"
+    }
+  ],
+  "adrs": [
+    {
+      "id": "0001-field-notes-provenance",
+      "decision": "Keep long-form field notes readable while attaching deterministic claim provenance in a separate reference/ view.",
+      "rejected_alternative": "Appending raw benchmark hashes and tooling metadata into essay openings.",
+      "failure_prevented": "Cold-reader overload on narrative essays.",
+      "transferable": true,
+      "date": "2027-01-01"
+    }
+  ],
+  "taste_constraints_count": 3
+}

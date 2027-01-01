@@ -1,0 +1,10 @@
+id: 0001-field-notes-provenance
+date: '2027-01-01'
+decision: Keep long-form field notes readable while attaching deterministic claim
+  provenance in a separate reference/ view.
+rejected_alternative: Appending raw benchmark hashes and tooling metadata into essay
+  openings.
+failure_prevented: Cold-reader overload on narrative essays.
+transferable: true
+affects_claims:
+- clm-fn-001
